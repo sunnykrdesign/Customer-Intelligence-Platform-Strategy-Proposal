@@ -6511,13 +6511,19 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-pg > :not(.ov10-sky){position:relativ
 html[data-vf10]:not(#a):not(#b) #app .ov10-tt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1{max-width:100%;margin:0;font-size:21px !important;line-height:1.25 !important;font-weight:500 !important;letter-spacing:-.018em !important;color:#15161C}
 html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1.q{font-size:18px !important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-html[data-vf10]:not(#a):not(#b) #app .ov10-tb{display:inline-flex;align-items:center;gap:8px;margin:0 0 0 -8px;padding:4px 8px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;transition:background .15s}
-html[data-vf10]:not(#a):not(#b) #app .ov10-tb:hover,html[data-vf10]:not(#a):not(#b) #app .ov10-tb[aria-expanded="true"]{background:#F4F4F8}
-html[data-vf10]:not(#a):not(#b) #app .ov10-tb > svg{color:#3F4458;transition:transform .2s}
+/* the title control: the name, a Beta tag and a chevron as one quiet chip. At rest it's just text; on hover and while its menu is open it lifts to a white chip with a hairline, like the icon group on the right */
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:0 !important;height:auto !important;margin:0 0 0 -10px;padding:4px 8px 4px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.25;cursor:pointer;transition:background .15s,box-shadow .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb::before{content:"";position:absolute;inset:-6px -2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb:hover,html[data-vf10]:not(#a):not(#b) #app .ov10-tb[aria-expanded="true"]{background:rgba(255,255,255,.86);box-shadow:0 0 0 1px rgba(21,22,28,.07),0 2px 6px rgba(21,22,28,.06)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb:focus-visible{outline:2px solid #6A55C8;outline-offset:2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb > svg{flex:none;width:16px;height:16px;margin-left:-2px;color:#8A8FA3;transition:transform .2s,color .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb:hover > svg,html[data-vf10]:not(#a):not(#b) #app .ov10-tb[aria-expanded="true"] > svg{color:#15161C}
 html[data-vf10]:not(#a):not(#b) #app .ov10-tb[aria-expanded="true"] > svg{transform:rotate(180deg)}
-html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb{margin:1px 0 0 -6px;padding:2px 6px;gap:6px;font-size:13px;font-weight:400;letter-spacing:0;color:#5A6075}
-html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb > svg{width:13px;height:13px}
-html[data-vf10]:not(#a):not(#b) #app .ov10-beta{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:#ECE9FB;color:#5B4BC4;font-size:11.5px;font-weight:600;letter-spacing:.01em}
+html[data-vf10]:not(#a):not(#b) #app .ov10-beta{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:rgba(106,85,200,.1);color:#5B4BC4;font-size:12px;font-weight:600;line-height:1;letter-spacing:.01em}
+/* under a question it's the subtitle: smaller and grey, its text in line with the question's */
+html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb{margin:2px 0 0 -8px;padding:2px 6px 2px 8px;gap:6px;border-radius:9px;font-size:13px;font-weight:400;letter-spacing:0;color:#5A6075}
+html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb > svg{width:14px;height:14px;margin-left:-1px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb .ov10-beta{height:17px;padding:0 6px;font-weight:500}
 html[data-vf10]:not(#a):not(#b) #app .ov10-grp{flex:none;display:flex;gap:2px;padding:4px;border-radius:16px;background:#F4F4F8}
 html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib{width:38px;height:38px;border-radius:12px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib:hover:not(:disabled),html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib[aria-expanded="true"]{background:#fff;color:#15161C;box-shadow:0 1px 3px rgba(21,22,28,.08)}
@@ -12842,9 +12848,18 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     function pop(k) {
       [["mode", MM], ["hist", HM], ["info", IM]].forEach(function (x) { var on = x[0] === k; x[1].hidden = !on; $$('[data-ov10-pop="' + x[0] + '"]', V).forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); });
       if (k) { CTXM.hidden = true; $$("[data-ov10-ctx]", CMP).forEach(function (b) { b.setAttribute("aria-expanded", "false"); }); }
-      if (k === "hist") histPaint(); if (k === "mode") mode();
+      if (k === "hist") histPaint(); if (k === "mode") { mode(); mmPlace(); }
       var el = k === "mode" ? MM : k === "hist" ? HM : k === "info" ? IM : null, f = el && $("button:not([disabled])", el); if (f) f.focus();
     }
+
+    // The Answers from menu opens right under the title control, lined up with its left edge (on phones it spans the header)
+    function mmPlace() {
+      var b = $('[data-ov10-pop="mode"]', V); if (MM.hidden || !b) return;
+      var t = b.getBoundingClientRect(), h = (MM.offsetParent || MM.parentNode).getBoundingClientRect();
+      MM.style.top = Math.round(t.bottom - h.top + 8) + "px";
+      MM.style.left = matchMedia("(max-width:820px)").matches ? "" : Math.round(t.left - h.left) + "px";
+    }
+    window.addEventListener("resize", mmPlace);
 
     // ---------- the header: Ask the data, or the conversation's first question ----------
     function head() {
