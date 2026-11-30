@@ -12799,9 +12799,11 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       var lv = $("[data-ov10-leave]", V), to = PAGES[FROM] || "Overview"; lv.setAttribute("aria-label", "Back to " + to); lv.setAttribute("data-t", "Back to " + to);
       $("[data-ov10-clear]", V).disabled = !OV10.turns.length;
     }
+    // The greeting uses the name the prototype's owner asked for
+    var VNAME = "Sunny";
     function greet() {
-      var h = new Date().getHours(), first = String(S.name || "Demo User").split(" ")[0];
-      $("#ov10hi", V).innerHTML = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + ", <em>" + esc(first) + "</em>";
+      var h = new Date().getHours(), part = h < 12 ? "morning" : h < 17 ? "afternoon" : "evening", el = $("#ov10hi", V), em = document.createElement("em");
+      el.textContent = ""; el.append("Good " + part + ", "); em.textContent = VNAME; el.append(em);
     }
     function when(at) {
       if (!at) return ""; var m = Math.round((Date.now() - at) / 60000); if (m < 1) return "Now"; if (m < 60) return m + " min";
