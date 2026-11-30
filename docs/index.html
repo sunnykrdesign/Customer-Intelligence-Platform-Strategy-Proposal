@@ -6677,9 +6677,9 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-send{display:grid;place-items:center;
 html[data-vf10]:not(#a):not(#b) #app .ov10-send.on,html[data-vf10]:not(#a):not(#b) #app .ov10-send.stop{background:#1C1A33;box-shadow:0 4px 12px rgba(28,26,51,.25)}
 html[data-vf10]:not(#a):not(#b) #app .ov10-send:active{transform:scale(.94)}
 html[data-vf10]:not(#a):not(#b) #app p.ov10-fine{flex:none;margin:0;padding:8px 24px 12px;text-align:center;font-size:12px;line-height:1.4;color:#7D8297}
-html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm{position:absolute;left:8px;bottom:calc(100% + 8px);z-index:6;width:min(360px,calc(100% - 16px));padding:14px 16px 16px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(21,22,28,.16),0 0 0 1px rgba(21,22,28,.05)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg > .ov10-ctxm{position:absolute;left:0;top:0;z-index:20;}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm{width:min(360px,calc(100% - 16px));padding:14px 16px 16px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(21,22,28,.16),0 0 0 1px rgba(21,22,28,.05)}
 html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm[hidden]{display:none}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.landing .ov10-ctxm{top:calc(100% + 8px);bottom:auto}
 html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm p.ov10-ch{margin:0 0 12px;font-size:12px;line-height:1.45;color:#6B7083}
 html[data-vf10]:not(#a):not(#b) #app .ov10-cg{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-cg > span{font-size:12px;font-weight:600;color:#4A4F63}
@@ -6703,6 +6703,20 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
 @media (min-width:821px){html[data-vf10]:has(.ov10-view:not([hidden])) .review{bottom:6px;right:6px}}
 
 /* ---------- narrower screens ---------- */
+/* shorter screens: a tighter landing, so it fits without scrolling */
+@media (min-width:821px) and (max-height:920px){
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land{padding:8px 24px 16px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:112px;height:112px;margin:-6px 0 0}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land h2.ov10-hi{font-size:40px !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land p.ov10-sub{margin-top:6px;font-size:15px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land .ov10-slot{margin-top:18px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sugg{margin-top:14px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sugg button{height:36px;font-size:13.5px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-rec{margin-top:20px;padding-top:12px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-rec h3{font-size:16px !important;margin-bottom:2px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ri{min-height:46px;font-size:14px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ri i{width:32px;height:32px;border-radius:9px}
+}
 @media (max-width:1100px){html[data-vf10]:not(#a):not(#b) #app .ov10-cs.n2{grid-template-columns:minmax(0,1fr)}html[data-vf10]:not(#a):not(#b) #app .ov10-kh{display:none}html[data-vf10]:not(#a):not(#b) #app .ov10-ctx{margin-right:auto}}
 @media (max-width:820px){
   html[data-vf10]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9) #app .main:has(> .ov10-view:not([hidden])){padding:8px 8px 84px !important}
@@ -6735,7 +6749,6 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-kh{display:none}
   html[data-vf10]:not(#a):not(#b) #app .ov10-ctx{margin-right:auto}
   html[data-vf10]:not(#a):not(#b) #app p.ov10-fine{padding:6px 12px 8px;font-size:11px}
-  html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm{left:0;width:100%}
   html[data-vf10]:has(.ov10-view:not([hidden])) .review{bottom:200px}
   html[data-vf10] .ov10-back{bottom:96px}
 }
@@ -12779,6 +12792,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       '<div class="ov10-ctxm" id="ov10ctxm" hidden></div>';
     var SLOTL = $("#ov10slotL", V), SLOTC = $("#ov10slotC", V); SLOTL.appendChild(CMP);
     var Q = $("#ov10q", CMP), SEND = $(".ov10-send", CMP), CTXM = $("#ov10ctxm", CMP);
+    PG.appendChild(CTXM); // on the surface, not inside the box: nothing on the landing can cover it, and opening it scrolls nothing
     // The way back from a chart on the Overview to the answer it came from
     var BP = document.createElement("div"); BP.className = "ov10-back"; BP.hidden = true; BP.setAttribute("role", "region"); BP.setAttribute("aria-label", "Back to your answer");
     $("#app").appendChild(BP);
@@ -12809,7 +12823,18 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       CTXM.innerHTML = '<p class="ov10-ch">Questions use this view. It\'s the Overview\'s own filter, so changing it changes the dashboard too.</p>' + seg(["tab", "Looking at"], [["prospects", "Prospects"], ["learners", "Learners"]]) + seg(["range", "Range"], [["30D", "30 days"], ["90D", "90 days"], ["12M", "12 months"]]) +
         '<div class="ov10-cg"><span>Business</span><select data-ov10-biz aria-label="Business">' + BIZE.map(function (b) { return '<option value="' + b + '"' + (OV8.biz === b ? " selected" : "") + ">" + esc(bizL(b)) + "</option>"; }).join("") + "</select></div>";
     }
-    function ctxMenu(on) { if (on) pop(null); CTXM.hidden = !on; $$("[data-ov10-ctx]", CMP).forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); if (on) { ctxPaint(); var f = $('[aria-pressed="true"]', CTXM); if (f) f.focus(); } }
+    function ctxMenu(on) { if (on) pop(null); CTXM.hidden = !on; $$("[data-ov10-ctx]", CMP).forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); if (on) { ctxPaint(); ctxPlace(); var f = $('[aria-pressed="true"]', CTXM); if (f) f.focus({ preventScroll: true }); } }
+    // Open below the button when there's room (the landing), otherwise above it (the docked box); always inside the surface
+    function ctxPlace() {
+      if (CTXM.hidden) return;
+      var t = $(".ov10-ctx", CMP).getBoundingClientRect(), g = PG.getBoundingClientRect(), h = CTXM.offsetHeight, w = CTXM.offsetWidth;
+      var below = g.bottom - t.bottom - 16, above = t.top - g.top - 16;
+      var top = below >= h || below >= above ? t.bottom + 8 : t.top - 8 - h;
+      top = Math.max(g.top + 8, Math.min(g.bottom - 8 - h, top));
+      var left = Math.max(g.left + 8, Math.min(g.right - 8 - w, t.left));
+      CTXM.style.top = Math.round(top - g.top) + "px"; CTXM.style.left = Math.round(left - g.left) + "px";
+      CTXM.classList.toggle("up", top < t.top);
+    }
     // The header's popovers: Answers from (the title), History, About. One at a time.
     function pop(k) {
       [["mode", MM], ["hist", HM], ["info", IM]].forEach(function (x) { var on = x[0] === k; x[1].hidden = !on; $$('[data-ov10-pop="' + x[0] + '"]', V).forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); });
@@ -12973,6 +12998,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       var big = $(".ov10-land .ov10-orb", V), small = $(".ov10-sp .ov10-orb", V), c0 = turn && CMP.getBoundingClientRect(), o0 = turn && (land ? small : big).getBoundingClientRect();
       PG.classList.toggle("landing", land); PG.classList.toggle("conv", !land);
       var slot = land ? SLOTL : SLOTC; if (CMP.parentNode !== slot) slot.appendChild(CMP);
+      if (land) BODY.scrollTop = 0;
       head(); if (land) { greet(); recent(); }
       if (turn && c0 && o0 && o0.width) {
         var c1 = CMP.getBoundingClientRect(), to = land ? big : small, o1 = to.getBoundingClientRect();
@@ -13101,7 +13127,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       tp.classList.toggle("below", below); tp.style.setProperty("--ax", Math.max(12, Math.min(w - 12, cx - x)) + "px"); tp.style.left = x + "px"; tp.style.top = y + "px";
       $$(".ov8 .ov8-on").forEach(function (z) { if (z !== t) z.classList.remove("ov8-on"); }); t.classList.add("ov8-on");
     }
-    TH.addEventListener("mousemove", tip); TH.addEventListener("focusin", tip); TH.addEventListener("mouseleave", ov8hide); TH.addEventListener("focusout", ov8hide); BODY.addEventListener("scroll", ov8hide, { passive: true });
+    TH.addEventListener("mousemove", tip); TH.addEventListener("focusin", tip); TH.addEventListener("mouseleave", ov8hide); TH.addEventListener("focusout", ov8hide); BODY.addEventListener("scroll", function () { ov8hide(); ctxPlace(); }, { passive: true }); window.addEventListener("resize", ctxPlace);
 
     mode(); ctxPaint(); layout(); sendState(); if (OV10.turns.length) paint();
     ready.then(mode);
