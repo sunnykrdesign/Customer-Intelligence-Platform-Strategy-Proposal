@@ -7,7 +7,7 @@
 <meta name="description" content="Phase 1 prototype of the upGrad Customer Intelligence Platform, from sign-in to dashboard. Sample data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <script>/* V8 · Focus: V6 locked to one view (the settings below), Review panel with the version switch only */(function(){try{var s=location.search,m=/[?&]ver=(\d+)/.exec(s),vm=/[?&]v=(\d)/.exec(s);
 if(m&&(m[1]==='8'||m[1]==='9'||m[1]==='10')){localStorage.setItem('cip-v8',m[1]==='8'?'1':m[1]);localStorage.setItem('cip-version','8');}else if(m||vm){localStorage.removeItem('cip-v8');}
 var fv=localStorage.getItem('cip-v8');if((fv!=='1'&&fv!=='9'&&fv!=='10')||localStorage.getItem('cip-version')!=='8')return;
@@ -6437,252 +6437,352 @@ html[data-vf9] #app .ov8 .ov9-pm button{min-width:0;padding:0 2px !important;bor
 html[data-vf9] #app .ov8 .ov8-card.fill .ov8-mo{max-height:none !important}
 </style>
 <style id="ov10">
-/* V10 · Ask the data: an AI section of its own. The sidebar agent, the #/ask page (landing and conversation), and the way back from a chart on the Overview. Only under html[data-vf10]. */
+/* V10 · Ask the data: an AI section of its own (#/ask). One calm white surface: a header, the conversation and a docked question box, plus the way back from a chart on the Overview. Only under html[data-vf10]. */
 html[data-vf10] .ov10-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @property --ov10a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes ov10turn{to{--ov10a:360deg}}
-@keyframes ov10spin{to{transform:rotate(360deg)}}
-@keyframes ov10halo{0%{box-shadow:0 0 0 0 rgba(170,150,245,.5)}70%{box-shadow:0 0 0 12px rgba(170,150,245,0)}100%{box-shadow:0 0 0 0 rgba(170,150,245,0)}}
-@keyframes ov10float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes ov10shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
-@keyframes ov10twinkle{0%,82%,100%{transform:scale(1) rotate(0deg)}88%{transform:scale(1.18) rotate(12deg)}94%{transform:scale(.94) rotate(-4deg)}}
 @keyframes ov10up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes ov10in{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes ov10drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-24px) scale(1.08)}100%{transform:translate(-30px,18px) scale(.96)}}
-@keyframes ov10sweep{from{background-position:200% 0}to{background-position:-100% 0}}
-@keyframes ov10blink{50%{opacity:0}}
-@keyframes ov10dots{from{clip-path:inset(0 66% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
-@keyframes ov10sh{from{background-position:120% 0}to{background-position:-120% 0}}
-@keyframes ov10pulse{to{opacity:.35}}
+@keyframes ov10in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes ov10reveal{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes ov10pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ov10flow{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes ov10dot{0%,70%,100%{opacity:.3;transform:none}35%{opacity:1;transform:translateY(-2px)}}
+@keyframes ov10shim{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes ov10drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4%,3%) scale(1.08)}100%{transform:translate(-3%,-2%) scale(.96)}}
+@keyframes ov10orbin{from{opacity:0;transform:scale(.82);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ov10breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes ov10flash{0%,30%{box-shadow:0 0 0 3px rgba(142,127,208,.55),0 10px 30px rgba(142,127,208,.18)}100%{box-shadow:0 0 0 3px rgba(142,127,208,0)}}
 
-/* ---------- the agent in the sidebar: a nav link like the others, with a live gradient spark ---------- */
-html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav{position:relative;margin-bottom:14px;overflow:visible;isolation:isolate}
-html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;padding:1px;background:conic-gradient(from var(--ov10a),rgba(185,168,255,.95),rgba(255,158,196,.7),rgba(255,209,168,.5),rgba(158,193,255,.75),rgba(185,168,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ov10turn 6s linear infinite;opacity:.85;pointer-events:none}
-html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav[aria-current="page"]::before{opacity:1;padding:1.5px}
-html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav[aria-current="page"]{box-shadow:0 10px 26px -8px rgba(156,140,240,.75) !important}
-html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav .ni{position:relative;overflow:hidden;border-radius:999px}
+/* ---------- the sidebar link: like the others, with a gradient spark whose colours turn slowly ---------- */
+html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav{position:relative;overflow:visible}
 html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav .ni::before{display:none !important}
-html[data-vf10] .ov10-glyph{position:relative;flex:none;display:inline-block;width:20px;height:20px;margin-right:2px;animation:ov10twinkle 5s ease-in-out infinite}
-html[data-vf10] .ov10-glyph i{position:absolute;inset:0;background:conic-gradient(from var(--ov10a),#C7B8FF,#FF9EC4,#FFD1A8,#9EC1FF,#C7B8FF);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2.5l1.6 4.3a2.5 2.5 0 0 0 1.5 1.5l4.4 1.7-4.4 1.6a2.5 2.5 0 0 0-1.5 1.5L10 17.5l-1.6-4.4a2.5 2.5 0 0 0-1.5-1.5L2.5 10l4.4-1.7a2.5 2.5 0 0 0 1.5-1.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2.5l1.6 4.3a2.5 2.5 0 0 0 1.5 1.5l4.4 1.7-4.4 1.6a2.5 2.5 0 0 0-1.5 1.5L10 17.5l-1.6-4.4a2.5 2.5 0 0 0-1.5-1.5L2.5 10l4.4-1.7a2.5 2.5 0 0 0 1.5-1.5z'/%3E%3C/svg%3E") center/contain no-repeat;animation:ov10turn 6s linear infinite}
+html[data-vf10] .ov10-glyph{position:relative;flex:none;display:inline-block;width:20px;height:20px;margin-right:2px}
+html[data-vf10] .ov10-glyph i{position:absolute;inset:0;background:conic-gradient(from var(--ov10a),#C7B8FF,#FF9EC4,#FFD1A8,#9EC1FF,#C7B8FF);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2.5l1.6 4.3a2.5 2.5 0 0 0 1.5 1.5l4.4 1.7-4.4 1.6a2.5 2.5 0 0 0-1.5 1.5L10 17.5l-1.6-4.4a2.5 2.5 0 0 0-1.5-1.5L2.5 10l4.4-1.7a2.5 2.5 0 0 0 1.5-1.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2.5l1.6 4.3a2.5 2.5 0 0 0 1.5 1.5l4.4 1.7-4.4 1.6a2.5 2.5 0 0 0-1.5 1.5L10 17.5l-1.6-4.4a2.5 2.5 0 0 0-1.5-1.5L2.5 10l4.4-1.7a2.5 2.5 0 0 0 1.5-1.5z'/%3E%3C/svg%3E") center/contain no-repeat}
 html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav[aria-current="page"] .ov10-glyph i{background:conic-gradient(from var(--ov10a),#7462D8,#D0579A,#E8916A,#5B86E0,#7462D8)}
-html[data-vf10] .ov10-ai{margin-left:auto;padding:2px 7px;border-radius:999px;background:linear-gradient(120deg,#9C8CF0,#D9789E);color:#fff;font:600 10.5px/1.4 Figtree,Inter,sans-serif;font-style:normal;letter-spacing:.04em}
-html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav .ni > span.ov10-shine{display:none}
-@media (max-width:820px){html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav{margin-bottom:0}html[data-vf10] .ov10-ai{display:none}html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav::before{border-radius:16px}}
+html[data-vf10] .ov10-ai{margin-left:auto;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);color:#E9E5FF;font:500 10.5px/1.4 Figtree,Inter,sans-serif;font-style:normal;letter-spacing:.02em}
+html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav[aria-current="page"] .ov10-ai{background:#ECE9FB;color:#5B4BC4}
+@media (max-width:820px){html[data-vf10] .ov10-ai{display:none}}
 
-/* ---------- the orb: a turning blurred aurora in a rounded tile, a white spark, a breathing halo ---------- */
-html[data-vf10] .ov10-orb{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;overflow:hidden;isolation:isolate;animation:ov10halo 2.8s ease-out infinite}
-html[data-vf10] .ov10-orb i{position:absolute;inset:-35%;z-index:-1;background:conic-gradient(from 0deg,#8E7FD0,#D9789E,#F6B48C,#7FA7F0,#8E7FD0);filter:blur(6px);animation:ov10spin 7s linear infinite}
-html[data-vf10] .ov10-orb::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 30% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
-html[data-vf10] .ov10-orb b{display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 3px rgba(60,30,120,.45))}
-html[data-vf10] .ov10-orb.xs{width:26px;height:26px;border-radius:8px}
-html[data-vf10] .ov10-orb.xs svg{width:14px;height:14px}
-html[data-vf10] .ov10-orb.sm{width:34px;height:34px}
-html[data-vf10] .ov10-orb.md{width:38px;height:38px;border-radius:12px}
-html[data-vf10] .ov10-orb.lg{width:96px;height:96px;border-radius:50%;animation:ov10halo 2.8s ease-out infinite,ov10float 6s ease-in-out infinite}
-html[data-vf10] .ov10-orb.lg i{filter:blur(14px)}
-html[data-vf10] .ov10-orb.lg svg{width:38px;height:38px}
-html[data-vf10] .ov10-t.run .ov10-orb.md i{animation-duration:1.6s}
-html[data-vf10] .ov10-t.run .ov10-orb.md{animation-duration:1.4s}
-html[data-vf10] .ov10-t:not(.run) .ov10-orb.md{animation:none}
-html[data-vf10] .ov10-t:not(.run) .ov10-orb.md i{animation-duration:14s}
-
-/* ---------- the page ---------- */
+/* ---------- the surface ---------- */
+html[data-vf10]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9) #app .main:has(> .ov10-view:not([hidden])){padding:16px 16px 16px 20px !important}
 html[data-vf10]:not(#a):not(#b) #app .view.ov10-view{position:relative}
-html[data-vf10]:not(#a):not(#b) #app .ov8.ov10-pg{position:relative;display:flex;flex-direction:column;gap:0;min-height:calc(100vh - 120px);color:#15161C}
-html[data-vf10] .ov10-aura{position:absolute;inset:-60px -40px auto -40px;height:620px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);transition:opacity .6s}
-html[data-vf10] .ov10-aura i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:ov10drift 18s ease-in-out infinite alternate}
-html[data-vf10] .ov10-aura i:nth-child(1){left:18%;top:40px;width:420px;height:300px;background:#D9CFFF}
-html[data-vf10] .ov10-aura i:nth-child(2){left:46%;top:10px;width:380px;height:280px;background:#FFD3E4;animation-duration:22s;animation-delay:-6s}
-html[data-vf10] .ov10-aura i:nth-child(3){left:34%;top:180px;width:340px;height:240px;background:#FFE3CC;opacity:.4;animation-duration:26s;animation-delay:-12s}
-html[data-vf10] .ov10-pg.conv .ov10-aura{opacity:.45;height:360px}
-html[data-vf10] .ov10-pg > *:not(.ov10-aura){position:relative;z-index:1}
-html[data-vf10] .ov10-top{display:flex;align-items:center;gap:14px;min-height:44px}
-html[data-vf10] .ov10-tl{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-html[data-vf10]:not(#a):not(#b) #app .ov10-tl h1{margin:0;font-size:22px;line-height:1.2;font-weight:600 !important;letter-spacing:-.02em !important;color:#15161C}
-html[data-vf10] .ov10-mode{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(21,22,28,.06);font-size:12.5px;color:#4E5468;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-html[data-vf10] .ov10-mode::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#B8BCCB}
-html[data-vf10] .ov10-mode.claude::before{background:#2BA275;box-shadow:0 0 0 3px rgba(43,162,117,.16)}
-html[data-vf10] .ov10-mode.checking::before{background:#C9C1E6;animation:ov10pulse 1s ease-in-out infinite alternate}
-html[data-vf10] .ov10-newc{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border:0;border-radius:999px;background:#15161C;color:#fff;font:500 13.5px/1 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
-html[data-vf10] .ov10-newc:hover{background:#2F3684}
-html[data-vf10] .ov10-newc:active{transform:scale(.97)}
-html[data-vf10] .ov10-pg.landing .ov10-tl{visibility:hidden}
-html[data-vf10] .ov10-pg.landing .ov10-newc{display:none}
-html[data-vf10] .ov10-pg.landing .ov10-conv,html[data-vf10] .ov10-pg.conv .ov10-land{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov8.ov10-pg{position:relative;display:flex;flex-direction:column;gap:0;height:calc(100vh - 32px);height:calc(100dvh - 32px);min-height:520px;margin:0;padding:0;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(21,22,28,.05),0 8px 30px rgba(44,32,120,.05);overflow:hidden;color:#15161C;font-family:Figtree,Inter,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.006em}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg :is(button,textarea,select,a):focus-visible{outline:2px solid #646EC2;outline-offset:2px}
 
-/* landing: one orb, one line, one box, one row of suggestions */
-html[data-vf10] .ov10-land{flex:1;display:flex;align-items:center;justify-content:center;padding:4vh 0 10vh}
-html[data-vf10] .ov10-hero{display:flex;flex-direction:column;align-items:center;width:100%;max-width:760px;text-align:center}
-html[data-vf10] .ov10-hero > *{animation:ov10up .7s cubic-bezier(.2,.7,.2,1) both}
-html[data-vf10] .ov10-hero > :nth-child(2){animation-delay:.08s}
-html[data-vf10] .ov10-hero > :nth-child(3){animation-delay:.16s}
-html[data-vf10] .ov10-hero > :nth-child(4){animation-delay:.24s}
-html[data-vf10] .ov10-hero > .ov10-orb.lg{animation:ov10up .7s cubic-bezier(.2,.7,.2,1) both,ov10halo 2.8s ease-out .7s infinite,ov10float 6s ease-in-out .7s infinite}
-html[data-vf10]:not(#a):not(#b) #app .ov10-hl{margin:30px 0 10px;font-size:40px;line-height:1.12;font-weight:500 !important;letter-spacing:-.032em !important;color:#15161C}
-html[data-vf10] .ov10-hl em{font-style:normal;background:linear-gradient(100deg,#6E5BD6,#C9579A 35%,#E8916A 55%,#6E5BD6 80%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ov10sweep 6s linear infinite}
-html[data-vf10] .ov10-sub{max-width:520px;margin:0;font-size:15.5px;line-height:1.55;color:#5A6075}
-html[data-vf10] .ov10-hero .ov10-slot{width:100%;margin-top:30px}
-html[data-vf10] .ov10-sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;animation:none !important}
-html[data-vf10] .ov10-sugg button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 16px;border:1px solid rgba(21,22,28,.07);border-radius:999px;background:rgba(255,255,255,.75);color:#2B2F3E;font:500 13.5px/1 Figtree,Inter,sans-serif;box-shadow:0 2px 10px rgba(44,32,120,.05);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:ov10up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.36s + var(--d,0) * .07s);transition:border-color .18s,box-shadow .18s,transform .18s,background .18s}
-html[data-vf10] .ov10-sugg button svg{color:#A79BE0;transition:transform .18s}
-html[data-vf10] .ov10-sugg button:hover{border-color:#C9C1E6;background:#fff;box-shadow:0 8px 20px rgba(143,128,232,.18);transform:translateY(-1px)}
-html[data-vf10] .ov10-sugg button:hover svg{transform:translateX(2px)}
+/* header: back, the spark, the title (Answers from…), New conversation · History · About */
+html[data-vf10]:not(#a):not(#b) #app .ov10-hd{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:76px;padding:0 18px 0 14px;border-bottom:1px solid #EEEFF4;transition:border-color .4s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.landing .ov10-hd{border-bottom-color:transparent}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ib{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#3F4458;cursor:pointer;transition:background .15s,color .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ib:hover{background:#F1F1F6;color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ib:disabled{color:#BABDCA;background:transparent;cursor:default}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ib[data-t]::after{content:attr(data-t);position:absolute;top:calc(100% + 8px);left:50%;z-index:9;padding:6px 9px;border-radius:8px;background:#15161C;color:#fff;font:500 12px/1.2 Figtree,Inter,sans-serif;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,-3px);transition:opacity .15s,transform .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ib[data-t]:hover::after{opacity:1;transform:translate(-50%,0);transition-delay:.35s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hd > .ov10-ib[data-t]::after{left:0;transform:translate(0,-3px)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hd > .ov10-ib[data-t]:hover::after{transform:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib:last-child::after{left:auto;right:0;transform:translate(0,-3px)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib:last-child:hover::after{transform:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ib[aria-expanded="true"]::after,html[data-vf10]:not(#a):not(#b) #app .ov10-ib:disabled::after{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sp{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.landing .ov10-sp{display:none}
 
-/* the question box */
-html[data-vf10] .ov10-cmp{width:100%}
-html[data-vf10] .ov10-box{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 12px 12px 20px;border:1px solid transparent;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#C2B6F0,#EFB9CE) border-box;box-shadow:0 18px 44px rgba(44,32,120,.11),0 0 0 6px rgba(156,140,240,.06);text-align:left;transition:box-shadow .25s}
-html[data-vf10] .ov10-box:focus-within{box-shadow:0 18px 44px rgba(44,32,120,.14),0 0 0 6px rgba(156,140,240,.16)}
-html[data-vf10] .ov10-in{position:relative}
-html[data-vf10] .ov10-box textarea{display:block;width:100%;min-height:28px;max-height:140px;margin:0;padding:2px 0;border:0;outline:0;resize:none;background:transparent;color:#15161C;font:16.5px/1.5 Figtree,Inter,sans-serif;letter-spacing:-.008em}
-html[data-vf10]:not(#a):not(#b) #app .ov10-box textarea:focus-visible{outline:0 !important}
-html[data-vf10] .ov10-box textarea::placeholder{color:#8A90A8}
-html[data-vf10] .ov10-ph{position:absolute;left:0;top:2px;right:0;font:16.5px/1.5 Figtree,Inter,sans-serif;color:#8A90A8;pointer-events:none;white-space:nowrap;overflow:hidden}
-html[data-vf10] .ov10-caret{display:inline-block;width:2px;height:19px;margin-left:1px;vertical-align:-4px;background:#8E7FD0;animation:ov10blink 1s steps(1) infinite}
-html[data-vf10] .ov10-row{display:flex;align-items:center;gap:10px}
-html[data-vf10] .ov10-ctx{display:inline-flex;align-items:center;gap:7px;min-width:0;height:32px;padding:0 10px 0 11px;border:0;border-radius:999px;background:#F4F3FA;color:#3F4458;font:500 12.5px/1 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s}
-html[data-vf10] .ov10-ctx span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-html[data-vf10] .ov10-ctx svg{flex:none;color:#8A82C8}
-html[data-vf10] .ov10-ctx:hover,html[data-vf10] .ov10-ctx[aria-expanded="true"]{background:#ECE9FA}
-html[data-vf10] .ov10-kh{margin-left:auto;font-size:12px;color:#9AA0B4;white-space:nowrap}
-html[data-vf10] .ov10-send{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:15px;background:linear-gradient(140deg,#8F80E8,#C97AAE);color:#fff;box-shadow:0 8px 18px rgba(143,128,232,.42);cursor:pointer;transition:filter .15s,transform .15s,box-shadow .15s}
-html[data-vf10] .ov10-send:hover{filter:brightness(1.06);box-shadow:0 10px 22px rgba(143,128,232,.5)}
-html[data-vf10] .ov10-send:active{transform:scale(.95)}
-html[data-vf10] .ov10-send.stop{background:linear-gradient(140deg,#5B4BC4,#8F5FB0)}
-html[data-vf10] .ov10-ctxm{position:absolute;left:12px;bottom:calc(100% + 10px);z-index:5;width:min(360px,calc(100% - 24px));padding:14px 16px 16px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(21,22,28,.16),0 0 0 1px rgba(21,22,28,.05);animation:ov10up .2s cubic-bezier(.2,.7,.2,1) both}
-html[data-vf10] .ov10-pg.landing .ov10-ctxm{bottom:auto;top:calc(100% + 10px)}
-html[data-vf10] .ov10-ch{margin:0 0 12px;font-size:12px;line-height:1.45;color:#6B7083}
-html[data-vf10] .ov10-cg{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-html[data-vf10] .ov10-cg > span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A7FC4}
-html[data-vf10] .ov10-cg > div{display:flex;gap:4px;padding:3px;border-radius:12px;background:#F4F3FA}
-html[data-vf10] .ov10-cg button{flex:1;height:32px;border:0;border-radius:9px;background:transparent;color:#4A4F63;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
-html[data-vf10] .ov10-cg button[aria-pressed="true"]{background:#fff;color:#15161C;box-shadow:0 1px 3px rgba(21,22,28,.1)}
-html[data-vf10] .ov10-cg select{height:36px;padding:0 10px;border:1px solid #E3E4EE;border-radius:10px;background:#fff;color:#15161C;font:500 13px/1 Figtree,Inter,sans-serif}
+/* the orb: an iridescent glass bubble drawn by a WebGL shader onto a transparent canvas (the bubble fills about 69% of its canvas, its haze the rest) */
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb{position:relative;display:block;flex:none;width:48px;height:48px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb canvas{display:block;width:100%;height:100%;pointer-events:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:138px;height:138px;margin:-4px 0 2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb.sm{margin:-2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb.xs{width:34px;height:34px;margin:-2px -2px -2px -9px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb.av{width:26px;height:26px;margin:-4px -2px -4px -4px}
+/* without WebGL, a still CSS bubble stands in */
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.nogl .ov10-orb canvas{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.nogl .ov10-orb::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 68% 60%,rgba(250,236,160,.55),rgba(250,236,160,0) 40%),radial-gradient(circle at 50% 62%,#7FDCF6,#B8F0DA 52%,#EEF7FF 78%);border:1.5px solid #8EA9FF;box-shadow:-3px 3px 10px rgba(110,150,255,.45),inset 0 0 6px rgba(120,160,255,.35)}
 
-/* conversation: the thread, a sticky question box, a slim rail */
-html[data-vf10] .ov10-conv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;margin-top:22px}
-html[data-vf10] .ov10-pg.arrive .ov10-conv{animation:ov10in .55s cubic-bezier(.2,.7,.2,1) both}
-html[data-vf10] .ov10-col{display:flex;flex-direction:column;min-width:0}
-html[data-vf10] .ov10-th{display:flex;flex-direction:column;gap:44px;padding-bottom:28px}
-html[data-vf10] .ov10-col .ov10-slot{position:sticky;bottom:18px;z-index:3;padding-top:22px;background:linear-gradient(to bottom,rgba(243,244,251,0),rgba(243,244,251,.92) 36%)}
-html[data-vf10] .ov10-col .ov10-box{padding:12px 10px 10px 18px;gap:8px;border-radius:22px}
-html[data-vf10] .ov10-col .ov10-box textarea{font-size:15.5px}
-html[data-vf10] .ov10-col .ov10-send{width:40px;height:40px;border-radius:13px}
-html[data-vf10] .ov10-t{display:flex;flex-direction:column;gap:18px;scroll-margin-top:24px}
-html[data-vf10] .ov10-t + .ov10-t{padding-top:40px;border-top:1px solid rgba(21,22,28,.07)}
-html[data-vf10] .ov10-qrow{display:flex;align-items:flex-start;gap:14px;animation:ov10up .45s cubic-bezier(.2,.7,.2,1) both}
-html[data-vf10] .ov10-av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#E7E8F6;color:#3F4796;font-size:12px;font-weight:600}
-html[data-vf10]:not(#a):not(#b) #app .ov10-qh{margin:3px 0 9px;font-size:25px;line-height:1.22;font-weight:500 !important;letter-spacing:-.024em !important;color:#15161C;overflow-wrap:anywhere}
-html[data-vf10] .ov10-meta{display:flex;flex-wrap:wrap;gap:6px}
-html[data-vf10] .ov10-meta span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(21,22,28,.07);font-size:12px;color:#4A4F63}
-html[data-vf10] .ov10-ans{display:flex;gap:14px;padding:20px 22px;border-radius:22px;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(44,32,120,.07);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:ov10up .5s cubic-bezier(.2,.7,.2,1) .08s both}
-html[data-vf10] .ov10-ab{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
-html[data-vf10] .ov10-tr{display:flex;flex-wrap:wrap;gap:6px}
-html[data-vf10] .ov10-t:not(.run) .ov10-tr:not(:has(.ov10-tc)){display:none}
-html[data-vf10] .ov10-tc,html[data-vf10] .ov10-st{display:inline-flex;align-items:center;gap:6px;height:26px;max-width:100%;padding:0 10px;border:1px solid rgba(21,22,28,.05);border-radius:999px;background:#F7F6FC;font-size:12px;color:#4A4F63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-vf10] .ov10-tc svg{flex:none;color:#2BA275}
-html[data-vf10] .ov10-tc.in{animation:ov10up .3s cubic-bezier(.2,.7,.2,1) both}
-html[data-vf10] .ov10-st{display:none;color:#5B4BC4;border-color:rgba(143,128,232,.25);background:rgba(241,239,251,.9)}
-html[data-vf10] .ov10-t.run .ov10-st{display:inline-flex}
-html[data-vf10] .ov10-st i{flex:none;width:20px;height:6px;background:radial-gradient(circle,#8E7FD0 2.3px,transparent 2.5px) 0 50%/7px 6px repeat-x;animation:ov10dots 1s steps(3) infinite}
-html[data-vf10] .ov10-sum{margin:0;font-size:17px;line-height:1.6;color:#15161C}
-html[data-vf10] .ov10-sum mark{background:none;color:#5B4BC4;font-weight:600}
-html[data-vf10] .ov10-sum:empty{display:none}
-html[data-vf10] .ov10-byl{margin:0}
-html[data-vf10] .ov10-chips{display:flex;flex-wrap:wrap;gap:8px}
-html[data-vf10] .ov10-chips button{padding:8px 13px;border:1px solid rgba(21,22,28,.08);border-radius:999px;background:#fff;color:#2B2F3E;font:500 13px/1.3 Figtree,Inter,sans-serif;cursor:pointer}
-html[data-vf10] .ov10-chips button:hover{border-color:#C9C1E6;background:#F7F5FD}
-html[data-vf10] .ov10-cs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-html[data-vf10] .ov10-cs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-html[data-vf10] .ov10-cs.n2 > :nth-child(3):last-child{grid-column:1 / -1}
-html[data-vf10] .ov10-cs:empty{display:none}
-@media (max-width:1279px){html[data-vf10] .ov10-conv{grid-template-columns:minmax(0,1fr)}html[data-vf10] .ov10-pg .ov10-rail{display:none}}
-@media (max-width:1100px){html[data-vf10] .ov10-cs.n2{grid-template-columns:minmax(0,1fr)}}
+/* the sky: soft pastel light in the corners of the landing; in a conversation a faint wash at the top that brightens while an answer is made */
+/* the sky: four soft washes of lavender, pink, peach and rose (40% fainter than they first were) */
+html[data-vf10]:not(#a):not(#b) #app .ov10-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .9s ease}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sky i{position:absolute;border-radius:50%;transition:opacity .9s ease}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sky i:nth-child(1){left:-14%;top:-38%;width:60%;height:80%;background:radial-gradient(closest-side,rgba(170,158,255,.25),rgba(170,158,255,0))}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sky i:nth-child(2){right:-12%;top:-40%;width:56%;height:78%;background:radial-gradient(closest-side,rgba(255,182,210,.24),rgba(255,182,210,0));animation-delay:-8s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sky i:nth-child(3){left:-16%;bottom:-44%;width:52%;height:72%;background:radial-gradient(closest-side,rgba(255,206,182,.22),rgba(255,206,182,0));animation-delay:-14s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sky i:nth-child(4){right:-14%;bottom:-42%;width:56%;height:74%;background:radial-gradient(closest-side,rgba(255,170,196,.23),rgba(255,170,196,0));animation-delay:-4s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.conv .ov10-sky{opacity:.5}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.conv .ov10-sky i:nth-child(n+3){opacity:0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.conv.busy .ov10-sky{opacity:1}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg > :not(.ov10-sky){position:relative}
 
-/* cards: the Overview's components, lifted onto white */
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov8-card.ov10-c{gap:14px;padding:20px;border:0;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(21,22,28,.04),0 10px 28px rgba(44,32,120,.08)}
-html[data-vf10] .ov10-c.in{animation:ov10up .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * .08s)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1{max-width:100%;margin:0;font-size:21px !important;line-height:1.25 !important;font-weight:500 !important;letter-spacing:-.018em !important;color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1.q{font-size:18px !important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* the title control: the name, a Beta tag and a chevron as one quiet chip. At rest it's just text; on hover and while its menu is open it lifts to a white chip with a hairline, like the icon group on the right */
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:0 !important;height:auto !important;margin:0 0 0 -10px;padding:4px 8px 4px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;line-height:1.25;cursor:pointer;transition:background .15s,box-shadow .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb::before{content:"";position:absolute;inset:-6px -2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb:hover,html[data-vf10]:not(#a):not(#b) #app .ov10-tb[aria-expanded="true"]{background:rgba(255,255,255,.86);box-shadow:0 0 0 1px rgba(21,22,28,.07),0 2px 6px rgba(21,22,28,.06)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb:focus-visible{outline:2px solid #6A55C8;outline-offset:2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb > svg{flex:none;width:16px;height:16px;margin-left:-2px;color:#8A8FA3;transition:transform .2s,color .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb:hover > svg,html[data-vf10]:not(#a):not(#b) #app .ov10-tb[aria-expanded="true"] > svg{color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tb[aria-expanded="true"] > svg{transform:rotate(180deg)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-beta{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:rgba(106,85,200,.1);color:#5B4BC4;font-size:12px;font-weight:600;line-height:1;letter-spacing:.01em}
+/* under a question it's the subtitle: smaller and grey, its text in line with the question's */
+html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb{margin:2px 0 0 -8px;padding:2px 6px 2px 8px;gap:6px;border-radius:9px;font-size:13px;font-weight:400;letter-spacing:0;color:#5A6075}
+html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb > svg{width:14px;height:14px;margin-left:-1px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-h1.q + .ov10-tb .ov10-beta{height:17px;padding:0 6px;font-weight:500}
+html[data-vf10]:not(#a):not(#b) #app .ov10-grp{flex:none;display:flex;gap:2px;padding:4px;border-radius:16px;background:#F4F4F8}
+html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib{width:38px;height:38px;border-radius:12px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib:hover:not(:disabled),html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib[aria-expanded="true"]{background:#fff;color:#15161C;box-shadow:0 1px 3px rgba(21,22,28,.08)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib[aria-expanded="true"]{color:#5B4BC4}
+/* the thinking line: a crisp gradient on the header's bottom edge, its colours drifting slowly, with a soft glow fading straight down from it */
+html[data-vf10]:not(#a):not(#b) #app .ov10-line{position:absolute;left:0;right:0;top:calc(100% - 1px);height:2px;pointer-events:none;opacity:0;transition:opacity .6s ease;background:linear-gradient(90deg,#8E7FD0,#D9789E 25%,#F2A27E 50%,#7FA7F0 75%,#8E7FD0) 0 0/200% 100% repeat-x}
+html[data-vf10]:not(#a):not(#b) #app .ov10-line::after{content:"";position:absolute;left:0;right:0;top:2px;height:36px;background:linear-gradient(90deg,#8E7FD0,#D9789E 25%,#F2A27E 50%,#7FA7F0 75%,#8E7FD0) 0 0/200% 100% repeat-x;opacity:.2;-webkit-mask:linear-gradient(#000,rgba(0,0,0,.4) 30%,transparent);mask:linear-gradient(#000,rgba(0,0,0,.4) 30%,transparent)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line{opacity:1}
+
+/* popovers */
+html[data-vf10]:not(#a):not(#b) #app .ov10-pop{position:absolute;top:calc(100% + 6px);z-index:8;width:340px;max-width:calc(100% - 24px);padding:12px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(21,22,28,.16),0 0 0 1px rgba(21,22,28,.05);text-align:left}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pop[hidden]{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-mm{left:114px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hm,html[data-vf10]:not(#a):not(#b) #app .ov10-im{right:14px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pop h3{margin:2px 0 8px 6px;font-size:12px !important;line-height:1.3 !important;font-weight:600 !important;letter-spacing:.02em !important;color:#6B7083}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px;border:0;border-radius:12px;background:transparent;color:#15161C;font-family:inherit;text-align:left;cursor:pointer;transition:background .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt + .ov10-opt{margin-top:2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt:hover:not(:disabled){background:#F6F6FA}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt[aria-pressed="true"]{background:#F3F1FC}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt:disabled{cursor:default;opacity:.62}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt .ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px #ECECF3;color:#5B4BC4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt b{font-size:14px;font-weight:600}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt small{font-size:12.5px;line-height:1.4;color:#5A6075}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt > svg{flex:none;margin-top:9px;color:#5B4BC4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-im ul{display:flex;flex-direction:column;gap:11px;margin:0;padding:2px 6px 4px;list-style:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-im li{display:flex;gap:10px;font-size:13px;line-height:1.45;color:#3F4458}
+html[data-vf10]:not(#a):not(#b) #app .ov10-im li svg{flex:none;width:16px;height:16px;margin-top:1px;color:#6A55C8}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hm .ov10-list{max-height:330px;overflow:auto;border-radius:14px;background:#F7F7FA}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hm .ov10-ri{border-radius:0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hm .ov10-ri + .ov10-ri{border-top:1px solid #EFEFF4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hm .ov10-ri i{width:34px;height:34px;border-radius:10px;background:#fff;color:#6B7083}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hm .ov10-ri{min-height:50px;font-size:13.5px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-clr{display:block;margin:8px 0 0 auto;padding:6px 8px;border:0;border-radius:8px;background:none;color:#BE2330;font:500 12.5px/1 Figtree,Inter,sans-serif;cursor:pointer}
+html[data-vf10]:not(#a):not(#b) #app .ov10-clr:hover{background:#FDECEE}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pe{margin:0 6px 6px;font-size:13px;line-height:1.45;color:#5A6075}
+
+/* ---------- the body: the landing, or the conversation ---------- */
+html[data-vf10]:not(#a):not(#b) #app .ov10-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D9DAE4 transparent}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.conv .ov10-land,html[data-vf10]:not(#a):not(#b) #app .ov10-pg.landing .ov10-th{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-land{display:flex;flex-direction:column;align-items:center;width:100%;max-width:900px;margin:auto;padding:20px 24px 28px;text-align:center}
+/* the greeting: Figtree Regular, with the name in Instrument Serif italic a size up, filled with the orb's blue, lilac and rose (the right padding keeps the italic's last stroke inside the fill) */
+html[data-vf10]:not(#a):not(#b) #app .ov10-land h2.ov10-hi{margin:0;font-size:44px !important;line-height:1.15 !important;font-weight:400 !important;letter-spacing:-.03em !important;color:#1D1F2E}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hi em{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:1.28em;line-height:1;letter-spacing:-.01em;padding-right:.06em;background:linear-gradient(95deg,#4F86F0 0%,#8C74F0 45%,#D77BB4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[data-vf10]:not(#a):not(#b) #app .ov10-land p.ov10-sub{max-width:620px;margin:10px 0 0;font-size:16px;line-height:1.5;color:#4E5468}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sub a{color:#6A55C8;text-decoration:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sub a:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sugg button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 13px;border:0;border-radius:999px;background:#F1F1F6;color:#2B2F3E;font:500 14px/1 Figtree,Inter,sans-serif;letter-spacing:-.006em;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sugg button svg{flex:none;color:#6A55C8}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sugg button:hover{background:#ECE9FB;transform:translateY(-1px)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sugg button:active{transform:scale(.98)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-rec{width:100%;max-width:760px;margin-top:30px;padding-top:20px;text-align:left;background:linear-gradient(90deg,rgba(150,136,240,0),rgba(150,136,240,.38) 30%,rgba(240,160,196,.34) 70%,rgba(240,160,196,0)) top/100% 1px no-repeat}
+html[data-vf10]:not(#a):not(#b) #app .ov10-rec[hidden]{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-rec h3{margin:0 0 6px 4px;font-size:19px !important;line-height:1.3 !important;font-weight:600 !important;letter-spacing:-.012em !important;color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-list{display:flex;flex-direction:column;border-radius:16px;overflow:hidden}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ri{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0 14px 0 6px;border:0;border-radius:14px;background:transparent;color:#15161C;font:15px/1.35 Figtree,Inter,sans-serif;letter-spacing:-.006em;text-align:left;cursor:pointer;transition:background .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ri:hover{background:rgba(21,22,28,.04)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ri i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:linear-gradient(140deg,#ECE8FE,#FCE8F0);color:#5B4BC4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ri em{flex:1;min-width:0;font-style:normal;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ri small{flex:none;font-size:12.5px;color:#7D8297}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ri.on em{font-weight:500;color:#4B3FB0}
+/* arriving on the landing: the greeting sharpens out of a blur, then the rest rises in */
+
+/* the conversation: your question on the right, the answer in a grey bubble, newest at the bottom */
+html[data-vf10]:not(#a):not(#b) #app .ov10-th{display:flex;flex-direction:column;gap:0;width:100%;max-width:928px;margin:auto auto 0;padding:28px 24px 14px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-t{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-t + .ov10-t{margin-top:30px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-t > * + *{margin-top:16px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-me{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:78%}
+html[data-vf10]:not(#a):not(#b) #app .ov10-me small,html[data-vf10]:not(#a):not(#b) #app .ov10-who small{font-size:12px;font-weight:400;color:#7D8297}
+html[data-vf10]:not(#a):not(#b) #app .ov10-who small{margin-left:-1px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-t p.ov10-qb{margin:0;padding:12px 18px;border-radius:22px;background:#E9E5FB;font-size:15px;line-height:1.45;color:#15161C;overflow-wrap:anywhere;white-space:pre-wrap}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;max-width:100%;height:42px;padding:0 18px 0 14px;border-radius:999px;background:#F1F1F6;color:#3F4458;font-size:14.5px;line-height:1;letter-spacing:-.006em}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step .ov10-stt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:linear-gradient(90deg,#3F4458 0 40%,#A9ADC0 50%,#3F4458 60% 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-vf10]:not(#a):not(#b) #app [data-ov10-steps] > svg{flex:none;color:#8A90A8;transition:transform .2s}
+html[data-vf10]:not(#a):not(#b) #app [data-ov10-steps][aria-expanded="true"] > svg{transform:rotate(90deg)}
+html[data-vf10]:not(#a):not(#b) #app ol.ov10-steps{display:flex;flex-direction:column;gap:7px;margin:0;padding:12px 14px;border-radius:14px;background:#fff;list-style:none;font-size:13px;line-height:1.4;color:#4A4F63}
+html[data-vf10]:not(#a):not(#b) #app ol.ov10-steps[hidden]{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-steps li{display:flex;align-items:flex-start;gap:8px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-steps li svg{flex:none;margin-top:1px;color:#2BA275}
+html[data-vf10]:not(#a):not(#b) #app .ov10-a{display:flex;flex-direction:column;gap:0;min-width:0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-a > .ov10-bub{margin-top:8px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-a.empty{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-who{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub{display:flex;flex-direction:column;gap:0;min-width:0;padding:16px 18px 18px;border-radius:22px;background:#F4F4F8}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub > * + *{margin-top:14px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub > .ov10-steps{margin-top:8px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub > * + p.ov10-sum{margin-top:14px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-show{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin:-4px 0 -4px -6px !important;padding:5px 6px;border:0;border-radius:8px;background:transparent;color:#4E5468;font:500 13.5px/1 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-show:hover{background:#EBEBF2;color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub p.ov10-sum{margin:0;font-size:16px;line-height:1.6;color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sum mark{background:none;color:#5B4BC4;font-weight:600}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sum:empty,html[data-vf10]:not(#a):not(#b) #app .ov10-tail:empty{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tail{display:flex;flex-direction:column;gap:12px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tail > :is(.ov10-chips,.ov10-retry){align-self:flex-start}
+html[data-vf10]:not(#a):not(#b) #app .ov10-chips{display:flex;flex-wrap:wrap;gap:8px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-chips button{padding:9px 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #E8E8F0;color:#2B2F3E;font:500 13px/1.3 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s,box-shadow .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-chips button:hover{background:#F3F1FC;box-shadow:0 0 0 1px #D9D3F5}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cs.n2 > :nth-child(3):last-child{grid-column:1 / -1}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cs:empty{display:none}
+
+/* cards: the Overview's own components, on white inside the bubble */
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov8-card.ov10-c{display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;padding:16px 16px 14px;border:1px solid #ECECF3;border-radius:16px;background:#fff;box-shadow:none}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-ch{margin:0}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-ch h3{font-size:15.5px;line-height:21px;font-weight:600 !important;letter-spacing:-.012em !important}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-sub{margin-top:3px;font-size:12.5px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-ch h3{font-size:14.5px !important;line-height:20px !important;font-weight:600 !important;letter-spacing:-.01em !important}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-sub{margin-top:2px;font-size:12px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-sum{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-sm{padding:12px 14px;gap:4px;border-radius:14px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-sm b{font-size:22px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-sm .l{overflow:visible;white-space:normal;line-height:1.35}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-tbl{max-height:360px;overflow:auto;margin:0 -4px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-tbl thead th{position:sticky;top:0;background:#fff}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-hb{gap:13px}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-hb li{grid-template-columns:minmax(96px,34%) minmax(0,1fr) 56px;gap:12px}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hb{gap:11px}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hb li{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:2px 0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-hb{gap:11px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-hb li{grid-template-columns:minmax(80px,34%) minmax(0,1fr) 50px;gap:10px;font-size:12.5px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hb li{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:1px 0}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hl{grid-column:1;grid-row:1;overflow:visible;white-space:normal;line-height:1.35}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hv{grid-column:2;grid-row:1;align-self:start}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-ht{grid-column:1 / -1;grid-row:2;height:8px}
-html[data-vf10] .ov10-cf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid #F0F0F6}
-html[data-vf10] .ov10-go{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border:0;border-radius:999px;background:#F2F0FC;color:#4B3FB0;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s}
-html[data-vf10] .ov10-go:hover{background:#E8E3FB}
-html[data-vf10] .ov10-go svg{transition:transform .18s}
-html[data-vf10] .ov10-go:hover svg{transform:translateX(2px)}
-html[data-vf10] .ov10-by{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#7D8297;white-space:nowrap}
-html[data-vf10] .ov10-by svg{flex:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-ht{grid-column:1 / -1;grid-row:2;height:7px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-go{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:auto;padding:4px 0;border:0;background:none;color:#5B4BC4;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
+html[data-vf10]:not(#a):not(#b) #app .ov10-go:hover{color:#3F2FA8;text-decoration:underline;text-underline-offset:3px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-go svg{transition:transform .18s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-go:hover svg{transform:translateX(2px)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-act{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border:1px solid #ECECF3;border-radius:16px;background:#fff}
+html[data-vf10]:not(#a):not(#b) #app .ov10-act b{display:block;font-size:12px;font-weight:500;color:#646A7E}
+html[data-vf10]:not(#a):not(#b) #app .ov10-act span{font-size:14.5px;font-weight:500}
+html[data-vf10]:not(#a):not(#b) #app .ov10-act button{flex:none;height:38px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(140deg,#8F80E8,#C97AAE);color:#fff;font:500 13.5px/1 Figtree,Inter,sans-serif;box-shadow:0 6px 16px rgba(143,128,232,.3);cursor:pointer}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub p.ov10-note{margin:0;padding-left:10px;border-left:2px solid #E5A3BE;font-size:13px;line-height:1.5;color:#585E73}
+html[data-vf10]:not(#a):not(#b) #app .ov10-retry{align-self:flex-start;height:36px;padding:0 16px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #E3E3EC;color:#15161C;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
+html[data-vf10]:not(#a):not(#b) #app .ov10-retry:hover{background:#F3F1FC}
 
-/* skeletons, shaped like the card that is coming */
-html[data-vf10] .ov10-skc .ov10-sk i,html[data-vf10] .ov10-skc .ov10-sk span{display:block;border-radius:8px;background:linear-gradient(90deg,#EFEFF7 0,#F8F8FC 45%,#EFEFF7 90%) 0 0/220% 100%;animation:ov10sh 1.3s linear infinite}
-html[data-vf10] .ov10-sk{display:flex;flex-direction:column;gap:10px}
-html[data-vf10] .ov10-sk.h i:first-child{width:46%;height:14px}
-html[data-vf10] .ov10-sk.h i:last-child{width:28%;height:10px}
-html[data-vf10] .ov10-sk.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-html[data-vf10] .ov10-sk.k i{height:76px;border-radius:14px}
-html[data-vf10] .ov10-sk.l i{height:180px;border-radius:14px}
-html[data-vf10] .ov10-sk.t i,html[data-vf10] .ov10-sk.b i{height:16px}
-html[data-vf10]:not(#a) .ov10-skc .ov10-sk.b span{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;background:none;animation:none}
-html[data-vf10] .ov10-sk.b span i{height:58px;border-radius:14px}
+/* ---------- the question box: a floating card, in the middle of the landing and docked at the bottom of a conversation ---------- */
+html[data-vf10]:not(#a):not(#b) #app .ov10-slot{width:100%;max-width:760px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-land .ov10-slot{margin-top:26px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-dock{flex:none;padding:8px 24px 0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.landing .ov10-dock{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-dock .ov10-slot{margin:0 auto}
+html[data-vf10]:not(#a):not(#b) #app .ov10-dock::before{content:"";position:absolute;left:0;right:10px;bottom:100%;height:24px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cmp{position:relative;text-align:left}
+html[data-vf10]:not(#a):not(#b) #app .ov10-box{display:flex;flex-direction:column;gap:8px;padding:14px 10px 10px 16px;border:1px solid transparent;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,rgba(150,136,240,.5),rgba(240,160,196,.42) 50%,rgba(136,176,246,.48)) border-box;box-shadow:0 14px 40px rgba(70,56,160,.1),0 2px 6px rgba(21,22,28,.04);transition:box-shadow .25s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-box:focus-within{box-shadow:0 16px 46px rgba(91,75,196,.16),0 0 0 4px rgba(150,136,240,.13)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-in{display:flex;align-items:flex-start;gap:10px;padding-right:6px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-qi{flex:none;display:grid;place-items:center;height:26px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-in textarea{flex:1;min-width:0;display:block;height:26px;max-height:132px;margin:0;padding:1px 0;border:0;outline:0;resize:none;background:transparent;box-shadow:none;color:#15161C;font:16px/1.55 Figtree,Inter,sans-serif;letter-spacing:-.006em}
+html[data-vf10]:not(#a):not(#b) #app .ov10-in textarea::placeholder{color:#7D8297;opacity:1}
+html[data-vf10]:not(#a):not(#b) #app .ov10-in textarea:focus-visible{outline:0 !important}
+html[data-vf10]:not(#a):not(#b) #app .ov10-row{display:flex;align-items:center;gap:10px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctx{display:inline-flex;align-items:center;gap:6px;min-width:0;height:32px;padding:0 9px 0 10px;border:0;border-radius:999px;background:#F4F4F8;color:#4A4F63;font:500 12.5px/1 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctx span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctx > svg{flex:none;width:15px;height:15px;color:#7D74C6}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctx > svg:last-child{width:13px;height:13px;color:#8A90A8;transition:transform .2s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctx[aria-expanded="true"] > svg:last-child{transform:rotate(180deg)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctx:hover,html[data-vf10]:not(#a):not(#b) #app .ov10-ctx[aria-expanded="true"]{background:#ECE9FB;color:#4B3FB0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-kh{margin-left:auto;font-size:12px;color:#9AA0B4;white-space:nowrap}
+html[data-vf10]:not(#a):not(#b) #app .ov10-send{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#E4E5EC;color:#fff;cursor:pointer;transition:background .2s,box-shadow .2s,transform .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-send.on,html[data-vf10]:not(#a):not(#b) #app .ov10-send.stop{background:#1C1A33;box-shadow:0 4px 12px rgba(28,26,51,.25)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-send:active{transform:scale(.94)}
+html[data-vf10]:not(#a):not(#b) #app p.ov10-fine{flex:none;margin:0;padding:8px 24px 12px;text-align:center;font-size:12px;line-height:1.4;color:#7D8297}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg > .ov10-ctxm{position:absolute;left:0;top:0;z-index:20;}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm{width:min(360px,calc(100% - 16px));padding:14px 16px 16px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(21,22,28,.16),0 0 0 1px rgba(21,22,28,.05)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm[hidden]{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm p.ov10-ch{margin:0 0 12px;font-size:12px;line-height:1.45;color:#6B7083}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg > span{font-size:12px;font-weight:600;color:#4A4F63}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg > div{display:flex;gap:4px;padding:3px;border-radius:12px;background:#F4F3FA}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg button{flex:1;height:32px;border:0;border-radius:9px;background:transparent;color:#4A4F63;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg button[aria-pressed="true"]{background:#fff;color:#15161C;box-shadow:0 1px 3px rgba(21,22,28,.1)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg select{height:36px;padding:0 10px;border:1px solid #E3E4EE;border-radius:10px;background:#fff;color:#15161C;font:500 13px/1 Figtree,Inter,sans-serif}
 
-/* proposals, notes, retry */
-html[data-vf10] .ov10-act{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 18px;border:1px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#C9BFF0,#F0C4D5) border-box;box-shadow:0 8px 22px rgba(44,32,120,.07)}
-html[data-vf10] .ov10-act b{display:block;font-size:12px;font-weight:500;color:#646A7E}
-html[data-vf10] .ov10-act span{font-size:14.5px;font-weight:500}
-html[data-vf10] .ov10-act button{flex:none;height:38px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(140deg,#8F80E8,#C97AAE);color:#fff;font:500 13.5px/1 Figtree,Inter,sans-serif;box-shadow:0 6px 16px rgba(143,128,232,.35);cursor:pointer}
-html[data-vf10] .ov10-retry{align-self:flex-start;height:36px;padding:0 16px;border:1px solid rgba(21,22,28,.1);border-radius:999px;background:#fff;color:#15161C;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
-html[data-vf10] .ov10-note{margin:0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid rgba(229,163,190,.45);font-size:13px;line-height:1.5;color:#585E73}
-
-/* the rail */
-html[data-vf10] .ov10-rail{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px}
-html[data-vf10] .ov10-pg.arrive .ov10-rail{animation:ov10in .6s cubic-bezier(.2,.7,.2,1) .12s both}
-html[data-vf10] .ov10-rc{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.82);border:1px solid rgba(21,22,28,.05);box-shadow:0 8px 24px rgba(44,32,120,.05)}
-html[data-vf10] .ov10-rc h5{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A7FC4}
-html[data-vf10] .ov10-kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px;color:#646A7E}
-html[data-vf10] .ov10-kv b{font-weight:500;color:#15161C;text-align:right}
-html[data-vf10] .ov10-rch{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;border:0;border-top:1px solid #F1F1F6;background:none;color:#15161C;font:13px/1.35 Figtree,Inter,sans-serif;text-align:left;cursor:pointer}
-html[data-vf10] .ov10-rch:first-of-type{border-top:0}
-html[data-vf10] .ov10-rch > span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#F1EFFB;color:#5B4BC4}
-html[data-vf10] .ov10-rch em{flex:1;font-style:normal}
-html[data-vf10] .ov10-rch b{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;color:#4B3FB0}
-html[data-vf10] .ov10-ok{display:flex;gap:9px;margin:0;font-size:13px;line-height:1.45;color:#3F4458}
-html[data-vf10] .ov10-ok svg{flex:none;margin-top:1px;color:#2BA275}
-html[data-vf10] .ov10-rq{display:block;width:100%;padding:8px 0;border:0;border-top:1px solid #F1F1F6;background:none;color:#3F4458;font:13px/1.4 Figtree,Inter,sans-serif;text-align:left;cursor:pointer}
-html[data-vf10] .ov10-rq:first-of-type{border-top:0}
-html[data-vf10] .ov10-rq:hover,html[data-vf10] .ov10-rq.on{color:#4B3FB0}
-html[data-vf10] .ov10-rq.on{font-weight:500}
-
-/* the way back from the Overview */
-html[data-vf10] .ov10-back{position:fixed;z-index:70;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:8px 8px 8px 10px;border-radius:999px;background:rgba(21,22,28,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-family:Figtree,Inter,sans-serif;box-shadow:0 16px 40px rgba(21,22,28,.28);animation:ov10up .35s cubic-bezier(.2,.7,.2,1) both}
+/* ---------- the way back from the Overview ---------- */
+html[data-vf10] .ov10-back{position:fixed;z-index:70;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:8px 8px 8px 8px;border-radius:999px;background:rgba(21,22,28,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-family:Figtree,Inter,sans-serif;box-shadow:0 16px 40px rgba(21,22,28,.28)}
 html[data-vf10] .ov10-back[hidden]{display:none}
 @media (min-width:821px){html[data-vf10] .ov10-back{left:calc(264px + (100vw - 264px) / 2)}}
+html[data-vf10] .ov10-back .s{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff}
 html[data-vf10] .ov10-back .q{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13.5px;color:#D6D3EA}
 html[data-vf10] .ov10-back .q b{color:#fff;font-weight:500}
 html[data-vf10] .ov10-back .b{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#15161C;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
 html[data-vf10] .ov10-back .x{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#B9B6CF;cursor:pointer}
 html[data-vf10] .ov10-back .x:hover{background:rgba(255,255,255,.1);color:#fff}
+html[data-vf10] .ov10-back :is(button):focus-visible{outline:2px solid #B9B0F0;outline-offset:2px}
 html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
-html[data-vf10]:has(.ov10-view:not([hidden]) .ov10-pg.conv) .review{bottom:104px}
-@media (max-width:820px){html[data-vf10]:has(.ov10-view:not([hidden]) .ov10-pg.conv) .review{bottom:176px}}
-html[data-vf10] .ov10-flash{animation:ov10flash 1.8s ease-out}
-@keyframes ov10flash{0%,30%{box-shadow:0 0 0 3px rgba(142,127,208,.55),0 10px 30px rgba(142,127,208,.18)}100%{box-shadow:0 0 0 3px rgba(142,127,208,0)}}
-html[data-vf10] :is(.ov10-pg,.ov10-back) :is(button,textarea,select):focus-visible{outline:2px solid #646EC2;outline-offset:2px}
+@media (min-width:821px){html[data-vf10]:has(.ov10-view:not([hidden])) .review{bottom:6px;right:6px}}
 
-/* phones: smaller hero, the box above the tab bar */
-@media (max-width:820px){html[data-vf10]:not(#a):not(#b) #app .ov10-hl{font-size:30px;margin-top:22px}html[data-vf10] .ov10-orb.lg{width:76px;height:76px}html[data-vf10] .ov10-kh{display:none}html[data-vf10] .ov10-col .ov10-slot{bottom:92px}html[data-vf10] .ov10-top{flex-wrap:wrap}html[data-vf10] .ov10-mode{order:3}html[data-vf10] .ov10-back{bottom:96px}html[data-vf10]:not(#a):not(#b) #app .ov10-qh{font-size:21px}html[data-vf10] .ov10-ans{padding:16px}html[data-vf10] .ov10-ans > .ov10-orb{display:none}html[data-vf10] .ov10-pg.landing .ov10-tl{display:none}}
-@media (prefers-reduced-motion:reduce){html[data-vf10] :is(.ov10-orb,.ov10-orb i,.ov10-glyph,.ov10-glyph i,.ov10-nav,.ov10-aura i,.ov10-hl em,.ov10-hero > *,.ov10-sugg button,.ov10-conv,.ov10-rail,.ov10-qrow,.ov10-ans,.ov10-c.in,.ov10-tc.in,.ov10-flash,.ov10-st i,.ov10-sk i,.ov10-sk span,.ov10-mode::before,.ov10-caret,.ov10-back){animation:none !important}html[data-vf10]:not(#a):not(#b) .side .nav a.ov10-nav::before{animation:none !important}}
+/* ---------- narrower screens ---------- */
+/* shorter screens: a tighter landing, so it fits without scrolling */
+@media (min-width:821px) and (max-height:920px){
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land{padding:8px 24px 16px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:112px;height:112px;margin:-6px 0 0}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land h2.ov10-hi{font-size:40px !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land p.ov10-sub{margin-top:6px;font-size:15px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land .ov10-slot{margin-top:18px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sugg{margin-top:14px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sugg button{height:36px;font-size:13.5px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-rec{margin-top:20px;padding-top:12px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-rec h3{font-size:16px !important;margin-bottom:2px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ri{min-height:46px;font-size:14px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ri i{width:32px;height:32px;border-radius:9px}
+}
+@media (max-width:1100px){html[data-vf10]:not(#a):not(#b) #app .ov10-cs.n2{grid-template-columns:minmax(0,1fr)}html[data-vf10]:not(#a):not(#b) #app .ov10-kh{display:none}html[data-vf10]:not(#a):not(#b) #app .ov10-ctx{margin-right:auto}}
+@media (max-width:820px){
+  html[data-vf10]:not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9) #app .main:has(> .ov10-view:not([hidden])){padding:8px 8px 84px !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov8.ov10-pg{height:calc(100vh - 173px);height:calc(100dvh - 173px);min-height:420px;border-radius:20px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-hd{min-height:60px;gap:8px;padding:0 8px 0 12px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-hd > .ov10-ib:first-child{display:none}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sp{width:36px;height:36px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sp .ov10-orb{width:40px;height:40px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1{font-size:18px !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1.q{font-size:15.5px !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-tb .ov10-beta{display:none}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-grp{padding:3px;gap:0}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib{width:34px;height:34px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ib[data-t]::after{display:none}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pop{left:10px;right:10px;width:auto;max-width:none}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land{padding:20px 16px 24px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land h2.ov10-hi{font-size:32px !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:108px;height:108px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land .ov10-slot{margin-top:20px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-land p.ov10-sub{font-size:14.5px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sugg{gap:8px;margin-top:20px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sugg button{height:38px;font-size:13.5px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-rec{margin-top:26px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ri{min-height:52px;font-size:14px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-th{gap:24px;padding:18px 12px 10px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-me{max-width:88%}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-bub{padding:14px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-dock{padding:6px 10px 0}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-box{padding:12px 8px 8px 14px;border-radius:20px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-kh{display:none}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ctx{margin-right:auto}
+  html[data-vf10]:not(#a):not(#b) #app p.ov10-fine{padding:6px 12px 8px;font-size:11px}
+  html[data-vf10]:has(.ov10-view:not([hidden])) .review{bottom:200px}
+  html[data-vf10] .ov10-back{bottom:96px}
+}
+/* ov10 motion block: every animation on the AI page, only without reduced motion, and heavy enough to outrank the theme rule that freezes animations once the app is ready */
+@media (prefers-reduced-motion:no-preference){
+  html[data-vf10]:not(#a):not(#b) .ov10-glyph i{animation:ov10turn 6s linear infinite !important}
+    html[data-vf10]:not(#a):not(#b) #app .ov10-sky i{animation:ov10drift 24s ease-in-out infinite alternate !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line,html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line::after{animation:ov10flow 5s linear infinite !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pop{animation:ov10pop .18s cubic-bezier(.2,.7,.2,1) both !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-land .ov10-orb{animation:ov10orbin 1s cubic-bezier(.22,1,.36,1) backwards !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-hi{animation:ov10reveal .8s cubic-bezier(.22,1,.36,1) .1s backwards !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-sub{animation:ov10up .6s cubic-bezier(.22,1,.36,1) .2s both !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-land .ov10-slot{animation:ov10up .7s cubic-bezier(.22,1,.36,1) .26s both !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-sugg button{animation:ov10up .55s cubic-bezier(.22,1,.36,1) calc(.36s + var(--d,0) * .06s) both !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-rec{animation:ov10up .6s cubic-bezier(.22,1,.36,1) .5s both !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-step .ov10-stt{animation:ov10shim 2.4s linear infinite !important}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm{animation:ov10pop .18s cubic-bezier(.2,.7,.2,1) both !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-back{animation:ov10up .35s cubic-bezier(.2,.7,.2,1) both !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-flash{animation:ov10flash 1.8s ease-out !important}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-vf10] :is(.ov10-glyph i,.ov10-sky i,.ov10-orb,.ov10-sp .ov10-orb,.ov10-line,.ov10-line::after,.ov10-pop,.ov10-hi,.ov10-sub,.ov10-sugg button,.ov10-rec,.ov10-step i b,.ov10-step .ov10-stt,.ov10-ctxm,.ov10-back,.ov10-flash){animation:none !important}
+  html[data-vf10] .ov10-step .ov10-stt{color:#3F4458;background:none}
+}
+/* the sidebar's wordmark: "up" in white like the rest of "upGrad" (the dark red didn't read on the indigo sidebar) */
+html[data-vf10]:not(#a):not(#b) #app .side .brand .up{color:#fff !important}
 </style>
 <style id="me8h">/* V8 · Focus: a calmer, clearer hover on the Demo User row */
 html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) .side .me .id{cursor:pointer;transition:background-color .18s ease,box-shadow .18s ease,transform .12s ease !important}
@@ -12568,7 +12668,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
         Object.keys(TOOLS).map(function (k) { return "- " + k + ": " + TOOLS[k].d + " Input schema: " + JSON.stringify(TOOLS[k].s); }).join("\n") + "\nIf the question isn't about this data, reply {\"components\": []}.");
     }
     function viaClaude(t, el, pred) {
-      var ctl = new AbortController(), allowed = nums(t.q).concat(["2025", "2026"]), fails = {}, at = 0, last = "", used = false;
+      var ctl = new AbortController(), allowed = nums(t.q).concat(["2025", "2026", "30", "90"]), fails = {}, at = 0, last = "", used = false;
       OV10.busy = ctl; busy(true);
       var keepNums = function (o) { allowed.push.apply(allowed, nums(JSON.stringify(o))); };
       var done = function () { end(el, t); };
@@ -12591,7 +12691,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
           if (r.spec.c === "action") { t.action = r.spec; paintTurn(el, t, true); return { shown: "A button that sets the dashboard to " + actLabel(r.spec) + ". Nothing changes until the viewer presses it." }; }
           if (t.specs.length >= MAXC) throw new Error("Nothing was shown: at most " + MAXC + " charts per answer. Write the answer now.");
           var o = build(r.spec); if (!o) throw new Error("Nothing was shown: no crossover route matches. Routes run from " + XFROM.join(", ") + ".");
-          t.specs.push(r.spec); paintTurn(el, t, true); scroll(); status(el, "Drawing " + o.title.toLowerCase() + "…"); keepNums(o.data);
+          t.specs.push(r.spec); paintTurn(el, t, true); status(el, "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); keepNums(o.data); keepNums(o.sub);
           return { shown: o.title, filters: o.sub, figures: o.data };
         } };
       });
@@ -12614,173 +12714,368 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       });
     }
     function tail(text, at) { var segs = String(text).slice(at).split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean); return (segs.pop() || "").replace(/^[-*#>\s]+/, "").slice(0, 400); }
-    // ---------- the AI section: its own page (#/ask), opened from an animated agent in the sidebar ----------
-    var SPK = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2.5l1.6 4.3a2.5 2.5 0 0 0 1.5 1.5l4.4 1.7-4.4 1.6a2.5 2.5 0 0 0-1.5 1.5L10 17.5l-1.6-4.4a2.5 2.5 0 0 0-1.5-1.5L2.5 10l4.4-1.7a2.5 2.5 0 0 0 1.5-1.5z" fill="currentColor"/></svg>';
-    var IX = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-    var INEW = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
-    var ISEND = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var ISTOP = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="2" fill="currentColor"/></svg>';
-    var IGO = '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var IBACK = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M15 10H5M9 6l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var ICHEV = '<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var ITUNE = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4 6h7M15 6h1M4 14h1M9 14h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-    var ICH = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4 16V9M10 16V4M16 16v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
-    var ISH = '<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 2.5l6 2.2v4.6c0 3.8-2.6 6.6-6 8.2-3.4-1.6-6-4.4-6-8.2V4.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.2 9.8l2 2 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var IOK = '<svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    function orb(sz) { return '<span class="ov10-orb ' + sz + '" aria-hidden="true"><i></i><b>' + SPK + "</b></span>"; }
-    function ini() { try { return initials(S.name || "Demo User"); } catch (e) { return "DU"; } }
+    // ---------- the AI section: its own page (#/ask). One calm white surface: a header, the conversation, a docked question box ----------
+    var SVG = function (d, w) { return '<svg viewBox="0 0 20 20" width="' + (w || 18) + '" height="' + (w || 18) + '" aria-hidden="true">' + d + "</svg>"; };
+    var LN = function (d, sw) { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    var SPKP = "M10 2.5l1.6 4.3a2.5 2.5 0 0 0 1.5 1.5l4.4 1.7-4.4 1.6a2.5 2.5 0 0 0-1.5 1.5L10 17.5l-1.6-4.4a2.5 2.5 0 0 0-1.5-1.5L2.5 10l4.4-1.7a2.5 2.5 0 0 0 1.5-1.5z";
+    var SPKG = function (w) { return SVG('<path d="' + SPKP + '" fill="url(#ov10g)"/>', w || 20); }; // the gradient spark (defs below)
+    var IBACK = SVG(LN("M16 10H4M9 5l-5 5 5 5", 1.7), 20), IEDIT = SVG(LN("M9 4H5.5A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16h9a1.5 1.5 0 0 0 1.5-1.5V11", 1.5) + LN("M14.5 3.5l2 2L10 12l-2.6.6L8 10z", 1.5), 19);
+    var ICLOCK = SVG('<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>' + LN("M10 6.5V10l2.5 1.5", 1.5), 19), IINFO = SVG('<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>' + LN("M10 9v5M10 6.5v.1", 1.7), 19);
+    var ITUNE = SVG(LN("M4 6h7M15 6h1M4 14h1M9 14h7") + '<circle cx="13" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>', 19);
+    var ISEND = SVG(LN("M10 15.5v-11M5.5 9L10 4.5 14.5 9", 1.9), 18), ISTOP = SVG('<rect x="5.5" y="5.5" width="9" height="9" rx="2" fill="currentColor"/>', 16);
+    var ICH = SVG(LN("M4 16V9M10 16V4M16 16v-5", 1.7), 17), ITR = SVG(LN("M3 14l5-5 3 3 6-6M13 6h4v4"), 17), ISW = SVG(LN("M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3"), 17), IDOC = SVG(LN("M5 5h10M5 10h10M5 15h6"), 17);
+    var ICHR = SVG(LN("M8 5l5 5-5 5", 1.7), 15), ICHD = SVG(LN("M5 8l5 5 5-5", 1.7), 15), IOK = SVG(LN("M5 10.5l3 3 7-7", 1.9), 15), IGO = SVG(LN("M5 10h10M11 6l4 4-4 4"), 14), IX = SVG(LN("M5 5l10 10M15 5L5 15"), 16);
     var onAsk = function () { return S.step === "app" && /^#\/?ask\b/.test(location.hash); };
     var onOv = function () { return S.step === "app" && (/^#\/?overview\b/.test(location.hash) || (!location.hash && (TEAMS[S.team] || {}).home === "overview")); };
+    var PAGES = { overview: "Overview", people: "People", lookup: "Look up a person", identity: "Identity and audits", data: "Data dictionary" }, FROM = "overview";
+    // One gradient for every spark on the page (kept out of display:none so it always paints)
+    var DEFS = document.createElement("div"); DEFS.setAttribute("aria-hidden", "true"); DEFS.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    DEFS.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ov10g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7462D8"/><stop offset=".5" stop-color="#D0579A"/><stop offset="1" stop-color="#E8916A"/></linearGradient></defs></svg>';
+    document.body.appendChild(DEFS);
 
-    // The agent in the sidebar: a nav link like the others (so it gets the active pill and the phone tab bar), with a live gradient glyph
+    // The orb: an iridescent glass bubble drawn entirely in code. One WebGL fragment shader builds it from named parts: a soft
+    // haze streaked to the upper left, a body that runs from near-white to mint and aqua, a cyan pool with a bright arc, a
+    // butter-green lens ringed in pink, thin-film colour that lights up round the rim in turn, a glass edge with bright arcs that
+    // travel, and the rim's blurred double. Every number in it (colours, widths, strengths, timings) was tuned by an optimiser
+    // against the reference clip's frames; there is no image or video. The motion loops every 5 s. It renders once a frame into
+    // a small offscreen canvas that is copied into every orb on screen. It runs faster while an answer is being made, stops
+    // when nothing shows it, and holds one still frame for reduced motion. Without WebGL a CSS bubble stands in.
+    var ORBFRAG = "precision highp float;\nuniform float t;\nvarying vec2 uv;\n// The iridescent glass bubble: a procedural model whose numbers were tuned against the reference clip.\nconst float BRA=0.0143;\nconst float BRP=0.4372;\nconst float HZA=0.6572;\nconst float HZC_r=0.2828;\nconst float HZC_g=0.6552;\nconst float HZC_b=0.9925;\nconst float RH0=0.0211;\nconst float RH1=0.2751;\nconst float HD1=2.6125;\nconst float HW1=0.4013;\nconst float RH2=0.4026;\nconst float HD2=3.0948;\nconst float HW2=0.3034;\nconst float RH3=0.09;\nconst float HD3=5.3043;\nconst float HW3=0.7281;\nconst float RH4=0.0768;\nconst float HD4=0.1445;\nconst float HW4=0.7246;\nconst float RH5=0.056;\nconst float HD5=4.6442;\nconst float HW5=0.3274;\nconst float HZIN=0.5114;\nconst float BA=0.8504;\nconst float TOP_r=0.9213;\nconst float TOP_g=0.9822;\nconst float TOP_b=0.9941;\nconst float LOW1_r=0.5174;\nconst float LOW1_g=0.9016;\nconst float LOW1_b=0.7838;\nconst float LOW2_r=0.4911;\nconst float LOW2_g=0.8844;\nconst float LOW2_b=1.;\nconst float LOW3_r=0.8946;\nconst float LOW3_g=0.7768;\nconst float LOW3_b=0.8252;\nconst float BY0=0.5546;\nconst float BY1=-0.6814;\nconst float L2C=0.3365;\nconst float L2W=0.222;\nconst float L2B=0.7952;\nconst float L2BW=0.1204;\nconst float L2BA=0.7346;\nconst float L3C=0.6004;\nconst float L3W=0.1185;\nconst float L3A=0.7688;\nconst float LEFTC_r=0.4666;\nconst float LEFTC_g=0.7837;\nconst float LEFTC_b=1.;\nconst float LEFTA=0.4002;\nconst float BOTC_r=0.7709;\nconst float BOTC_g=0.6014;\nconst float BOTC_b=0.988;\nconst float BOTA=0.544;\nconst float COREX=0.1235;\nconst float COREY=0.5114;\nconst float CORES=0.2973;\nconst float COREA=0.;\nconst float EDGE0=1.0265;\nconst float EDGE1=0.8697;\nconst float A2C=0.3239;\nconst float A2W=0.2682;\nconst float C2X=-0.608;\nconst float C2Y=-0.6985;\nconst float C2DX=0.3502;\nconst float C2DY=-0.1213;\nconst float RHO2=1.1858;\nconst float POOLC_r=0.5555;\nconst float POOLC_g=1.;\nconst float POOLC_b=1.;\nconst float POOLA=0.1077;\nconst float POOLS=0.4165;\nconst float ARCA=0.0944;\nconst float ARCW=0.0082;\nconst float LITA=0.4918;\nconst float LITS=0.3501;\nconst float A1C=0.5574;\nconst float A1W=0.2182;\nconst float S1A=0.3371;\nconst float S1B=0.4392;\nconst float C1AX=0.5258;\nconst float C1AY=-0.3922;\nconst float C1BX=-0.0898;\nconst float C1BY=-0.292;\nconst float SAG=0.2383;\nconst float RHOA=0.4413;\nconst float RHOB=0.8384;\nconst float LENS1_r=1.;\nconst float LENS1_g=0.9462;\nconst float LENS1_b=0.738;\nconst float LENS2_r=0.8426;\nconst float LENS2_g=0.8699;\nconst float LENS2_b=0.603;\nconst float LENSA=0.4969;\nconst float LENSS=0.1172;\nconst float RINGC_r=1.;\nconst float RINGC_g=0.9888;\nconst float RINGC_b=0.9541;\nconst float RINGA=0.7802;\nconst float RINGW=0.276;\nconst float RINGD=0.1537;\nconst float RINGL=2.3836;\nconst float IN2C_r=0.7647;\nconst float IN2C_g=0.8227;\nconst float IN2C_b=0.8994;\nconst float IN2A=0.3291;\nconst float IN2X=-0.0653;\nconst float IN2Y=0.0153;\nconst float IN2R=0.82;\nconst float IN2W=0.1744;\nconst float FR0=0.8852;\nconst float FRW=0.1957;\nconst float FAD=-0.3796;\nconst float FAL=1.262;\nconst float FAC=0.0514;\nconst float FAW=0.4;\nconst float FAA=1.;\nconst float FA1_r=0.8249;\nconst float FA1_g=0.9253;\nconst float FA1_b=1.;\nconst float FA2_r=0.992;\nconst float FA2_g=0.8742;\nconst float FA2_b=0.996;\nconst float FBD=1.2401;\nconst float FBL=1.5867;\nconst float FBC=0.3595;\nconst float FBW=0.1535;\nconst float FBA=1.;\nconst float FB1_r=1.;\nconst float FB1_g=1.;\nconst float FB1_b=1.;\nconst float FB2_r=1.;\nconst float FB2_g=0.8931;\nconst float FB2_b=0.9286;\nconst float FCD=4.4205;\nconst float FCL=0.5605;\nconst float FCC=0.6545;\nconst float FCW=0.0999;\nconst float FCA=1.;\nconst float FC1_r=1.;\nconst float FC1_g=0.;\nconst float FC1_b=0.1585;\nconst float FC2_r=0.7366;\nconst float FC2_g=0.5846;\nconst float FC2_b=0.8306;\nconst float FDD=4.1784;\nconst float FDL=0.8153;\nconst float FDC=0.3845;\nconst float FDW=0.2565;\nconst float FDA=1.;\nconst float FD1_r=0.9818;\nconst float FD1_g=1.;\nconst float FD1_b=1.;\nconst float FD2_r=0.9949;\nconst float FD2_g=1.;\nconst float FD2_b=0.7964;\nconst float FED=4.9829;\nconst float FEL=1.1339;\nconst float FEC=1.;\nconst float FEW=0.226;\nconst float FEA=0.6024;\nconst float FE1_r=1.;\nconst float FE1_g=0.5197;\nconst float FE1_b=0.9922;\nconst float FE2_r=0.3718;\nconst float FE2_g=0.596;\nconst float FE2_b=1.;\nconst float FFD=0.4038;\nconst float FFL=0.8243;\nconst float FFC=0.4592;\nconst float FFW=0.0988;\nconst float FFA=0.7193;\nconst float FF1_r=1.;\nconst float FF1_g=0.769;\nconst float FF1_b=0.6346;\nconst float FF2_r=1.;\nconst float FF2_g=0.7048;\nconst float FF2_b=0.7047;\nconst float FRESC_r=0.6955;\nconst float FRESC_g=0.6848;\nconst float FRESC_b=1.;\nconst float FRES0=0.4946;\nconst float FRESA=0.1068;\nconst float FRESL=0.3553;\nconst float RIMC_r=1.;\nconst float RIMC_g=1.;\nconst float RIMC_b=0.9887;\nconst float RIMW=0.0523;\nconst float RIMA=0.0903;\nconst float RIML=0.;\nconst float PALEC_r=0.5985;\nconst float PALEC_g=0.7719;\nconst float PALEC_b=0.9923;\nconst float PALER=1.;\nconst float PALEW=0.0384;\nconst float PALEA=0.3856;\nconst float PALEL=0.1242;\nconst float SAR=1.0061;\nconst float SAW=0.0478;\nconst float SAD0=5.0499;\nconst float SAD1=0.7326;\nconst float SAP=0.7662;\nconst float SAL=1.0077;\nconst float SAA=0.5599;\nconst float SBR=0.9726;\nconst float SBW=0.037;\nconst float SBD0=0.6289;\nconst float SBD1=1.817;\nconst float SBP=2.9597;\nconst float SBL=0.9153;\nconst float SBA=0.3438;\nconst float SCR=0.9152;\nconst float SCW=0.05;\nconst float SCD0=2.3943;\nconst float SCD1=1.9001;\nconst float SCP=2.7195;\nconst float SCL=0.5743;\nconst float SCA=0.2182;\nconst float RIMD=6.3;\nconst float RIMDL=1.5181;\nconst float RIMDA=0.7225;\nconst float RIMD1=1.1135;\nconst float RIMDP=0.2782;\nconst float GPR=-0.12;\nconst float GPW=0.0458;\nconst float GPA=0.532;\nconst float GD0=2.5373;\nconst float GD1=0.0963;\nconst float GDP=0.6931;\nconst float GO1=0.1841;\nconst float GO2=0.25;\nconst float GK=-0.0652;\nconst float GR=0.95;\nconst float GW1=0.1076;\nconst float GA1=0.1437;\nconst float GW2=0.1496;\nconst float GA2=0.0363;\nconst float GC_r=0.2298;\nconst float GC_g=0.4249;\nconst float GC_b=0.9402;\n\nconst float PI=3.14159265;\nvec4 over(vec4 d,vec3 c,float a){a=clamp(a,0.,1.);return vec4(c*a+d.rgb*(1.-a),a+d.a*(1.-a));}\nfloat bump(float u,float c,float w){float d=fract(u-c+.5)-.5;return exp(-d*d/(w*w));}          // a moment on the loop\nfloat lobe(float a,float c,float w){float d=atan(sin(a-c),cos(a-c));return exp(-d*d/(w*w));}   // a direction round the rim\nfloat gs(float x,float w){return exp(-x*x/(w*w));}\nvoid main(){\n  vec2 q=((uv-.5)*2.-vec2(.021,0.))/.689;                            // in bubble radii\n  float u=fract(t/5.), w=2.*PI*u, br=sin(w-BRP);\n  q/=1.+BRA*br;                                                      // the bubble breathes\n  float r=length(q), a=atan(q.y,q.x);\n  float left=smoothstep(.5,-.9,q.x-q.y*.2);\n  vec4 o=vec4(0.);\n  // 1. haze: a motion-blur streak, long to the upper left, shorter to the lower right, with lobes that come and go\n  float reach=RH0+RH1*lobe(a,HD1,HW1)+RH2*smoothstep(-.35,1.,br)*lobe(a,HD2,HW2)+RH3*lobe(a,HD3,HW3)+RH4*lobe(a,HD4,HW4)+RH5*(.5-.5*br)*lobe(a,HD5,HW5);\n  o=over(o,vec3(HZC_r,HZC_g,HZC_b),HZA*exp(-max(r-1.,0.)/reach*1.48)*smoothstep(HZIN,1.,r));\n  // 2. body: near-white above, mint-aqua lower down, bluer to the left; the tint drifts through the loop\n  float inside=smoothstep(EDGE0,EDGE1,r);\n  vec3 lowc=mix(vec3(LOW1_r,LOW1_g,LOW1_b),vec3(LOW2_r,LOW2_g,LOW2_b),clamp(bump(u,L2C,L2W)+L2BA*bump(u,L2B,L2BW),0.,1.));\n  lowc=mix(lowc,vec3(LOW3_r,LOW3_g,LOW3_b),L3A*bump(u,L3C,L3W));\n  vec3 body=mix(vec3(TOP_r,TOP_g,TOP_b),lowc,smoothstep(BY0,BY1,q.y));\n  body=mix(body,vec3(LEFTC_r,LEFTC_g,LEFTC_b),smoothstep(.05,-.95,q.x)*LEFTA);\n  body=mix(body,vec3(BOTC_r,BOTC_g,BOTC_b),smoothstep(-.55,-.98,q.y)*BOTA);\n  o=over(o,body,BA*inside);\n  o=over(o,vec3(1.),gs(length(q-vec2(COREX,COREY)),CORES)*COREA*inside);\n  // 3. the pool: a more saturated cyan region lower left, with a crisp bright arc along its upper-right edge\n  float A2=bump(u,A2C,A2W);\n  float d2=length(q-vec2(C2X,C2Y)-vec2(C2DX,C2DY)*(u-A2C)*3.)-RHO2;\n  o=over(o,vec3(POOLC_r,POOLC_g,POOLC_b),smoothstep(.04,-POOLS,d2)*POOLA*A2*inside);\n  o=over(o,vec3(1.),gs(d2,ARCW)*ARCA*A2*inside*smoothstep(.98,.78,r));\n  o=over(o,vec3(.97,1.,1.),smoothstep(0.,LITS,d2)*LITA*A2*inside);\n  // 4. the lens: a butter-green patch ringed in pink that grows at the lower right, drifts to the middle and fades\n  float A1=bump(u,A1C,A1W), s1=clamp((u-S1A)/S1B,0.,1.);\n  vec2 c1=mix(vec2(C1AX,C1AY),vec2(C1BX,C1BY),s1)+vec2(0.,-SAG*sin(PI*s1));\n  float rho=mix(RHOA,RHOB,s1), d1=length(q-c1)-rho;\n  o=over(o,mix(vec3(LENS1_r,LENS1_g,LENS1_b),vec3(LENS2_r,LENS2_g,LENS2_b),smoothstep(-.1,-.5,d1)),smoothstep(.06,-LENSS,d1)*LENSA*A1*inside);\n  o=over(o,vec3(RINGC_r,RINGC_g,RINGC_b),gs(d1-.03,RINGW)*RINGA*A1*inside*lobe(atan(q.y-c1.y,q.x-c1.x),RINGD,RINGL));\n  o=over(o,vec3(IN2C_r,IN2C_g,IN2C_b),gs(length(q-c1-vec2(IN2X,IN2Y))-rho*IN2R,IN2W)*IN2A*A1*inside);\n  // 5. thin-film colour hugging the rim: lobes that light up in turn round the loop\n  float band=gs(r-FR0,FRW)*inside, rmix=smoothstep(.98,.80,r);\n  o=over(o,mix(vec3(FA1_r,FA1_g,FA1_b),vec3(FA2_r,FA2_g,FA2_b),rmix),band*lobe(a,FAD,FAL)*FAA*bump(u,FAC,FAW));\n  o=over(o,mix(vec3(FB1_r,FB1_g,FB1_b),vec3(FB2_r,FB2_g,FB2_b),rmix),band*lobe(a,FBD,FBL)*FBA*bump(u,FBC,FBW));\n  o=over(o,mix(vec3(FC1_r,FC1_g,FC1_b),vec3(FC2_r,FC2_g,FC2_b),rmix),band*lobe(a,FCD,FCL)*FCA*bump(u,FCC,FCW));\n  o=over(o,mix(vec3(FD1_r,FD1_g,FD1_b),vec3(FD2_r,FD2_g,FD2_b),rmix),band*lobe(a,FDD,FDL)*FDA*bump(u,FDC,FDW));\n  o=over(o,mix(vec3(FE1_r,FE1_g,FE1_b),vec3(FE2_r,FE2_g,FE2_b),rmix),band*lobe(a,FED,FEL)*FEA*bump(u,FEC,FEW));\n  o=over(o,mix(vec3(FF1_r,FF1_g,FF1_b),vec3(FF2_r,FF2_g,FF2_b),rmix),band*lobe(a,FFD,FFL)*FFA*bump(u,FFC,FFW));\n  // 6. the glass edge: blue toward the rim (more on the left), a soft blue line, and a fine pale reflection just inside it\n  float fres=smoothstep(FRES0,1.,r); fres*=fres;\n  o=over(o,vec3(FRESC_r,FRESC_g,FRESC_b),fres*(FRESA+FRESL*left)*inside);\n  o=over(o,vec3(RIMC_r,RIMC_g,RIMC_b),gs(r-1.,RIMW)*(RIMA+RIML*left));\n  o=over(o,vec3(RIMC_r,RIMC_g,RIMC_b),gs(r-1.,RIMW)*RIMDA*lobe(a,RIMD+RIMD1*sin(w-RIMDP),RIMDL));\n  o=over(o,vec3(PALEC_r,PALEC_g,PALEC_b),gs(r-PALER,PALEW)*(PALEA+PALEL*left));\n  // bright arcs on the glass edge, travelling round\n  o=over(o,vec3(1.),gs(r-SAR,SAW)*SAA*lobe(a,SAD0+SAD1*sin(w-SAP),SAL));\n  o=over(o,vec3(1.),gs(r-SBR,SBW)*SBA*lobe(a,SBD0+SBD1*sin(w-SBP),SBL));\n  o=over(o,vec3(1.),gs(r-SCR,SCW)*SCA*lobe(a,SCD0+SCD1*sin(w-SCP),SCL));\n  // 7. the ghost: the rim's motion-blurred double, pushed out one way and, fainter, the other\n  float gd=GD0+GD1*sin(w-GDP); vec2 ax=vec2(cos(gd),sin(gd)); float k=1.+GK*br;\n  float rg1=length(q-ax*GO1*k);\n  o=over(o,vec3(GC_r,GC_g,GC_b),gs(rg1-GR,GW1)*GA1*smoothstep(.96,1.04,r));\n  o=over(o,vec3(1.),gs(rg1-GR-GPR,GPW)*GPA*lobe(atan(q.y,q.x),gd,1.1)*smoothstep(.97,1.03,r));\n  o=over(o,vec3(GC_r,GC_g,GC_b),gs(length(q+ax*GO2*k)-GR,GW2)*GA2*smoothstep(.96,1.04,r));\n  o*=1.-smoothstep(.86,.995,length((uv-.5)*2.));                      // fade to nothing just inside the canvas, so no edge shows\n  gl_FragColor=o;\n}";
+    var ORBGL = (function () {
+      var S = 288, c = document.createElement("canvas"), gl = null; c.width = c.height = S;
+      try { gl = c.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false }); } catch (e) {}
+      if (!gl) return null;
+      var sh = function (ty, src) { var x = gl.createShader(ty); gl.shaderSource(x, src); gl.compileShader(x); return gl.getShaderParameter(x, gl.COMPILE_STATUS) ? x : null; };
+      var vs = sh(gl.VERTEX_SHADER, "attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;gl_Position=vec4(a,0.,1.);}"), fs = sh(gl.FRAGMENT_SHADER, ORBFRAG);
+      if (!vs || !fs) return null;
+      var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var uT = gl.getUniformLocation(pr, "t");
+      return { draw: function (t) { gl.viewport(0, 0, S, S); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return c; } };
+    })();
+    var orbHTML = function (cls) { return '<span class="ov10-orb ' + cls + '" aria-hidden="true"><canvas></canvas></span>'; };
+    var orbT = 0, orbE = 0, orbLast = 0, orbRaf = 0;
+    function orbPut(c, src) { var px = Math.max(16, Math.round(c.clientWidth * Math.min(2, window.devicePixelRatio || 1))); if (c.width !== px) c.width = c.height = px; var x = c.getContext("2d"); x.clearRect(0, 0, px, px); x.drawImage(src, 0, 0, px, px); }
+    function orbFrame(now) {
+      orbRaf = 0;
+      var cs = $$(".ov10-orb canvas", V).filter(function (c) { return c.offsetParent !== null; });
+      var stills = cs.filter(function (c) { return c.parentNode.classList.contains("av") && !c._drawn; }), live = cs.filter(function (c) { return !c.parentNode.classList.contains("av"); });
+      if (stills.length) { var s0 = ORBGL.draw(0.4); stills.forEach(function (c) { orbPut(c, s0); c._drawn = true; }); }   // the small orbs beside answers: one still frame
+      if (!live.length || document.hidden || !onAsk()) { orbLast = 0; return; }
+      var dt = orbLast ? Math.min(0.05, (now - orbLast) / 1000) : 0; orbLast = now;
+      if (!REDUCED) { orbE += ((OV10.busy ? 1 : 0) - orbE) * Math.min(1, dt * 2.5); orbT += dt * (1 + 0.9 * orbE); }
+      var src = ORBGL.draw(orbT); live.forEach(function (c) { orbPut(c, src); });
+      if (!REDUCED) orbRaf = requestAnimationFrame(orbFrame);
+    }
+    // Draw the orbs that can be seen (a still frame for reduced motion); the loop stops by itself when none are
+    function orbs() { if (ORBGL && !orbRaf) orbRaf = requestAnimationFrame(orbFrame); }
+
+    // The sidebar link: a nav link like the others (so it gets the active pill and the phone tab bar), with a gradient spark
     var NAVA = document.createElement("a"); NAVA.href = "#/ask"; NAVA.className = "ov10-nav"; NAVA.setAttribute("data-route", "ask"); NAVA.setAttribute("data-short", "Ask AI");
     NAVA.innerHTML = '<span class="ni"><span class="ov10-glyph" aria-hidden="true"><i></i></span>Ask the data<em class="ov10-ai" aria-hidden="true">AI</em><span class="ov10-vh">, AI agent</span></span>';
     var NAV = $(".side nav.nav"); if (NAV) NAV.insertBefore(NAVA, $("a", NAV));
 
     // The page
     var V = document.createElement("section"); V.className = "view ov10-view"; V.setAttribute("data-view", "ask"); V.hidden = true;
-    var SUGL = ["Which channel converts best?", "How are certificates trending?", "Where did Internshala trainees go?"];
-    V.innerHTML = '<div class="ov8 ov10-pg landing" id="ov10pg"><div class="ov10-aura" aria-hidden="true"><i></i><i></i><i></i></div>' +
-      '<header class="ov10-top"><div class="ov10-tl">' + orb("sm") + '<h1 id="ov10h">Ask the data</h1></div><span class="ov10-mode" id="ov10mode"></span>' +
-      '<button type="button" class="ov10-newc" data-ov10-clear>' + INEW + "New conversation</button></header>" +
-      '<div class="ov10-land"><div class="ov10-hero">' + orb("lg") + '<h2 class="ov10-hl">What do you want to <em>know?</em></h2>' +
-      '<p class="ov10-sub">Ask about prospects, learners or people moving between businesses. I answer with the Overview\'s own charts.</p><div class="ov10-slot" id="ov10slotL"></div>' +
-      '<div class="ov10-sugg" role="group" aria-label="Suggested questions">' + SUGL.map(function (s, i) { return '<button type="button" data-ov10-q="' + esc(s) + '" style="--d:' + i + '">' + esc(s) + IGO + "</button>"; }).join("") + "</div></div></div>" +
-      '<div class="ov10-conv"><div class="ov10-col"><div class="ov10-th" id="ov10th"></div><div class="ov10-slot" id="ov10slotC"></div></div><aside class="ov10-rail" id="ov10rail" aria-label="About this answer"></aside></div></div>' +
-      '<span class="ov10-vh" aria-live="polite" id="ov10live"></span>';
+    var SUGL = [[ICH, "Which channel converts best?"], [ITR, "How are certificates trending?"], [ISW, "Where did Internshala trainees go?"]];
+    var tipB = function (attr, label, ic, ctl) { return '<button type="button" class="ov10-ib" ' + attr + ' aria-label="' + label + '" data-t="' + label + '"' + (ctl ? ' aria-haspopup="true" aria-expanded="false" aria-controls="' + ctl + '"' : "") + ">" + ic + "</button>"; };
+    V.innerHTML = '<div class="ov8 ov10-pg landing' + (ORBGL ? "" : " nogl") + '" id="ov10pg"><div class="ov10-sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+      '<header class="ov10-hd">' + tipB("data-ov10-leave", "Back to Overview", IBACK) + '<span class="ov10-sp" aria-hidden="true">' + orbHTML("sm") + '</span><div class="ov10-tt" id="ov10tt"></div>' +
+      '<div class="ov10-grp">' + tipB("data-ov10-clear", "New conversation", IEDIT) + tipB('data-ov10-pop="hist"', "History", ICLOCK, "ov10hm") + tipB('data-ov10-pop="info"', "About Ask the data", IINFO, "ov10im") + "</div>" +
+      '<span class="ov10-line" aria-hidden="true"></span>' +
+      '<div class="ov10-pop ov10-mm" id="ov10mm" hidden></div><div class="ov10-pop ov10-hm" id="ov10hm" hidden></div>' +
+      '<div class="ov10-pop ov10-im" id="ov10im" hidden><h3>About Ask the data</h3><ul>' +
+      [[ICH, "Answers are the Overview's own charts, drawn from its sample data."], [ITUNE, "Questions use the view next to the box: Prospects or Learners, the range and the business. It's the Overview's own filter, so changing it changes the dashboard too."],
+       [IOK, "With Claude, every figure in the sentence is checked against the charts. Without Claude, answers come from phrase matching."], [IGO, "Show on dashboard opens a chart on the Overview, with a way back to your answer."]].map(function (x) { return "<li>" + x[0] + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul></div></header>" +
+      '<div class="ov10-body" id="ov10body"><div class="ov10-land">' + orbHTML("lg") + '<h2 class="ov10-hi" id="ov10hi"></h2>' +
+      '<p class="ov10-sub">Ask about prospects, learners or crossover. I answer with <a href="#/overview">the Overview\'s own charts</a>.</p><div class="ov10-slot" id="ov10slotL"></div>' +
+      '<div class="ov10-sugg" role="group" aria-label="Suggested questions">' + SUGL.map(function (s, i) { return '<button type="button" data-ov10-q="' + esc(s[1]) + '" style="--d:' + i + '">' + s[0] + esc(s[1]) + "</button>"; }).join("") + "</div>" +
+      '<div class="ov10-rec" id="ov10rec"></div></div><div class="ov10-th" id="ov10th"></div></div>' +
+      '<div class="ov10-dock"><div class="ov10-slot" id="ov10slotC"></div></div><p class="ov10-fine" id="ov10mode"></p></div>' + '<span class="ov10-vh" aria-live="polite" id="ov10live"></span>';
     var lastV = $$(".main > .view").pop(); if (lastV) lastV.after(V); else $(".main").appendChild(V);
-    var PG = $("#ov10pg", V), TH = $("#ov10th", V), RAIL = $("#ov10rail", V);
-    // One question box, moved between the landing and the conversation
+    var PG = $("#ov10pg", V), TH = $("#ov10th", V), BODY = $("#ov10body", V), TT = $("#ov10tt", V), REC = $("#ov10rec", V), MM = $("#ov10mm", V), HM = $("#ov10hm", V), IM = $("#ov10im", V);
+    // The question box: one floating card, in the middle of the landing and docked at the bottom of a conversation
     var CMP = document.createElement("form"); CMP.className = "ov10-cmp"; CMP.id = "ov10f"; CMP.noValidate = true;
-    CMP.innerHTML = '<label class="ov10-vh" for="ov10q">Ask a question about the Overview\'s data</label><div class="ov10-box"><div class="ov10-in"><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off"></textarea><span class="ov10-ph" aria-hidden="true"></span></div>' +
-      '<div class="ov10-row"><button type="button" class="ov10-ctx" data-ov10-ctx aria-expanded="false" aria-controls="ov10ctxm">' + ITUNE + '<span></span>' + ICHEV + '</button><span class="ov10-kh">Enter to ask</span><button type="submit" class="ov10-send" aria-label="Ask">' + ISEND + "</button></div>" +
-      '<div class="ov10-ctxm" id="ov10ctxm" hidden></div></div>';
-    var Q = $("#ov10q", CMP), SEND = $(".ov10-send", CMP), PH = $(".ov10-ph", CMP), CTXM = $("#ov10ctxm", CMP);
+    CMP.innerHTML = '<div class="ov10-box"><div class="ov10-in"><span class="ov10-qi" aria-hidden="true">' + SPKG(18) + '</span><label class="ov10-vh" for="ov10q">Ask a question about the Overview\'s data</label><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off" placeholder="Ask about your data…"></textarea></div>' +
+      '<div class="ov10-row"><button type="button" class="ov10-ctx" data-ov10-ctx aria-expanded="false" aria-controls="ov10ctxm">' + ITUNE + "<span></span>" + ICHD + '</button><span class="ov10-kh">Enter to ask</span><button type="submit" class="ov10-send" aria-label="Ask">' + ISEND + "</button></div></div>" +
+      '<div class="ov10-ctxm" id="ov10ctxm" hidden></div>';
+    var SLOTL = $("#ov10slotL", V), SLOTC = $("#ov10slotC", V); SLOTL.appendChild(CMP);
+    var Q = $("#ov10q", CMP), SEND = $(".ov10-send", CMP), CTXM = $("#ov10ctxm", CMP);
+    PG.appendChild(CTXM); // on the surface, not inside the box: nothing on the landing can cover it, and opening it scrolls nothing
     // The way back from a chart on the Overview to the answer it came from
     var BP = document.createElement("div"); BP.className = "ov10-back"; BP.hidden = true; BP.setAttribute("role", "region"); BP.setAttribute("aria-label", "Back to your answer");
     $("#app").appendChild(BP);
     var BACKQ = null;
 
-    function mode() { var m = $("#ov10mode", V); m.textContent = OV10.mode === "checking" ? "Connecting…" : OV10.mode === "claude" ? "Claude · from the Overview's numbers" : "Offline answers · phrase matching"; m.className = "ov10-mode " + OV10.mode; }
+    // ---------- Claude or offline ----------
+    var PREF = (function () { try { return localStorage.getItem("cip-ov10use") || ""; } catch (e) { return ""; } })();
+    var useC = function () { return OV10.mode === "claude" && PREF !== "offline"; };
+    function mode() {
+      var m = OV10.mode, f = $("#ov10mode", V);
+      f.textContent = m === "checking" ? "Connecting to Claude…" : useC() ? "Claude answers with the Overview's sample data and its own charts. Check important figures on the dashboard." : "Offline answers: phrase matching on the Overview's sample data. Check important figures on the dashboard.";
+      PG.setAttribute("data-mode", m === "checking" ? "checking" : useC() ? "claude" : "offline");
+      var opt = function (k, ic, b, s, on, dis) { return '<button type="button" class="ov10-opt" data-ov10-use="' + k + '" aria-pressed="' + on + '"' + (dis ? " disabled" : "") + '><span class="ic">' + ic + '</span><span class="tx"><b>' + b + "</b><small>" + s + "</small></span>" + (on ? IOK : "") + "</button>"; };
+      MM.innerHTML = '<h3>Answers from</h3>' + opt("claude", SPKG(18), "Claude", m === "claude" ? "Picks the charts and writes the answer. Every figure is checked." : m === "checking" ? "Connecting…" : "Not available here. Open the prototype in Claude to use it.", useC(), m !== "claude") +
+        opt("offline", ICH, "Offline", "Instant answers by phrase matching. Same charts, no AI.", !useC(), false);
+    }
     function live(t) { var l = $("#ov10live", V); l.textContent = ""; setTimeout(function () { l.textContent = "Answer: " + (t.sum || "") + (t.specs.length ? " " + t.specs.length + " chart" + (t.specs.length > 1 ? "s" : "") + " shown." : ""); }, 60); }
-    function busy(on) { SEND.innerHTML = on ? ISTOP : ISEND; SEND.setAttribute("aria-label", on ? "Stop" : "Ask"); SEND.classList.toggle("stop", on); PG.classList.toggle("busy", on); }
-    var ctxText = function () { return (OV8.tab === "learners" ? "Learners" : "Prospects") + " · " + RL[OV8.range] + " · " + bizL(OV8.biz); };
+    function sendState() { var b = !!OV10.busy; SEND.innerHTML = b ? ISTOP : ISEND; SEND.setAttribute("aria-label", b ? "Stop" : "Ask"); SEND.classList.toggle("stop", b); SEND.classList.toggle("on", !b && !!Q.value.trim()); }
+    function busy(on) { PG.classList.toggle("busy", !!on); sendState(); orbs(); }
+
+    // ---------- the view questions use (the Overview's own filters) ----------
+    var RS = { "30D": "30 days", "90D": "90 days", "12M": "12 months" };
+    var ctxText = function () { return (OV8.tab === "learners" ? "Learners" : "Prospects") + " · " + RS[OV8.range] + " · " + (OV8.biz === "All" ? "All" : bizL(OV8.biz)); };
     function ctxPaint() {
-      $(".ov10-ctx span", CMP).textContent = ctxText();
+      $(".ov10-ctx span", CMP).textContent = ctxText(); var full = "Questions use " + (OV8.tab === "learners" ? "Learners" : "Prospects") + " · " + RL[OV8.range] + " · " + bizL(OV8.biz) + ". Change";
+      $(".ov10-ctx", CMP).setAttribute("aria-label", full);
       var seg = function (k, opts) { return '<div class="ov10-cg" role="group" aria-label="' + k[1] + '"><span>' + k[1] + "</span><div>" + opts.map(function (o) { return '<button type="button" data-ov10-set="' + k[0] + ":" + o[0] + '" aria-pressed="' + (OV8[k[0]] === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>"; };
-      CTXM.innerHTML = '<p class="ov10-ch">Questions use this view. It\'s the Overview\'s own filters, so changing it changes the dashboard too.</p>' + seg(["tab", "Looking at"], [["prospects", "Prospects"], ["learners", "Learners"]]) + seg(["range", "Range"], [["30D", "30 days"], ["90D", "90 days"], ["12M", "12 months"]]) +
+      CTXM.innerHTML = '<p class="ov10-ch">Questions use this view. It\'s the Overview\'s own filter, so changing it changes the dashboard too.</p>' + seg(["tab", "Looking at"], [["prospects", "Prospects"], ["learners", "Learners"]]) + seg(["range", "Range"], [["30D", "30 days"], ["90D", "90 days"], ["12M", "12 months"]]) +
         '<div class="ov10-cg"><span>Business</span><select data-ov10-biz aria-label="Business">' + BIZE.map(function (b) { return '<option value="' + b + '"' + (OV8.biz === b ? " selected" : "") + ">" + esc(bizL(b)) + "</option>"; }).join("") + "</select></div>";
     }
-    function ctxMenu(on) { CTXM.hidden = !on; $(".ov10-ctx", CMP).setAttribute("aria-expanded", String(on)); if (on) { ctxPaint(); var f = $('[aria-pressed="true"]', CTXM); if (f) f.focus(); } }
+    function ctxMenu(on) { if (on) pop(null); CTXM.hidden = !on; $$("[data-ov10-ctx]", CMP).forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); if (on) { ctxPaint(); ctxPlace(); var f = $('[aria-pressed="true"]', CTXM); if (f) f.focus({ preventScroll: true }); } }
+    // Open below the button when there's room (the landing), otherwise above it (the docked box); always inside the surface
+    function ctxPlace() {
+      if (CTXM.hidden) return;
+      var t = $(".ov10-ctx", CMP).getBoundingClientRect(), g = PG.getBoundingClientRect(), h = CTXM.offsetHeight, w = CTXM.offsetWidth;
+      var below = g.bottom - t.bottom - 16, above = t.top - g.top - 16;
+      var top = below >= h || below >= above ? t.bottom + 8 : t.top - 8 - h;
+      top = Math.max(g.top + 8, Math.min(g.bottom - 8 - h, top));
+      var left = Math.max(g.left + 8, Math.min(g.right - 8 - w, t.left));
+      CTXM.style.top = Math.round(top - g.top) + "px"; CTXM.style.left = Math.round(left - g.left) + "px";
+      CTXM.classList.toggle("up", top < t.top);
+    }
+    // The header's popovers: Answers from (the title), History, About. One at a time.
+    function pop(k) {
+      [["mode", MM], ["hist", HM], ["info", IM]].forEach(function (x) { var on = x[0] === k; x[1].hidden = !on; $$('[data-ov10-pop="' + x[0] + '"]', V).forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); });
+      if (k) { CTXM.hidden = true; $$("[data-ov10-ctx]", CMP).forEach(function (b) { b.setAttribute("aria-expanded", "false"); }); }
+      if (k === "hist") histPaint(); if (k === "mode") { mode(); mmPlace(); }
+      var el = k === "mode" ? MM : k === "hist" ? HM : k === "info" ? IM : null, f = el && $("button:not([disabled])", el); if (f) f.focus();
+    }
+
+    // The Answers from menu opens right under the title control, lined up with its left edge (on phones it spans the header)
+    function mmPlace() {
+      var b = $('[data-ov10-pop="mode"]', V); if (MM.hidden || !b) return;
+      var t = b.getBoundingClientRect(), h = (MM.offsetParent || MM.parentNode).getBoundingClientRect();
+      MM.style.top = Math.round(t.bottom - h.top + 8) + "px";
+      MM.style.left = matchMedia("(max-width:820px)").matches ? "" : Math.round(t.left - h.left) + "px";
+    }
+    window.addEventListener("resize", mmPlace);
+
+    // ---------- the header: Ask the data, or the conversation's first question ----------
+    function head() {
+      var tb = '<button type="button" class="ov10-tb" data-ov10-pop="mode" aria-haspopup="true" aria-expanded="false" aria-controls="ov10mm">Ask the data<span class="ov10-beta">Beta</span>' + ICHD + "</button>";
+      var nh = OV10.turns.length ? '<h1 class="ov10-h1 q">' + esc(OV10.turns[0].q) + "</h1>" + tb : '<h1 class="ov10-h1">' + tb + "</h1>", was = TT.getAttribute("data-k"), k = OV10.turns.length ? OV10.turns[0].q : "";
+      if (was !== k) { TT.innerHTML = nh; TT.setAttribute("data-k", k); if (was !== null && !REDUCED && TT.animate) TT.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,1,.36,1)" }); }
+      var lv = $("[data-ov10-leave]", V), to = PAGES[FROM] || "Overview"; lv.setAttribute("aria-label", "Back to " + to); lv.setAttribute("data-t", "Back to " + to);
+      $("[data-ov10-clear]", V).disabled = !OV10.turns.length;
+    }
+    // The greeting uses the name the prototype's owner asked for
+    var VNAME = "Sunny";
+    function greet() {
+      var h = new Date().getHours(), part = h < 12 ? "morning" : h < 17 ? "afternoon" : "evening", el = $("#ov10hi", V), em = document.createElement("em");
+      el.textContent = ""; el.append("Good " + part + ", "); em.textContent = VNAME; el.append(em);
+    }
+    function when(at) {
+      if (!at) return ""; var m = Math.round((Date.now() - at) / 60000); if (m < 1) return "Now"; if (m < 60) return m + " min";
+      var d = new Date(at), n = new Date(), y = new Date(); y.setDate(n.getDate() - 1);
+      if (d.toDateString() === n.toDateString()) return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (d.toDateString() === y.toDateString()) return "Yesterday";
+      return d.toLocaleDateString([], { day: "numeric", month: "short" });
+    }
+
+    // ---------- conversations, kept on this device ----------
+    var HK = "cip-ov10h", CK = "cip-ov10";
+    var pack = function (t) { return { q: t.q, specs: t.specs, action: t.action, sum: t.sum, by: t.by, note: t.note, chk: t.chk || 0, ctx: t.ctx, at: t.at || 0 }; };
+    function hist() { try { return (JSON.parse(localStorage.getItem(HK) || "[]") || []).filter(function (c) { return c && c.id && Array.isArray(c.turns) && c.turns.length; }); } catch (e) { return []; } }
+    function save() {
+      var done = OV10.turns.filter(function (t) { return !t.run; }).map(pack); if (!done.length) return;
+      if (!OV10.cid) OV10.cid = "c" + Date.now().toString(36);
+      var h = hist().filter(function (c) { return c.id !== OV10.cid; }); h.unshift({ id: OV10.cid, at: Date.now(), turns: done });
+      try { localStorage.setItem(HK, JSON.stringify(h.slice(0, 12))); } catch (e) {}
+      try { sessionStorage.setItem(CK, JSON.stringify({ cid: OV10.cid })); } catch (e) {}
+    }
+    function openConv(id) {
+      var c = hist().filter(function (x) { return x.id === id; })[0]; if (!c) return;
+      if (OV10.busy) OV10.busy.abort(); OV10.turns = c.turns.map(function (t) { return Object.assign({}, t); }); OV10.cid = c.id;
+      try { sessionStorage.setItem(CK, JSON.stringify({ cid: c.id })); } catch (e) {}
+      pop(null); paint(); layout(true); BODY.scrollTop = BODY.scrollHeight; Q.focus({ preventScroll: true });
+      if (!still(TH)) TH.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
+    }
+    function fresh() { if (OV10.busy) OV10.busy.abort(); OV10.turns = []; OV10.cid = null; try { sessionStorage.removeItem(CK); } catch (e) {} paint(); layout(true); }
+    var row = function (c, cur) { return '<button type="button" class="ov10-ri' + (cur ? " on" : "") + '" data-ov10-open="' + esc(c.id) + '"><i>' + IDOC + "</i><em>" + esc(c.turns[0].q) + "</em><small>" + esc(when(c.at)) + "</small></button>"; };
+    function recent() {
+      var h = hist().slice(0, 3); REC.hidden = !h.length;
+      REC.innerHTML = h.length ? '<h3 id="ov10rech">Recent</h3><div class="ov10-list" role="group" aria-labelledby="ov10rech">' + h.map(function (c) { return row(c); }).join("") + "</div>" : "";
+    }
+    function histPaint() {
+      var h = hist();
+      HM.innerHTML = "<h3>History</h3>" + (h.length ? '<div class="ov10-list">' + h.map(function (c) { return row(c, c.id === OV10.cid); }).join("") + '</div><button type="button" class="ov10-clr" data-ov10-wipe>Clear history</button>' :
+        '<p class="ov10-pe">No conversations yet. The questions you ask are kept here, on this device.</p>');
+    }
 
     // ---------- turns ----------
-    function byHTML(t) { return t.run || !t.by ? "" : '<span class="ov10-by">' + ISH + (t.by === "claude" ? "Answered by Claude" : "Offline answer") + "</span>"; }
     function hl(s) { return String(s || "").split(/(₹?\d[\d,]*(?:\.\d+)?%?)/).map(function (x, i) { return i % 2 ? "<mark>" + esc(x) + "</mark>" : esc(x); }).join(""); }
-    function cardHTML(sp, k, by) {
-      var o = build(sp); if (!o) return "";
-      return '<section class="ov8-card ov10-c' + (o.cls ? " " + o.cls : "") + '" aria-label="' + esc(o.title) + '"><div class="ov8-ch"><div><h3>' + esc(o.title) + '</h3><p class="ov8-sub">' + esc(o.sub) + "</p></div></div>" + '<div class="ov8-viz">' + o.body + "</div>" +
-        '<div class="ov10-cf"><button type="button" class="ov10-go" data-ov10-go="' + k + '">Show on dashboard' + IGO + "</button>" + (by || "") + "</div></section>";
-    }
-    function skel(c) {
-      var b = c === "kpi_tiles" ? '<div class="ov10-sk k"><i></i><i></i><i></i></div>' : c === "trend_chart" ? '<div class="ov10-sk l"><i></i></div>' : c === "data_table" ? '<div class="ov10-sk t"><i></i><i></i><i></i><i></i><i></i></div>' :
-        '<div class="ov10-sk b">' + (c === "crossover_flow" ? "<span><i></i><i></i></span>" : "") + [94, 76, 62, 48, 34].map(function (w) { return '<i style="width:' + w + '%"></i>'; }).join("") + "</div>";
-      return '<section class="ov8-card ov10-c ov10-skc" aria-hidden="true"><div class="ov10-sk h"><i></i><i></i></div>' + b + "</section>";
-    }
-    function traceHTML(t) {
-      var c = t.specs.map(function (sp) { var o = build(sp); return o ? '<span class="ov10-tc">' + IOK + "Drew " + esc(o.title) + "</span>" : ""; }).join("");
-      if (!t.run && t.by === "claude" && t.chk) c += '<span class="ov10-tc">' + IOK + t.chk + " figure" + (t.chk > 1 ? "s" : "") + " checked</span>";
-      return '<div class="ov10-tr">' + c + '<span class="ov10-st" role="status"><i aria-hidden="true"></i><span></span></span></div>';
-    }
     var ctxOf = function (t) { var c = t.ctx || { tab: OV8.tab, range: OV8.range, biz: OV8.biz }; return [c.tab === "learners" ? "Learners" : "Prospects", RL[c.range] || RL["90D"], bizL(c.biz || "All")]; };
+    var andL = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; };
+    function stepsLI(t) {
+      var li = function (s) { return "<li>" + IOK + "<span>" + esc(s) + "</span></li>"; }, os = t.specs.map(build).filter(Boolean).map(function (o) { return o.title; });
+      var s = [li("Used " + ctxOf(t).join(" · "))];
+      if (os.length) s.push(li("Drew " + andL(os)));
+      if (t.action) s.push(li("Offered to set the Overview to " + actLabel(t.action)));
+      if (!t.run && t.by === "claude") s.push(li(t.chk ? "Checked " + t.chk + " figure" + (t.chk > 1 ? "s" : "") + " against the charts" : "Answered by Claude from the charts' own figures"));
+      else if (!t.run && t.by === "offline") s.push(li("Answered offline, by matching your words to the Overview's charts"));
+      return s.join("");
+    }
+    function cardHTML(sp, k) {
+      var o = build(sp); if (!o) return "";
+      return '<section class="ov8-card ov10-c' + (o.cls ? " " + o.cls : "") + '" aria-label="' + esc(o.title) + '"><div class="ov8-ch"><div><h3>' + esc(o.title) + '</h3><p class="ov8-sub">' + esc(o.sub) + "</p></div></div>" +
+        '<div class="ov8-viz">' + o.body + '</div><button type="button" class="ov10-go" data-ov10-go="' + k + '">Show on dashboard' + IGO + "</button></section>";
+    }
+    var hasBody = function (t) { return !!(t.specs.length || t.sum || t.action || t.note); };
+    // Columns for the cards: what the question predicts while it runs (so a second card fills a waiting slot), what was drawn at the end
+    var cols = function (t) { return Math.min(Math.max(t.run ? Math.max(t.specs.length, t.pc || 1) : t.specs.length, 1), 2); };
+    function tailHTML(t, i) {
+      var act = t.action ? '<div class="ov10-act"><div><b>Set the Overview to</b><span>' + esc(actLabel(t.action)) + '</span></div><button type="button" data-ov10-apply="' + i + '">Apply</button></div>' : "";
+      var hlp = !t.run && !t.specs.length && !t.action ? '<div class="ov10-chips">' + SUGG.slice(0, 4).map(function (s) { return '<button type="button" data-ov10-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>" : "";
+      return hlp + act + (t.note ? '<p class="ov10-note">' + esc(t.note) + "</p>" : "") + (t.retry && useC() ? '<button type="button" class="ov10-retry" data-ov10-retry="' + i + '">Ask Claude again</button>' : "");
+    }
     function turnHTML(t, i) {
-      var by = byHTML(t), n = t.specs.length;
-      var a = t.action ? '<div class="ov10-act"><div><b>Set the Overview to</b><span>' + esc(actLabel(t.action)) + '</span></div><button type="button" data-ov10-apply="' + i + '">Apply</button></div>' : "";
-      var hlp = !t.run && !n && !t.action ? '<div class="ov10-chips">' + SUGG.slice(0, 4).map(function (s) { return '<button type="button" data-ov10-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>" : "";
-      return '<article class="ov10-t' + (t.run ? " run" : "") + '" data-i="' + i + '" aria-label="' + esc(t.q) + '"><div class="ov10-qrow"><span class="ov10-av" aria-hidden="true">' + esc(ini()) + '</span><div class="ov10-qb"><h2 class="ov10-qh">' + esc(t.q) + "</h2>" +
-        '<div class="ov10-meta">' + ctxOf(t).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div></div></div>" +
-        '<div class="ov10-ans">' + orb("md") + '<div class="ov10-ab">' + traceHTML(t) + '<p class="ov10-sum">' + hl(t.sum) + "</p>" + hlp + (by && !n ? '<p class="ov10-byl">' + by + "</p>" : "") + "</div></div>" +
-        '<div class="ov10-cs n' + Math.min(Math.max(n, 1), 2) + '">' + t.specs.map(function (sp, k) { return cardHTML(sp, i + ":" + k, k === n - 1 ? by : ""); }).join("") + "</div>" + a +
-        (t.note ? '<p class="ov10-note">' + esc(t.note) + "</p>" : "") + (t.retry && OV10.mode === "claude" ? '<button type="button" class="ov10-retry" data-ov10-retry="' + i + '">Ask Claude again</button>' : "") + "</article>";
+      var w = when(t.at);
+      return '<article class="ov10-t' + (t.run ? " run" : "") + '" data-i="' + i + '" aria-label="' + esc(t.q) + '">' +
+        '<div class="ov10-me">' + (w ? "<small>" + w + "</small>" : "") + '<p class="ov10-qb">' + esc(t.q) + "</p></div>" +
+        '<div class="ov10-a' + (hasBody(t) ? "" : " empty") + '"><div class="ov10-who">' + orbHTML("av") + 'Ask the data' + (w ? " <small>" + w + "</small>" : "") + '</div><div class="ov10-bub">' +
+        '<button type="button" class="ov10-show" data-ov10-steps aria-expanded="false"><span>Show steps</span>' + ICHR + '</button><ol class="ov10-steps" hidden>' + stepsLI(t) + "</ol>" +
+        '<p class="ov10-sum">' + hl(t.sum) + '</p><div class="ov10-cs n' + cols(t) + '">' + t.specs.map(function (sp, k) { return cardHTML(sp, i + ":" + k); }).join("") + '</div><div class="ov10-tail">' + tailHTML(t, i) + "</div></div></div>" +
+        (t.run ? '<div class="ov10-step" role="status">' + orbHTML("xs") + '<span class="ov10-stt"></span></div>' : "") + "</article>";
     }
-    function paint() { TH.innerHTML = OV10.turns.map(turnHTML).join(""); }
-    // Repaint one turn in place. While Claude works, drawn cards stay and the predicted skeletons fill the rest.
-    function paintTurn(el, t, keepSk) {
-      var i = +el.getAttribute("data-i"), cs = $(".ov10-cs", el), have = $$(".ov10-c:not(.ov10-skc)", cs).length;
-      if (!t.run) { var nw = document.createElement("div"); nw.innerHTML = turnHTML(t, i); var ne = nw.firstChild, cur = $$(".ov10-c:not(.ov10-skc)", el);
-        $$(".ov10-c", ne).forEach(function (c, k) { if (!cur[k]) return; var f = $(".ov10-cf", c), of = $(".ov10-cf", cur[k]); if (f && of) of.replaceWith(f); cur[k].classList.remove("in"); c.replaceWith(cur[k]); });
-        $$(".ov10-orb", ne).forEach(function (o) { o.classList.add("done"); }); if (el.parentNode) el.replaceWith(ne); return ne; }
-      for (var k = have; k < t.specs.length; k++) { var sk = $(".ov10-skc", cs), d = document.createElement("div"); d.innerHTML = cardHTML(t.specs[k], i + ":" + k); var c = d.firstChild; if (sk) cs.replaceChild(c, sk); else cs.appendChild(c); c.classList.add("in"); c.style.setProperty("--d", k);
-        var o2 = build(t.specs[k]), st = $(".ov10-tr .ov10-st", el); if (o2 && st) { var tc = document.createElement("span"); tc.className = "ov10-tc in"; tc.innerHTML = IOK + "Drew " + esc(o2.title); st.before(tc); } }
-      cs.className = "ov10-cs n" + Math.min(Math.max(cs.children.length, 1), 2);
-      if (t.action && !$(".ov10-act", el)) { var d2 = document.createElement("div"); d2.innerHTML = turnHTML(t, i); var a2 = $(".ov10-act", d2); if (a2) cs.after(a2); }
-      return el;
-    }
-    function status(el, s) { var p = $(".ov10-st span", el); if (p) p.textContent = s; }
-    function sumLive(el, s) { var p = $(".ov10-sum", el); if (p) p.innerHTML = hl(s); }
-    var follow = true; // keep the newest answer in view while it grows, unless the viewer scrolls away
-    window.addEventListener("wheel", function () { if (OV10.busy) follow = false; }, { passive: true });
-    function scroll() { if (!follow || !onAsk()) return; var el = TH.lastElementChild; if (!el) return; var r = el.getBoundingClientRect(), room = window.innerHeight - 150; if (r.bottom > room) window.scrollBy({ top: Math.min(r.bottom - room, r.top - 90), behavior: REDUCED ? "auto" : "smooth" }); }
+    function paint() { TH.innerHTML = OV10.turns.map(turnHTML).join(""); orbs(); }
 
-    // The right rail: what the latest answer used, and the questions so far
-    function rail() {
-      var ts = OV10.turns; if (!ts.length) { RAIL.innerHTML = ""; return; }
-      var li = ts.length - 1, t = ts[li], c = ctxOf(t);
-      var charts = t.specs.map(function (sp, k) { var o = build(sp); return o ? '<button type="button" class="ov10-rch" data-ov10-go="' + li + ":" + k + '"><span>' + ICH + "</span><em>" + esc(o.title) + "</em><b>Open" + IGO + "</b></button>" : ""; }).join("");
-      var chk = t.run ? "Working on it…" : t.by === "claude" ? (t.chk ? t.chk + " figure" + (t.chk > 1 ? "s" : "") + " in this answer match the charts. Answered by Claude." : "Every chart is built from the Overview's numbers. Answered by Claude.") : t.by === "offline" ? "Built straight from the Overview's numbers by phrase matching." : "";
-      RAIL.innerHTML = '<div class="ov10-rc"><h5>This answer</h5><div class="ov10-kv"><span>Looking at</span><b>' + esc(c[0]) + '</b></div><div class="ov10-kv"><span>Range</span><b>' + esc(c[1]) + '</b></div><div class="ov10-kv"><span>Business</span><b>' + esc(c[2]) + "</b></div></div>" +
-        (charts ? '<div class="ov10-rc"><h5>Charts</h5>' + charts + "</div>" : "") + (chk ? '<div class="ov10-rc"><h5>Checked</h5><p class="ov10-ok">' + ISH + "<span>" + esc(chk) + "</span></p></div>" : "") +
-        '<div class="ov10-rc"><h5>In this conversation</h5>' + ts.map(function (x, i) { return '<button type="button" class="ov10-rq' + (i === li ? " on" : "") + '" data-ov10-jump="' + i + '"><span>' + esc(x.q) + "</span></button>"; }).slice().reverse().join("") + "</div>";
+    // ---------- motion: everything is added in place, grows from nothing and glides; nothing already on screen is redrawn or replayed ----------
+    var EASE = "cubic-bezier(.22,1,.36,1)";
+    var still = function (el) { return REDUCED || !el || !el.animate; };
+    function rise(el, d, y) { if (still(el)) return; el.animate([{ opacity: 0, transform: "translateY(" + (y || 10) + "px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: d || 0, easing: EASE, fill: "backwards" }); }
+    // A block opens from zero height (and zero top margin), so what's around it glides instead of jumping
+    function open(el, d, dur) {
+      if (still(el)) return; var h = el.offsetHeight, mt = getComputedStyle(el).marginTop;
+      el.animate([{ height: "0px", marginTop: "0px", overflow: "hidden" }, { height: h + "px", marginTop: mt, overflow: "hidden" }], { duration: dur || 460, delay: d || 0, easing: EASE, fill: "backwards" });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: Math.round((dur || 460) * 0.55), delay: d || 0, easing: "ease-out", fill: "backwards" });
     }
+    function shut(el) {
+      if (still(el)) { el.remove(); return; } var h = el.offsetHeight, mt = getComputedStyle(el).marginTop;
+      var a = el.animate([{ height: h + "px", marginTop: mt, opacity: 1, overflow: "hidden" }, { height: "0px", marginTop: "0px", opacity: 0, overflow: "hidden" }], { duration: 320, easing: EASE, fill: "forwards" });
+      a.onfinish = function () { el.remove(); };
+    }
+    // A chart draws itself: bars grow from the left, the line draws, tiles and rows rise in turn
+    function draw(c, d) {
+      if (still(c)) return; d = d || 0;
+      rise(c, d, 12);
+      $$(".ov8-ht > i", c).forEach(function (b, k) { b.style.transformOrigin = "left center"; b.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 900, delay: d + 160 + k * 45, easing: EASE, fill: "backwards" }); });
+      $$("svg path", c).forEach(function (p) {
+        if (p.getAttribute("fill") === "none" && p.getAttribute("stroke") && p.getTotalLength) { var L = Math.ceil(p.getTotalLength()); p.animate([{ strokeDasharray: L + " " + L, strokeDashoffset: L }, { strokeDasharray: L + " " + L, strokeDashoffset: 0 }], { duration: 1100, delay: d + 180, easing: EASE, fill: "backwards" }); }
+        else if (!p.classList.contains("g")) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: d + 520, easing: "ease-out", fill: "backwards" });
+      });
+      $$("svg circle", c).forEach(function (p) { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: d + 1100, fill: "backwards" }); });
+      $$(".ov8-sm", c).forEach(function (s, k) { rise(s, d + 140 + k * 70, 8); });
+      $$("tbody tr", c).slice(0, 14).forEach(function (r, k) { r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: d + 140 + k * 35, fill: "backwards" }); });
+    }
+    // Keep the newest answer in view while it grows, a frame at a time, but never scroll past the start of the answer
+    var follow = true, stickTo = 0, stickRaf = 0;
+    BODY.addEventListener("wheel", function () { if (OV10.busy) follow = false; }, { passive: true });
+    BODY.addEventListener("touchmove", function () { if (OV10.busy) follow = false; }, { passive: true });
+    function stick(ms) {
+      stickTo = Math.max(stickTo, performance.now() + (ms || 600)); if (stickRaf) return;
+      var step = function () {
+        stickRaf = 0; if (!follow || !onAsk()) return;
+        var last = TH.lastElementChild, max = BODY.scrollHeight - BODY.clientHeight;
+        if (last && max > BODY.scrollTop + 0.5) { var anc = $(".ov10-a:not(.empty)", last) || last, lim = BODY.scrollTop + anc.getBoundingClientRect().top - BODY.getBoundingClientRect().top - 14; BODY.scrollTop = Math.max(BODY.scrollTop, Math.min(max, lim)); }
+        if (performance.now() < stickTo) stickRaf = requestAnimationFrame(step);
+      };
+      stickRaf = requestAnimationFrame(step);
+    }
+    function scroll() { stick(700); }
+    // Patch one turn in place: new cards, the sentence, the steps, the tail, and at the end the step pill folds away
+    function paintTurn(el, t) {
+      var i = +el.getAttribute("data-i"), a = $(".ov10-a", el), bub = $(".ov10-bub", a), wasEmpty = a.classList.contains("empty"), cs = $(".ov10-cs", bub), added = [];
+      for (var k = cs.children.length; k < t.specs.length; k++) { var d = document.createElement("div"); d.innerHTML = cardHTML(t.specs[k], i + ":" + k); if (d.firstChild) { cs.appendChild(d.firstChild); added.push(cs.lastChild); } }
+      cs.className = "ov10-cs n" + cols(t);
+      var sum = $(".ov10-sum", bub), sh = hl(t.sum); if (sum.innerHTML !== sh) sum.innerHTML = sh;
+      $(".ov10-steps", bub).innerHTML = stepsLI(t);
+      var tl = $(".ov10-tail", bub), th = tailHTML(t, i), tailNew = false; if (tl.innerHTML !== th) { tailNew = !tl.innerHTML && !!th; tl.innerHTML = th; }
+      if (!t.run) { el.classList.remove("run"); var st = $(".ov10-step", el); if (st) shut(st); }
+      if (wasEmpty && hasBody(t)) { a.classList.remove("empty"); open(a, 0, 520); rise(sum, 40, 6); added.forEach(function (c, n) { draw(c, 70 + n * 90); }); if (th) rise(tl, 120 + added.length * 90, 6); }
+      else if (!wasEmpty) { added.forEach(function (c, n) { if (c.offsetTop > cs.firstElementChild.offsetTop + 2) open(c, n * 90); draw(c, n * 90); }); if (tailNew) open(tl, 80); }
+      stick(800); orbs(); return el;
+    }
+    function status(el, s) { var p = $(".ov10-step .ov10-stt", el); if (p) p.textContent = s; }
+    function sumLive(el, s) { var a = $(".ov10-a", el), p = $(".ov10-sum", el); if (!p) return; p.innerHTML = hl(s); if (s && a.classList.contains("empty")) { a.classList.remove("empty"); open(a, 0, 520); } stick(400); }
 
     // ---------- landing ↔ conversation ----------
-    function layout() {
-      var land = !OV10.turns.length; PG.classList.toggle("landing", land); PG.classList.toggle("conv", !land);
-      var slot = land ? $("#ov10slotL", V) : $("#ov10slotC", V); if (CMP.parentNode !== slot) slot.appendChild(CMP);
-      Q.placeholder = land ? "" : "Ask a follow-up…"; phTick();
+    // Landing ↔ conversation. Animated, the question box glides between the middle and the dock, and the orb flies between the centre and the header.
+    function layout(anim) {
+      var land = !OV10.turns.length, was = PG.classList.contains("landing"), turn = anim && was !== land && !REDUCED && onAsk() && !!CMP.animate;
+      var big = $(".ov10-land .ov10-orb", V), small = $(".ov10-sp .ov10-orb", V), c0 = turn && CMP.getBoundingClientRect(), o0 = turn && (land ? small : big).getBoundingClientRect();
+      PG.classList.toggle("landing", land); PG.classList.toggle("conv", !land);
+      var slot = land ? SLOTL : SLOTC; if (CMP.parentNode !== slot) slot.appendChild(CMP);
+      if (land) BODY.scrollTop = 0;
+      head(); if (land) { greet(); recent(); }
+      if (turn && c0 && o0 && o0.width) {
+        var c1 = CMP.getBoundingClientRect(), to = land ? big : small, o1 = to.getBoundingClientRect();
+        CMP.animate([{ transform: "translate(" + (c0.left - c1.left) + "px," + (c0.top - c1.top) + "px)" }, { transform: "none" }], { duration: 640, easing: EASE });
+        if (o1.width) to.animate([{ transformOrigin: "0 0", transform: "translate(" + (o0.left - o1.left) + "px," + (o0.top - o1.top) + "px) scale(" + (o0.width / o1.width) + ")" }, { transformOrigin: "0 0", transform: "none" }], { duration: 720, easing: EASE });
+      }
+      orbs();
     }
-    // Example questions type themselves into the empty box on the landing
-    var EX = ["Which channel converts best?", "How are certificates trending?", "Where did Internshala trainees go?", "Top programmes in KnowledgeHut", "Which programme areas are rising?"], ph = { i: 0, n: 0, dir: 1, tm: 0 };
-    function phTick() {
-      clearTimeout(ph.tm); var show = PG.classList.contains("landing") && !Q.value && onAsk(); PH.hidden = !show; if (!show) return;
-      if (REDUCED) { PH.textContent = "Ask anything, like “" + EX[0] + "”"; return; }
-      var w = EX[ph.i]; ph.n += ph.dir; PH.innerHTML = esc(w.slice(0, ph.n)) + '<i class="ov10-caret"></i>';
-      var wait = 42; if (ph.dir > 0 && ph.n >= w.length) { ph.dir = -1; wait = 1900; } else if (ph.dir < 0 && ph.n <= 0) { ph.dir = 1; ph.i = (ph.i + 1) % EX.length; wait = 380; } else if (ph.dir < 0) wait = 18;
-      ph.tm = setTimeout(phTick, wait);
+    function arrive() { if (REDUCED) return; PG.classList.remove("arrive"); void PG.offsetWidth; PG.classList.add("arrive"); }
+    // Fade what's showing out, then switch
+    var swapping = false;
+    var landWords = function () { return $$(".ov10-land > :not(.ov10-orb):not(.ov10-slot)", V); };
+    function swap(from, then) {
+      var els = (Array.isArray(from) ? from : [from]).filter(function (e) { return e && e.offsetParent !== null; });
+      if (REDUCED || !els.length || !els[0].animate) { then(); return; }
+      swapping = true; var an = els.map(function (e) { return e.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }], { duration: 180, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }); });
+      an[0].onfinish = function () { swapping = false; then(); an.forEach(function (a) { a.cancel(); }); };
     }
-    function grow() { Q.style.height = "auto"; Q.style.height = Math.min(140, Q.scrollHeight) + "px"; }
+    function grow() { Q.style.height = "auto"; Q.style.height = Math.min(132, Q.scrollHeight) + "px"; sendState(); }
 
     // ---------- asking ----------
     function ask(q) {
-      q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 300); if (!q || OV10.busy) return;
+      q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 300); if (!q || OV10.busy || swapping) return;
       if (!onAsk()) { location.hash = "#/ask"; setTimeout(function () { ask(q); }, 280); return; }
-      var t = { q: q, specs: [], action: null, sum: "", by: "", note: "", run: true, ctx: { tab: OV8.tab, range: OV8.range, biz: OV8.biz } }, pred = parse(q), first = !OV10.turns.length;
-      OV10.turns.push(t); while (OV10.turns.length > 12) OV10.turns.shift();
-      ctxMenu(false); layout(); paint(); var el = TH.lastElementChild; status(el, OV10.mode === "checking" ? "Connecting…" : "Thinking…");
-      $(".ov10-cs", el).innerHTML = (pred.specs.length ? pred.specs : [{ c: "ranking_bars" }]).map(function (sp) { return skel(sp.c); }).join(""); $(".ov10-cs", el).className = "ov10-cs n" + Math.min(Math.max(pred.specs.length, 1), 2);
-      Q.value = ""; grow(); rail(); follow = true;
-      if (first) { PG.classList.remove("arrive"); void PG.offsetWidth; PG.classList.add("arrive"); window.scrollTo(0, 0); }
-      else el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+      Q.value = ""; grow();
+      if (!OV10.turns.length) swap(landWords(), function () { go(q); }); else go(q);
+    }
+    function go(q) {
+      var t = { q: q, specs: [], action: null, sum: "", by: "", note: "", run: true, at: Date.now(), ctx: { tab: OV8.tab, range: OV8.range, biz: OV8.biz } }, pred = parse(q), cut = false;
+      t.pc = pred.specs.length; OV10.turns.push(t); while (OV10.turns.length > 12) { OV10.turns.shift(); cut = true; }
+      ctxMenu(false); pop(null);
+      if (cut || TH.children.length !== OV10.turns.length - 1) paint(); else TH.insertAdjacentHTML("beforeend", turnHTML(t, OV10.turns.length - 1));
+      layout(true); var el = TH.lastElementChild; status(el, OV10.mode === "checking" ? "Connecting…" : "Thinking…"); orbs();
+      follow = true; open(el, 0, 420); rise($(".ov10-me", el), 0, 14); rise($(".ov10-step", el), 260, 6); stick(700);
       ready.then(function () {
         mode();
-        if (OV10.mode === "claude") { viaClaude(t, el, { specs: pred.specs, action: pred.action }); return; }
-        OV10.busy = { abort: function () {} }; busy(true);
-        setTimeout(function () { // the offline answer is instant; a beat keeps the skeleton from flashing
-          t.specs = pred.specs; t.action = pred.action; t.by = "offline"; t.sum = t.specs.length ? caption(t.specs) : t.action ? "" : HELP;
-          end(el, t);
-        }, REDUCED ? 0 : 520);
+        if (useC()) { viaClaude(t, el, { specs: pred.specs, action: pred.action }); return; }
+        var tm = [], stop = function () { tm.forEach(clearTimeout); t.specs = pred.specs; t.action = pred.action; t.by = "offline"; t.sum = t.specs.length ? caption(t.specs) : t.action ? "" : HELP; end(el, t); };
+        OV10.busy = { abort: stop }; busy(true);
+        var o = pred.specs[0] && build(pred.specs[0]); // the offline answer is instant; a short beat shows what it's doing
+        if (o && !REDUCED) tm.push(setTimeout(function () { status(el, "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); }, 650));
+        tm.push(setTimeout(stop, REDUCED ? 0 : 1300));
       });
     }
-    // Every answer ends here: the turn stops running, is repainted whole, remembered and announced.
-    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var ne = paintTurn(TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]') || el, t); save(); live(t); rail(); scroll(); return ne; }
+    // Every answer ends here: the turn stops running, is patched in place, remembered and announced.
+    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var cur = TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]'); if (cur && OV10.turns.indexOf(t) >= 0) paintTurn(cur, t); save(); live(t); head(); return cur || el; }
 
-    // ---------- remember ----------
-    function save() { try { sessionStorage.setItem("cip-ov10", JSON.stringify({ turns: OV10.turns.filter(function (t) { return !t.run; }).map(function (t) { return { q: t.q, specs: t.specs, action: t.action, sum: t.sum, by: t.by, note: t.note, chk: t.chk || 0, ctx: t.ctx }; }) })); } catch (e) {} }
-    try { var sv = JSON.parse(sessionStorage.getItem("cip-ov10") || "null"); if (sv) OV10.turns = (sv.turns || []).filter(function (t) { return t && t.q && Array.isArray(t.specs); }); } catch (e) {}
+    // ---------- remember: the open conversation for this tab, every conversation on this device ----------
+    try {
+      var sv = JSON.parse(sessionStorage.getItem(CK) || "null");
+      if (sv && sv.cid) { var c0 = hist().filter(function (c) { return c.id === sv.cid; })[0]; if (c0) { OV10.turns = c0.turns; OV10.cid = c0.id; } }
+      else if (sv && Array.isArray(sv.turns)) { OV10.turns = sv.turns.filter(function (t) { return t && t.q && Array.isArray(t.specs); }); save(); } // an earlier version's single conversation
+    } catch (e) {}
 
     // ---------- Show on dashboard, and back ----------
     function backPaint() {
       BP.hidden = !(BACKQ && onOv());
-      if (!BP.hidden) BP.innerHTML = orb("xs") + '<span class="q">From your question <b>“' + esc(BACKQ.q) + '”</b></span><button type="button" class="b" data-ov10-back>' + IBACK + 'Back to answer</button><button type="button" class="x" data-ov10-bx aria-label="Dismiss">' + IX + "</button>";
+      if (!BP.hidden) BP.innerHTML = '<span class="s">' + SPKG(16) + '</span><span class="q">From your question <b>“' + esc(BACKQ.q) + '”</b></span><button type="button" class="b" data-ov10-back>' + SVG(LN("M15 10H5M9 6l-4 4 4 4", 1.7), 15) + 'Back to answer</button><button type="button" class="x" data-ov10-bx aria-label="Dismiss">' + IX + "</button>";
     }
     function goTo(g, sel, route, ti) {
       OV8.tab = g.tab; OV8.range = g.range; OV8.biz = g.biz; ov8save(); ov8hide();
@@ -12800,24 +13095,32 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     var _v6Enter10 = v6Enter;
     v6Enter = function (name, view) {
       _v6Enter10(name, view);
-      if (name === "ask") { layout(); if (!TH.firstChild && OV10.turns.length) paint(); rail(); mode(); ctxPaint(); PG.classList.remove("arrive"); setTimeout(function () { if (onAsk() && PG.classList.contains("landing")) Q.focus({ preventScroll: true }); }, 60); }
-      else if (name !== "overview") BACKQ = null;
-      phTick(); backPaint();
+      if (name === "ask") { if (TH.children.length !== OV10.turns.length) paint(); layout(); mode(); ctxPaint(); sendState(); arrive(); if (!PG.classList.contains("landing")) BODY.scrollTop = BODY.scrollHeight; setTimeout(function () { if (onAsk()) Q.focus({ preventScroll: true }); }, 60); }
+      else { if (PAGES[name]) FROM = name; if (name !== "overview") BACKQ = null; }
+      backPaint();
     };
-    window.addEventListener("hashchange", function () { setTimeout(function () { phTick(); backPaint(); if (!onAsk()) ctxMenu(false); }, 0); });
+    window.addEventListener("hashchange", function () { setTimeout(function () { backPaint(); orbs(); if (!onAsk()) { ctxMenu(false); pop(null); } }, 0); });
+    document.addEventListener("visibilitychange", orbs);
 
     // ---------- events ----------
     document.addEventListener("click", function (e) {
-      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-jump],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx]");
+      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx],[data-ov10-pop],[data-ov10-use],[data-ov10-open],[data-ov10-wipe],[data-ov10-steps],[data-ov10-leave]");
+      var inPop = e.target.closest && e.target.closest(".ov10-pop,[data-ov10-pop]");
       if (!CTXM.hidden && !(e.target.closest && e.target.closest(".ov10-ctxm,[data-ov10-ctx]"))) ctxMenu(false);
+      if (!inPop && (!MM.hidden || !HM.hidden || !IM.hidden)) pop(null);
       if (!x) return;
-      if (x.hasAttribute("data-ov10-clear")) { if (OV10.busy) OV10.busy.abort(); OV10.turns = []; save(); paint(); rail(); layout(); window.scrollTo(0, 0); Q.focus({ preventScroll: true }); }
+      if (x.hasAttribute("data-ov10-clear")) { if (OV10.busy) OV10.busy.abort(); swap(TH, function () { fresh(); arrive(); Q.focus({ preventScroll: true }); }); }
       else if (x.hasAttribute("data-ov10-q")) ask(x.getAttribute("data-ov10-q"));
       else if (x.hasAttribute("data-ov10-retry")) { var ri = +x.getAttribute("data-ov10-retry"), rq = OV10.turns[ri].q; OV10.turns.splice(ri, 1); paint(); ask(rq); }
-      else if (x.hasAttribute("data-ov10-jump")) { var je = TH.querySelector('.ov10-t[data-i="' + x.getAttribute("data-ov10-jump") + '"]'); if (je) je.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); }
       else if (x.hasAttribute("data-ov10-ctx")) ctxMenu(CTXM.hidden);
       else if (x.hasAttribute("data-ov10-set")) { var kv = x.getAttribute("data-ov10-set").split(":"); OV8[kv[0]] = kv[1]; ov8save(); ctxPaint(); var nf = CTXM.querySelector('[data-ov10-set="' + kv[0] + ":" + kv[1] + '"]'); if (nf) nf.focus(); }
-      else if (x.hasAttribute("data-ov10-back")) { var bi = BACKQ && BACKQ.i; BACKQ = null; location.hash = "#/ask"; setTimeout(function () { var be = TH.querySelector('.ov10-t[data-i="' + bi + '"]'); if (be) be.scrollIntoView({ block: "start" }); }, 120); }
+      else if (x.hasAttribute("data-ov10-pop")) { var k = x.getAttribute("data-ov10-pop"), el = k === "mode" ? MM : k === "hist" ? HM : IM; pop(el.hidden ? k : null); }
+      else if (x.hasAttribute("data-ov10-use")) { PREF = x.getAttribute("data-ov10-use") === "offline" ? "offline" : ""; try { localStorage.setItem("cip-ov10use", PREF); } catch (e2) {} mode(); var f2 = $('[data-ov10-use][aria-pressed="true"]', MM); if (f2) f2.focus(); }
+      else if (x.hasAttribute("data-ov10-open")) { var oid = x.getAttribute("data-ov10-open"); pop(null); swap(PG.classList.contains("landing") ? landWords() : TH, function () { openConv(oid); }); }
+      else if (x.hasAttribute("data-ov10-wipe")) { try { localStorage.removeItem(HK); } catch (e3) {} pop(null); if (OV10.busy) OV10.busy.abort(); swap(PG.classList.contains("landing") ? REC : TH, function () { fresh(); arrive(); }); }
+      else if (x.hasAttribute("data-ov10-steps")) { var ol = x.nextElementSibling, on = x.getAttribute("aria-expanded") !== "true"; x.setAttribute("aria-expanded", String(on)); $("span", x).textContent = on ? "Hide steps" : "Show steps"; if (on) { ol.hidden = false; open(ol, 0, 360); } else if (still(ol)) ol.hidden = true; else { var h = ol.offsetHeight, fa = ol.animate([{ height: h + "px", opacity: 1, overflow: "hidden" }, { height: "0px", marginTop: "0px", opacity: 0, overflow: "hidden" }], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" }); fa.onfinish = function () { ol.hidden = true; }; } }
+      else if (x.hasAttribute("data-ov10-leave")) location.hash = "#/" + (PAGES[FROM] ? FROM : "overview");
+      else if (x.hasAttribute("data-ov10-back")) { var bi = BACKQ && BACKQ.i; BACKQ = null; location.hash = "#/ask"; setTimeout(function () { var be = TH.querySelector('.ov10-t[data-i="' + bi + '"]'); if (be) be.scrollIntoView({ block: "start" }); }, 140); }
       else if (x.hasAttribute("data-ov10-bx")) { BACKQ = null; backPaint(); }
       else if (x.hasAttribute("data-ov10-apply")) { var ai = +x.getAttribute("data-ov10-apply"), ac = OV10.turns[ai].action; goTo({ tab: ac.tab, range: ac.range, biz: ac.biz }, ".ov8-top", null, ai); }
       else { var kk = x.getAttribute("data-ov10-go").split(":"), sp = OV10.turns[+kk[0]] && OV10.turns[+kk[0]].specs[+kk[1]], o = sp && build(sp); if (o) goTo(o.go, o.sel, o.route, +kk[0]); }
@@ -12825,8 +13128,13 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     CTXM.addEventListener("change", function (e) { if (e.target.matches("[data-ov10-biz]")) { OV8.biz = e.target.value; ov8save(); ctxPaint(); var s = $("[data-ov10-biz]", CTXM); if (s) s.focus(); } });
     CMP.addEventListener("submit", function (e) { e.preventDefault(); if (OV10.busy) { OV10.busy.abort(); return; } ask(Q.value); });
     Q.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!OV10.busy) ask(Q.value); } });
-    Q.addEventListener("input", function () { grow(); phTick(); });
-    CMP.addEventListener("keydown", function (e) { if (e.key === "Escape" && !CTXM.hidden) { e.preventDefault(); ctxMenu(false); $(".ov10-ctx", CMP).focus(); } });
+    Q.addEventListener("input", grow);
+    V.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!CTXM.hidden) { e.preventDefault(); ctxMenu(false); $(".ov10-ctx", CMP).focus(); return; }
+      var o = [["mode", MM], ["hist", HM], ["info", IM]].filter(function (x) { return !x[1].hidden; })[0];
+      if (o) { e.preventDefault(); pop(null); var b = $('[data-ov10-pop="' + o[0] + '"]', V); if (b) b.focus(); }
+    });
     // Tooltips for the page's charts, in the dashboard's style
     function tip(e) {
       var t = e.target.closest && e.target.closest("[data-tip]"); if (!t || !TH.contains(t)) { ov8hide(); return; }
@@ -12838,9 +13146,9 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       tp.classList.toggle("below", below); tp.style.setProperty("--ax", Math.max(12, Math.min(w - 12, cx - x)) + "px"); tp.style.left = x + "px"; tp.style.top = y + "px";
       $$(".ov8 .ov8-on").forEach(function (z) { if (z !== t) z.classList.remove("ov8-on"); }); t.classList.add("ov8-on");
     }
-    TH.addEventListener("mousemove", tip); TH.addEventListener("focusin", tip); TH.addEventListener("mouseleave", ov8hide); TH.addEventListener("focusout", ov8hide); window.addEventListener("scroll", function () { if (onAsk()) ov8hide(); }, { passive: true });
+    TH.addEventListener("mousemove", tip); TH.addEventListener("focusin", tip); TH.addEventListener("mouseleave", ov8hide); TH.addEventListener("focusout", ov8hide); BODY.addEventListener("scroll", function () { ov8hide(); ctxPlace(); }, { passive: true }); window.addEventListener("resize", ctxPlace);
 
-    mode(); ctxPaint(); layout(); if (OV10.turns.length) { paint(); rail(); }
+    mode(); ctxPaint(); layout(); sendState(); if (OV10.turns.length) paint();
     ready.then(mode);
     if (S.step === "app") renderApp(); // the route list now includes Ask the data; draw the sidebar and the current page again
     window.CIP10 = { parse: parse, toSpec: toSpec, build: build, check: check, norm: norm, tools: TOOLS, unknownNums: unknownNums, prompt: prompt, ask: ask, state: OV10 }; // for the prototype's own tests
@@ -14435,7 +14743,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       return '<div class="v8skel" aria-busy="true" aria-label="Looking up ' + esc(label) + '"><div class="v8skel-card" style="padding:20px 24px"><div style="display:flex;gap:16px;align-items:center"><div class="v8sk av"></div><div style="flex:1;display:flex;flex-direction:column;gap:10px">' + k(22, "40%") + k(14, "70%") + k(12, "45%") + '</div><div style="display:flex;gap:8px">' + k(32, "120px", "b") + k(32, "100px", "b") + '</div></div><div class="v8skel-row" style="grid-template-columns:repeat(5,1fr);margin-top:8px">' + [1, 2, 3, 4, 5].map(function () { return '<div style="display:flex;flex-direction:column;gap:8px">' + k(12, "50%") + k(16, "80%") + "</div>"; }).join("") + '</div>' + k(44, "100%", "b") + '</div><div class="v8skel-card">' + k(18, "30%") + [1, 2, 3, 4].map(function () { return '<div class="v8skel-row" style="grid-template-columns:1fr 2fr 1fr;align-items:center">' + k(12, "60%") + k(12, "70%") + k(12, "50%") + "</div>"; }).join("") + "</div></div>";
     }
     function enter(view, name) {
-      if (SEEN[name]) return;
+      if (SEEN[name] || name === "ask") return; // V10: the AI page has its own entrance, no table skeleton
       SEEN[name] = true;
       if (REDUCED) return;
       var sk = document.createElement("div"); sk.className = "v8skel"; sk.setAttribute("aria-busy", "true"); sk.setAttribute("aria-label", "Loading " + name); sk.innerHTML = skel(name);
