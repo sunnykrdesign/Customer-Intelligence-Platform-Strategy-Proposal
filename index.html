@@ -6443,14 +6443,11 @@ html[data-vf10] .ov10-vh{position:absolute;width:1px;height:1px;margin:-1px;padd
 @keyframes ov10turn{to{--ov10a:360deg}}
 @keyframes ov10up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes ov10in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes ov10reveal{from{opacity:0;filter:blur(10px);transform:translateY(6px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes ov10reveal{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes ov10pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes ov10flow{to{background-position:-200% 0}}
-@keyframes ov10glow{from{opacity:.2}to{opacity:.45}}
-@keyframes ov10dots{from{clip-path:inset(0 66% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+@keyframes ov10flow{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes ov10dot{0%,70%,100%{opacity:.3;transform:none}35%{opacity:1;transform:translateY(-2px)}}
 @keyframes ov10shim{from{background-position:100% 0}to{background-position:-100% 0}}
-@keyframes ov10tw{0%,84%,100%{transform:scale(1) rotate(0)}90%{transform:scale(1.16) rotate(14deg)}95%{transform:scale(.95) rotate(-4deg)}}
-@keyframes ov10busy{0%{transform:scale(1) rotate(0)}50%{transform:scale(.82) rotate(90deg)}100%{transform:scale(1) rotate(180deg)}}
 @keyframes ov10flash{0%,30%{box-shadow:0 0 0 3px rgba(142,127,208,.55),0 10px 30px rgba(142,127,208,.18)}100%{box-shadow:0 0 0 3px rgba(142,127,208,0)}}
 
 /* ---------- the sidebar link: like the others, with a gradient spark whose colours turn slowly ---------- */
@@ -6482,10 +6479,8 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib:last-child::after{left:a
 html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib:last-child:hover::after{transform:none}
 html[data-vf10]:not(#a):not(#b) #app .ov10-ib[aria-expanded="true"]::after,html[data-vf10]:not(#a):not(#b) #app .ov10-ib:disabled::after{display:none}
 html[data-vf10]:not(#a):not(#b) #app .ov10-sp{position:relative;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#F3F1FC}
-html[data-vf10]:not(#a):not(#b) #app .ov10-sp svg{animation:ov10tw 7s ease-in-out 1.2s infinite}
-html[data-vf10]:not(#a):not(#b) #app .ov10-sp::before{content:"";position:absolute;inset:-2px;border-radius:50%;padding:2px;background:conic-gradient(from var(--ov10a),#8E7FD0,#D9789E,#F6B48C,#7FA7F0,#8E7FD0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;animation:ov10turn 1.6s linear infinite}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-sp::before{opacity:1}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-sp svg{animation:ov10busy 1.6s cubic-bezier(.5,0,.5,1) infinite}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sp::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;padding:1.5px;background:conic-gradient(from var(--ov10a),#8E7FD0,#D9789E,#F6B48C,#7FA7F0,#8E7FD0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-sp::before{opacity:1;animation:ov10turn 2.4s linear infinite}
 html[data-vf10]:not(#a):not(#b) #app .ov10-tt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1{max-width:100%;margin:0;font-size:21px !important;line-height:1.25 !important;font-weight:500 !important;letter-spacing:-.018em !important;color:#15161C}
 html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1.q{font-size:18px !important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -6500,11 +6495,11 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-grp{flex:none;display:flex;gap:2px;pa
 html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib{width:38px;height:38px;border-radius:12px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib:hover:not(:disabled),html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib[aria-expanded="true"]{background:#fff;color:#15161C;box-shadow:0 1px 3px rgba(21,22,28,.08)}
 html[data-vf10]:not(#a):not(#b) #app .ov10-grp .ov10-ib[aria-expanded="true"]{color:#5B4BC4}
-/* the thinking line: a flowing gradient under the header with a soft glow, while an answer is being made */
-html[data-vf10]:not(#a):not(#b) #app .ov10-line{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#8E7FD0,#D9789E,#F6B48C,#7FA7F0,#8E7FD0) 0 0/200% 100%;opacity:0;pointer-events:none;transition:opacity .5s}
-html[data-vf10]:not(#a):not(#b) #app .ov10-line::after{content:"";position:absolute;left:4%;right:4%;top:2px;height:44px;background:inherit;filter:blur(18px);opacity:.3}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line{opacity:1;animation:ov10flow 2.4s linear infinite}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line::after{animation:ov10flow 2.4s linear infinite,ov10glow 1.6s ease-in-out infinite alternate}
+/* the thinking line: a crisp gradient on the header's bottom edge, its colours drifting slowly, with a soft glow fading straight down from it */
+html[data-vf10]:not(#a):not(#b) #app .ov10-line{position:absolute;left:0;right:0;top:calc(100% - 1px);height:2px;pointer-events:none;opacity:0;transition:opacity .6s ease;background:linear-gradient(90deg,#8E7FD0,#D9789E 25%,#F2A27E 50%,#7FA7F0 75%,#8E7FD0) 0 0/200% 100% repeat-x}
+html[data-vf10]:not(#a):not(#b) #app .ov10-line::after{content:"";position:absolute;left:0;right:0;top:2px;height:36px;background:linear-gradient(90deg,#8E7FD0,#D9789E 25%,#F2A27E 50%,#7FA7F0 75%,#8E7FD0) 0 0/200% 100% repeat-x;opacity:.2;-webkit-mask:linear-gradient(#000,rgba(0,0,0,.4) 30%,transparent);mask:linear-gradient(#000,rgba(0,0,0,.4) 30%,transparent)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line{opacity:1}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line,html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line::after{animation:ov10flow 5s linear infinite}
 
 /* popovers */
 html[data-vf10]:not(#a):not(#b) #app .ov10-pop{position:absolute;top:calc(100% + 6px);z-index:8;width:340px;max-width:calc(100% - 24px);padding:12px;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(21,22,28,.16),0 0 0 1px rgba(21,22,28,.05);text-align:left;animation:ov10pop .18s cubic-bezier(.2,.7,.2,1) both}
@@ -6557,41 +6552,46 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-ri em{flex:1;min-width:0;font-style:n
 html[data-vf10]:not(#a):not(#b) #app .ov10-ri small{flex:none;font-size:12.5px;color:#7D8297}
 html[data-vf10]:not(#a):not(#b) #app .ov10-ri.on em{font-weight:500;color:#4B3FB0}
 /* arriving on the landing: the greeting sharpens out of a blur, then the rest rises in */
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-hi{animation:ov10reveal 1s cubic-bezier(.2,.7,.2,1) both}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-sub{animation:ov10up .6s cubic-bezier(.2,.7,.2,1) .28s both}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-sugg button{animation:ov10up .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.42s + var(--d,0) * .07s)}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-rec{animation:ov10up .6s cubic-bezier(.2,.7,.2,1) .64s both}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-cmp{animation:ov10up .6s cubic-bezier(.2,.7,.2,1) .12s both}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-hi{animation:ov10reveal .8s cubic-bezier(.22,1,.36,1) both}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-sub{animation:ov10up .6s cubic-bezier(.22,1,.36,1) .14s both}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-sugg button{animation:ov10up .55s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.24s + var(--d,0) * .06s)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-rec{animation:ov10up .6s cubic-bezier(.22,1,.36,1) .4s both}
 
 /* the conversation: your question on the right, the answer in a grey bubble, newest at the bottom */
-html[data-vf10]:not(#a):not(#b) #app .ov10-th{display:flex;flex-direction:column;gap:30px;width:100%;max-width:928px;margin:auto auto 0;padding:28px 24px 14px}
-html[data-vf10]:not(#a):not(#b) #app .ov10-t{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
-html[data-vf10]:not(#a):not(#b) #app .ov10-me{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:78%;animation:ov10up .35s cubic-bezier(.2,.7,.2,1) both}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th{display:flex;flex-direction:column;gap:0;width:100%;max-width:928px;margin:auto auto 0;padding:28px 24px 14px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-t{display:flex;flex-direction:column;gap:0;scroll-margin-top:16px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-t + .ov10-t{margin-top:30px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-t > * + *{margin-top:16px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-me{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:78%}
 html[data-vf10]:not(#a):not(#b) #app .ov10-me small,html[data-vf10]:not(#a):not(#b) #app .ov10-who small{font-size:12px;font-weight:400;color:#7D8297}
 html[data-vf10]:not(#a):not(#b) #app .ov10-who small{margin-left:6px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-t p.ov10-qb{margin:0;padding:12px 18px;border-radius:22px;background:#E9E5FB;font-size:15px;line-height:1.45;color:#15161C;overflow-wrap:anywhere;white-space:pre-wrap}
-html[data-vf10]:not(#a):not(#b) #app .ov10-step{align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%;animation:ov10up .3s cubic-bezier(.2,.7,.2,1) .1s both}
-html[data-vf10]:not(#a):not(#b) #app .ov10-stb{display:inline-flex;align-items:center;gap:10px;max-width:100%;height:40px;padding:0 12px 0 16px;border:0;border-radius:999px;background:#F1F1F6;color:#3F4458;font:14.5px/1 Figtree,Inter,sans-serif;letter-spacing:-.006em;cursor:pointer}
-html[data-vf10]:not(#a):not(#b) #app .ov10-stb:hover{background:#EBEBF2}
-html[data-vf10]:not(#a):not(#b) #app .ov10-stb i{flex:none;width:22px;height:6px;background:radial-gradient(circle,#6B7083 2.4px,transparent 2.6px) 0 50%/8px 6px repeat-x;animation:ov10dots 1.2s steps(3) infinite}
-html[data-vf10]:not(#a):not(#b) #app .ov10-stb span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:linear-gradient(90deg,#3F4458 0 38%,#A9ADC0 50%,#3F4458 62% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ov10shim 2s linear infinite}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;max-width:100%;height:40px;padding:0 18px 0 16px;border-radius:999px;background:#F1F1F6;color:#3F4458;font-size:14.5px;line-height:1;letter-spacing:-.006em}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step i{flex:none;display:inline-flex;gap:4px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step i b{width:6px;height:6px;border-radius:50%;background:#7D8297;animation:ov10dot 1.3s ease-in-out infinite}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step i b:nth-child(2){animation-delay:.16s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step i b:nth-child(3){animation-delay:.32s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-step span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:linear-gradient(90deg,#3F4458 0 40%,#A9ADC0 50%,#3F4458 60% 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ov10shim 2.4s linear infinite}
 html[data-vf10]:not(#a):not(#b) #app [data-ov10-steps] > svg{flex:none;color:#8A90A8;transition:transform .2s}
 html[data-vf10]:not(#a):not(#b) #app [data-ov10-steps][aria-expanded="true"] > svg{transform:rotate(90deg)}
 html[data-vf10]:not(#a):not(#b) #app ol.ov10-steps{display:flex;flex-direction:column;gap:7px;margin:0;padding:12px 14px;border-radius:14px;background:#fff;list-style:none;font-size:13px;line-height:1.4;color:#4A4F63}
 html[data-vf10]:not(#a):not(#b) #app ol.ov10-steps[hidden]{display:none}
 html[data-vf10]:not(#a):not(#b) #app .ov10-steps li{display:flex;align-items:flex-start;gap:8px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-steps li svg{flex:none;margin-top:1px;color:#2BA275}
-html[data-vf10]:not(#a):not(#b) #app .ov10-step ol.ov10-steps{background:#F7F7FA}
-html[data-vf10]:not(#a):not(#b) #app .ov10-a{display:flex;flex-direction:column;gap:8px;min-width:0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-a{display:flex;flex-direction:column;gap:0;min-width:0}
+html[data-vf10]:not(#a):not(#b) #app .ov10-a > .ov10-bub{margin-top:8px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-a.empty{display:none}
-html[data-vf10]:not(#a):not(#b) #app .ov10-a.in{animation:ov10up .45s cubic-bezier(.2,.7,.2,1) both}
 html[data-vf10]:not(#a):not(#b) #app .ov10-who{padding-left:2px;font-size:13.5px;font-weight:600;color:#15161C}
-html[data-vf10]:not(#a):not(#b) #app .ov10-bub{display:flex;flex-direction:column;gap:14px;min-width:0;padding:16px 18px 18px;border-radius:22px;background:#F4F4F8}
-html[data-vf10]:not(#a):not(#b) #app .ov10-show{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin:-4px 0 -4px -6px;padding:5px 6px;border:0;border-radius:8px;background:transparent;color:#4E5468;font:500 13.5px/1 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub{display:flex;flex-direction:column;gap:0;min-width:0;padding:16px 18px 18px;border-radius:22px;background:#F4F4F8}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub > * + *{margin-top:14px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-bub > .ov10-steps{margin-top:8px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-show{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin:-4px 0 -4px -6px !important;padding:5px 6px;border:0;border-radius:8px;background:transparent;color:#4E5468;font:500 13.5px/1 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
 html[data-vf10]:not(#a):not(#b) #app .ov10-show:hover{background:#EBEBF2;color:#15161C}
 html[data-vf10]:not(#a):not(#b) #app .ov10-bub p.ov10-sum{margin:0;font-size:16px;line-height:1.6;color:#15161C}
 html[data-vf10]:not(#a):not(#b) #app .ov10-sum mark{background:none;color:#5B4BC4;font-weight:600}
-html[data-vf10]:not(#a):not(#b) #app .ov10-sum:empty{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-sum:empty,html[data-vf10]:not(#a):not(#b) #app .ov10-tail:empty{display:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tail{display:flex;flex-direction:column;gap:12px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-tail > :is(.ov10-chips,.ov10-retry){align-self:flex-start}
 html[data-vf10]:not(#a):not(#b) #app .ov10-chips{display:flex;flex-wrap:wrap;gap:8px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-chips button{padding:9px 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #E8E8F0;color:#2B2F3E;font:500 13px/1.3 Figtree,Inter,sans-serif;cursor:pointer;transition:background .15s,box-shadow .15s}
 html[data-vf10]:not(#a):not(#b) #app .ov10-chips button:hover{background:#F3F1FC;box-shadow:0 0 0 1px #D9D3F5}
@@ -6602,7 +6602,6 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-cs:empty{display:none}
 
 /* cards: the Overview's own components, on white inside the bubble */
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov8-card.ov10-c{display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;padding:16px 16px 14px;border:1px solid #ECECF3;border-radius:16px;background:#fff;box-shadow:none}
-html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.in{animation:ov10in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * .09s)}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-ch{margin:0}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-ch h3{font-size:14.5px !important;line-height:20px !important;font-weight:600 !important;letter-spacing:-.01em !important}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-sub{margin-top:2px;font-size:12px}
@@ -6714,8 +6713,8 @@ html[data-vf10] .ov10-flash{animation:ov10flash 1.8s ease-out}
   html[data-vf10] .ov10-back{bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){
-  html[data-vf10] :is(.ov10-glyph i,.ov10-sp,.ov10-sp::before,.ov10-sp svg,.ov10-line,.ov10-line::after,.ov10-pop,.ov10-hi,.ov10-sub,.ov10-sugg button,.ov10-rec,.ov10-cmp,.ov10-me,.ov10-step,.ov10-stb i,.ov10-stb span,.ov10-a,.ov10-c,.ov10-ctxm,.ov10-back,.ov10-flash){animation:none !important}
-  html[data-vf10] .ov10-stb span{color:#3F4458;background:none}
+  html[data-vf10] :is(.ov10-glyph i,.ov10-sp::before,.ov10-line,.ov10-line::after,.ov10-pop,.ov10-hi,.ov10-sub,.ov10-sugg button,.ov10-rec,.ov10-step i b,.ov10-step span,.ov10-ctxm,.ov10-back,.ov10-flash){animation:none !important}
+  html[data-vf10] .ov10-step span{color:#3F4458;background:none}
 }
 </style>
 <style id="me8h">/* V8 · Focus: a calmer, clearer hover on the Demo User row */
@@ -12602,7 +12601,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
         Object.keys(TOOLS).map(function (k) { return "- " + k + ": " + TOOLS[k].d + " Input schema: " + JSON.stringify(TOOLS[k].s); }).join("\n") + "\nIf the question isn't about this data, reply {\"components\": []}.");
     }
     function viaClaude(t, el, pred) {
-      var ctl = new AbortController(), allowed = nums(t.q).concat(["2025", "2026"]), fails = {}, at = 0, last = "", used = false;
+      var ctl = new AbortController(), allowed = nums(t.q).concat(["2025", "2026", "30", "90"]), fails = {}, at = 0, last = "", used = false;
       OV10.busy = ctl; busy(true);
       var keepNums = function (o) { allowed.push.apply(allowed, nums(JSON.stringify(o))); };
       var done = function () { end(el, t); };
@@ -12625,7 +12624,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
           if (r.spec.c === "action") { t.action = r.spec; paintTurn(el, t, true); return { shown: "A button that sets the dashboard to " + actLabel(r.spec) + ". Nothing changes until the viewer presses it." }; }
           if (t.specs.length >= MAXC) throw new Error("Nothing was shown: at most " + MAXC + " charts per answer. Write the answer now.");
           var o = build(r.spec); if (!o) throw new Error("Nothing was shown: no crossover route matches. Routes run from " + XFROM.join(", ") + ".");
-          t.specs.push(r.spec); paintTurn(el, t, true); scroll(); status(el, "Drawing " + o.title.toLowerCase() + "…"); keepNums(o.data);
+          t.specs.push(r.spec); paintTurn(el, t, true); status(el, "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); keepNums(o.data); keepNums(o.sub);
           return { shown: o.title, filters: o.sub, figures: o.data };
         } };
       });
@@ -12742,7 +12741,8 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     // ---------- the header: Ask the data, or the conversation's first question ----------
     function head() {
       var tb = '<button type="button" class="ov10-tb" data-ov10-pop="mode" aria-haspopup="true" aria-expanded="false" aria-controls="ov10mm">Ask the data<span class="ov10-beta">Beta</span>' + ICHD + "</button>";
-      TT.innerHTML = OV10.turns.length ? '<h1 class="ov10-h1 q">' + esc(OV10.turns[0].q) + "</h1>" + tb : '<h1 class="ov10-h1">' + tb + "</h1>";
+      var nh = OV10.turns.length ? '<h1 class="ov10-h1 q">' + esc(OV10.turns[0].q) + "</h1>" + tb : '<h1 class="ov10-h1">' + tb + "</h1>", was = TT.getAttribute("data-k"), k = OV10.turns.length ? OV10.turns[0].q : "";
+      if (was !== k) { TT.innerHTML = nh; TT.setAttribute("data-k", k); if (was !== null && !REDUCED && TT.animate) TT.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,1,.36,1)" }); }
       var lv = $("[data-ov10-leave]", V), to = PAGES[FROM] || "Overview"; lv.setAttribute("aria-label", "Back to " + to); lv.setAttribute("data-t", "Back to " + to);
       $("[data-ov10-clear]", V).disabled = !OV10.turns.length;
     }
@@ -12774,6 +12774,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       if (OV10.busy) OV10.busy.abort(); OV10.turns = c.turns.map(function (t) { return Object.assign({}, t); }); OV10.cid = c.id;
       try { sessionStorage.setItem(CK, JSON.stringify({ cid: c.id })); } catch (e) {}
       pop(null); layout(); paint(); BODY.scrollTop = BODY.scrollHeight; Q.focus({ preventScroll: true });
+      if (!still(TH)) TH.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
     }
     function fresh() { if (OV10.busy) OV10.busy.abort(); OV10.turns = []; OV10.cid = null; try { sessionStorage.removeItem(CK); } catch (e) {} paint(); layout(); }
     var row = function (c, cur) { return '<button type="button" class="ov10-ri' + (cur ? " on" : "") + '" data-ov10-open="' + esc(c.id) + '"><i>' + IDOC + "</i><em>" + esc(c.turns[0].q) + "</em><small>" + esc(when(c.at)) + "</small></button>"; };
@@ -12806,76 +12807,124 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
         '<div class="ov8-viz">' + o.body + '</div><button type="button" class="ov10-go" data-ov10-go="' + k + '">Show on dashboard' + IGO + "</button></section>";
     }
     var hasBody = function (t) { return !!(t.specs.length || t.sum || t.action || t.note); };
-    function turnHTML(t, i) {
-      var n = t.specs.length, w = when(t.at);
+    // Columns for the cards: what the question predicts while it runs (so a second card fills a waiting slot), what was drawn at the end
+    var cols = function (t) { return Math.min(Math.max(t.run ? Math.max(t.specs.length, t.pc || 1) : t.specs.length, 1), 2); };
+    function tailHTML(t, i) {
       var act = t.action ? '<div class="ov10-act"><div><b>Set the Overview to</b><span>' + esc(actLabel(t.action)) + '</span></div><button type="button" data-ov10-apply="' + i + '">Apply</button></div>' : "";
-      var hlp = !t.run && !n && !t.action ? '<div class="ov10-chips">' + SUGG.slice(0, 4).map(function (s) { return '<button type="button" data-ov10-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>" : "";
+      var hlp = !t.run && !t.specs.length && !t.action ? '<div class="ov10-chips">' + SUGG.slice(0, 4).map(function (s) { return '<button type="button" data-ov10-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>" : "";
+      return hlp + act + (t.note ? '<p class="ov10-note">' + esc(t.note) + "</p>" : "") + (t.retry && useC() ? '<button type="button" class="ov10-retry" data-ov10-retry="' + i + '">Ask Claude again</button>' : "");
+    }
+    function turnHTML(t, i) {
+      var w = when(t.at);
       return '<article class="ov10-t' + (t.run ? " run" : "") + '" data-i="' + i + '" aria-label="' + esc(t.q) + '">' +
         '<div class="ov10-me">' + (w ? "<small>" + w + "</small>" : "") + '<p class="ov10-qb">' + esc(t.q) + "</p></div>" +
-        '<div class="ov10-a' + (t.run && !hasBody(t) ? " empty" : "") + '"><div class="ov10-who">Ask the data' + (w ? " <small>" + w + "</small>" : "") + '</div><div class="ov10-bub">' +
-        (t.run ? "" : '<button type="button" class="ov10-show" data-ov10-steps aria-expanded="false"><span>Show steps</span>' + ICHR + '</button><ol class="ov10-steps" hidden>' + stepsLI(t) + "</ol>") +
-        '<p class="ov10-sum">' + hl(t.sum) + "</p>" + hlp + '<div class="ov10-cs n' + Math.min(Math.max(n, 1), 2) + '">' + t.specs.map(function (sp, k) { return cardHTML(sp, i + ":" + k); }).join("") + "</div>" + act +
-        (t.note ? '<p class="ov10-note">' + esc(t.note) + "</p>" : "") + (t.retry && useC() ? '<button type="button" class="ov10-retry" data-ov10-retry="' + i + '">Ask Claude again</button>' : "") + "</div></div>" +
-        (t.run ? '<div class="ov10-step"><button type="button" class="ov10-stb" data-ov10-steps aria-expanded="false"><i aria-hidden="true"></i><span></span>' + ICHR + '</button><ol class="ov10-steps" hidden>' + stepsLI(t) + "</ol></div>" : "") +
-        "</article>";
+        '<div class="ov10-a' + (hasBody(t) ? "" : " empty") + '"><div class="ov10-who">Ask the data' + (w ? " <small>" + w + "</small>" : "") + '</div><div class="ov10-bub">' +
+        '<button type="button" class="ov10-show" data-ov10-steps aria-expanded="false"><span>Show steps</span>' + ICHR + '</button><ol class="ov10-steps" hidden>' + stepsLI(t) + "</ol>" +
+        '<p class="ov10-sum">' + hl(t.sum) + '</p><div class="ov10-cs n' + cols(t) + '">' + t.specs.map(function (sp, k) { return cardHTML(sp, i + ":" + k); }).join("") + '</div><div class="ov10-tail">' + tailHTML(t, i) + "</div></div></div>" +
+        (t.run ? '<div class="ov10-step" role="status"><i aria-hidden="true"><b></b><b></b><b></b></i><span></span></div>' : "") + "</article>";
     }
     function paint() { TH.innerHTML = OV10.turns.map(turnHTML).join(""); }
-    // Repaint one turn in place. While it runs, new cards rise in and the steps grow; at the end it is rebuilt whole, keeping the drawn cards.
-    function paintTurn(el, t) {
-      var i = +el.getAttribute("data-i"), a = $(".ov10-a", el);
-      if (!t.run) {
-        var nw = document.createElement("div"); nw.innerHTML = turnHTML(t, i); var ne = nw.firstChild, cur = $$(".ov10-c", el), fresh2 = a && a.classList.contains("empty");
-        $$(".ov10-c", ne).forEach(function (c, k) { if (cur[k]) { cur[k].classList.remove("in"); c.replaceWith(cur[k]); } else { c.classList.add("in"); c.style.setProperty("--d", k); } });
-        if (fresh2) $(".ov10-a", ne).classList.add("in");
-        if (el.parentNode) el.replaceWith(ne); return ne;
-      }
-      var cs = $(".ov10-cs", el), have = $$(".ov10-c", cs).length;
-      for (var k = have; k < t.specs.length; k++) { var d = document.createElement("div"); d.innerHTML = cardHTML(t.specs[k], i + ":" + k); var c = d.firstChild; if (!c) continue; cs.appendChild(c); c.classList.add("in"); }
-      cs.className = "ov10-cs n" + Math.min(Math.max(cs.children.length, 1), 2);
-      if (t.action && !$(".ov10-act", el)) { var d2 = document.createElement("div"); d2.innerHTML = turnHTML(t, i); var a2 = $(".ov10-act", d2); if (a2) cs.after(a2); }
-      if (hasBody(t) && a.classList.contains("empty")) { a.classList.remove("empty"); a.classList.add("in"); }
-      var ol = $(".ov10-step ol", el); if (ol) ol.innerHTML = stepsLI(t);
-      return el;
+
+    // ---------- motion: everything is added in place, grows from nothing and glides; nothing already on screen is redrawn or replayed ----------
+    var EASE = "cubic-bezier(.22,1,.36,1)";
+    var still = function (el) { return REDUCED || !el || !el.animate; };
+    function rise(el, d, y) { if (still(el)) return; el.animate([{ opacity: 0, transform: "translateY(" + (y || 10) + "px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: d || 0, easing: EASE, fill: "backwards" }); }
+    // A block opens from zero height (and zero top margin), so what's around it glides instead of jumping
+    function open(el, d, dur) {
+      if (still(el)) return; var h = el.offsetHeight, mt = getComputedStyle(el).marginTop;
+      el.animate([{ height: "0px", marginTop: "0px", overflow: "hidden" }, { height: h + "px", marginTop: mt, overflow: "hidden" }], { duration: dur || 460, delay: d || 0, easing: EASE, fill: "backwards" });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: Math.round((dur || 460) * 0.55), delay: d || 0, easing: "ease-out", fill: "backwards" });
     }
-    function status(el, s) { var p = $(".ov10-step span", el); if (p) p.textContent = s; }
-    function sumLive(el, s) { var p = $(".ov10-sum", el); if (p) p.innerHTML = hl(s); var a = $(".ov10-a.empty", el); if (a && s) { a.classList.remove("empty"); a.classList.add("in"); } }
-    var follow = true; // keep the newest answer in view while it grows, unless the viewer scrolls away
+    function shut(el) {
+      if (still(el)) { el.remove(); return; } var h = el.offsetHeight, mt = getComputedStyle(el).marginTop;
+      var a = el.animate([{ height: h + "px", marginTop: mt, opacity: 1, overflow: "hidden" }, { height: "0px", marginTop: "0px", opacity: 0, overflow: "hidden" }], { duration: 320, easing: EASE, fill: "forwards" });
+      a.onfinish = function () { el.remove(); };
+    }
+    // A chart draws itself: bars grow from the left, the line draws, tiles and rows rise in turn
+    function draw(c, d) {
+      if (still(c)) return; d = d || 0;
+      rise(c, d, 12);
+      $$(".ov8-ht > i", c).forEach(function (b, k) { b.style.transformOrigin = "left center"; b.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 900, delay: d + 160 + k * 45, easing: EASE, fill: "backwards" }); });
+      $$("svg path", c).forEach(function (p) {
+        if (p.getAttribute("fill") === "none" && p.getAttribute("stroke") && p.getTotalLength) { var L = Math.ceil(p.getTotalLength()); p.animate([{ strokeDasharray: L + " " + L, strokeDashoffset: L }, { strokeDasharray: L + " " + L, strokeDashoffset: 0 }], { duration: 1100, delay: d + 180, easing: EASE, fill: "backwards" }); }
+        else if (!p.classList.contains("g")) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: d + 520, easing: "ease-out", fill: "backwards" });
+      });
+      $$("svg circle", c).forEach(function (p) { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: d + 1100, fill: "backwards" }); });
+      $$(".ov8-sm", c).forEach(function (s, k) { rise(s, d + 140 + k * 70, 8); });
+      $$("tbody tr", c).slice(0, 14).forEach(function (r, k) { r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: d + 140 + k * 35, fill: "backwards" }); });
+    }
+    // Keep the newest answer in view while it grows, a frame at a time, but never scroll past the start of the answer
+    var follow = true, stickTo = 0, stickRaf = 0;
     BODY.addEventListener("wheel", function () { if (OV10.busy) follow = false; }, { passive: true });
     BODY.addEventListener("touchmove", function () { if (OV10.busy) follow = false; }, { passive: true });
-    function scroll() {
-      if (!follow || !onAsk()) return; var el = TH.lastElementChild; if (!el) return;
-      var b = BODY.getBoundingClientRect(), r = el.getBoundingClientRect(), over = r.bottom - (b.bottom - 16);
-      if (over > 0) BODY.scrollBy({ top: Math.min(over, r.top - b.top - 16), behavior: REDUCED ? "auto" : "smooth" });
+    function stick(ms) {
+      stickTo = Math.max(stickTo, performance.now() + (ms || 600)); if (stickRaf) return;
+      var step = function () {
+        stickRaf = 0; if (!follow || !onAsk()) return;
+        var last = TH.lastElementChild, max = BODY.scrollHeight - BODY.clientHeight;
+        if (last && max > BODY.scrollTop + 0.5) { var anc = $(".ov10-a:not(.empty)", last) || last, lim = BODY.scrollTop + anc.getBoundingClientRect().top - BODY.getBoundingClientRect().top - 14; BODY.scrollTop = Math.max(BODY.scrollTop, Math.min(max, lim)); }
+        if (performance.now() < stickTo) stickRaf = requestAnimationFrame(step);
+      };
+      stickRaf = requestAnimationFrame(step);
     }
+    function scroll() { stick(700); }
+    // Patch one turn in place: new cards, the sentence, the steps, the tail, and at the end the step pill folds away
+    function paintTurn(el, t) {
+      var i = +el.getAttribute("data-i"), a = $(".ov10-a", el), bub = $(".ov10-bub", a), wasEmpty = a.classList.contains("empty"), cs = $(".ov10-cs", bub), added = [];
+      for (var k = cs.children.length; k < t.specs.length; k++) { var d = document.createElement("div"); d.innerHTML = cardHTML(t.specs[k], i + ":" + k); if (d.firstChild) { cs.appendChild(d.firstChild); added.push(cs.lastChild); } }
+      cs.className = "ov10-cs n" + cols(t);
+      var sum = $(".ov10-sum", bub), sh = hl(t.sum); if (sum.innerHTML !== sh) sum.innerHTML = sh;
+      $(".ov10-steps", bub).innerHTML = stepsLI(t);
+      var tl = $(".ov10-tail", bub), th = tailHTML(t, i), tailNew = false; if (tl.innerHTML !== th) { tailNew = !tl.innerHTML && !!th; tl.innerHTML = th; }
+      if (!t.run) { el.classList.remove("run"); var st = $(".ov10-step", el); if (st) shut(st); }
+      if (wasEmpty && hasBody(t)) { a.classList.remove("empty"); open(a, 0, 520); rise(sum, 40, 6); added.forEach(function (c, n) { draw(c, 70 + n * 90); }); if (th) rise(tl, 120 + added.length * 90, 6); }
+      else if (!wasEmpty) { added.forEach(function (c, n) { if (c.offsetTop > cs.firstElementChild.offsetTop + 2) open(c, n * 90); draw(c, n * 90); }); if (tailNew) open(tl, 80); }
+      stick(800); return el;
+    }
+    function status(el, s) { var p = $(".ov10-step span", el); if (p) p.textContent = s; }
+    function sumLive(el, s) { var a = $(".ov10-a", el), p = $(".ov10-sum", el); if (!p) return; p.innerHTML = hl(s); if (s && a.classList.contains("empty")) { a.classList.remove("empty"); open(a, 0, 520); } stick(400); }
 
     // ---------- landing ↔ conversation ----------
     function layout() {
       var land = !OV10.turns.length; PG.classList.toggle("landing", land); PG.classList.toggle("conv", !land);
       head(); if (land) { greet(); recent(); }
     }
-    function arrive() { if (!PG.classList.contains("landing") || REDUCED) return; PG.classList.remove("arrive"); void PG.offsetWidth; PG.classList.add("arrive"); }
+    function arrive() { if (REDUCED) return; PG.classList.remove("arrive"); void PG.offsetWidth; PG.classList.add("arrive"); }
+    // Fade what's showing out, then switch
+    var swapping = false;
+    function swap(from, then) {
+      if (still(from) || !from.offsetParent) { then(); return; }
+      swapping = true; var a = from.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }], { duration: 180, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+      a.onfinish = function () { swapping = false; then(); a.cancel(); };
+    }
     function grow() { Q.style.height = "auto"; Q.style.height = Math.min(132, Q.scrollHeight) + "px"; sendState(); }
 
     // ---------- asking ----------
     function ask(q) {
-      q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 300); if (!q || OV10.busy) return;
+      q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 300); if (!q || OV10.busy || swapping) return;
       if (!onAsk()) { location.hash = "#/ask"; setTimeout(function () { ask(q); }, 280); return; }
-      var t = { q: q, specs: [], action: null, sum: "", by: "", note: "", run: true, at: Date.now(), ctx: { tab: OV8.tab, range: OV8.range, biz: OV8.biz } }, pred = parse(q);
-      OV10.turns.push(t); while (OV10.turns.length > 12) OV10.turns.shift();
-      ctxMenu(false); pop(null); layout(); paint(); var el = TH.lastElementChild; status(el, OV10.mode === "checking" ? "Connecting…" : "Thinking…");
-      Q.value = ""; grow(); follow = true; BODY.scrollTo({ top: BODY.scrollHeight, behavior: REDUCED ? "auto" : "smooth" });
+      Q.value = ""; grow();
+      if (!OV10.turns.length) swap($(".ov10-land", V), function () { go(q); }); else go(q);
+    }
+    function go(q) {
+      var t = { q: q, specs: [], action: null, sum: "", by: "", note: "", run: true, at: Date.now(), ctx: { tab: OV8.tab, range: OV8.range, biz: OV8.biz } }, pred = parse(q), cut = false;
+      t.pc = pred.specs.length; OV10.turns.push(t); while (OV10.turns.length > 12) { OV10.turns.shift(); cut = true; }
+      ctxMenu(false); pop(null); layout();
+      if (cut || TH.children.length !== OV10.turns.length - 1) paint(); else TH.insertAdjacentHTML("beforeend", turnHTML(t, OV10.turns.length - 1));
+      var el = TH.lastElementChild; status(el, OV10.mode === "checking" ? "Connecting…" : "Thinking…");
+      follow = true; open(el, 0, 420); rise($(".ov10-me", el), 0, 14); rise($(".ov10-step", el), 260, 6); stick(700);
       ready.then(function () {
         mode();
         if (useC()) { viaClaude(t, el, { specs: pred.specs, action: pred.action }); return; }
         var tm = [], stop = function () { tm.forEach(clearTimeout); t.specs = pred.specs; t.action = pred.action; t.by = "offline"; t.sum = t.specs.length ? caption(t.specs) : t.action ? "" : HELP; end(el, t); };
         OV10.busy = { abort: stop }; busy(true);
         var o = pred.specs[0] && build(pred.specs[0]); // the offline answer is instant; a short beat shows what it's doing
-        if (o && !REDUCED) tm.push(setTimeout(function () { status(el, "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); }, 380));
-        tm.push(setTimeout(stop, REDUCED ? 0 : 900));
+        if (o && !REDUCED) tm.push(setTimeout(function () { status(el, "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); }, 650));
+        tm.push(setTimeout(stop, REDUCED ? 0 : 1300));
       });
     }
-    // Every answer ends here: the turn stops running, is repainted whole, remembered and announced.
-    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var ne = paintTurn(TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]') || el, t); save(); live(t); head(); scroll(); return ne; }
+    // Every answer ends here: the turn stops running, is patched in place, remembered and announced.
+    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var cur = TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]'); if (cur && OV10.turns.indexOf(t) >= 0) paintTurn(cur, t); save(); live(t); head(); return cur || el; }
 
     // ---------- remember: the open conversation for this tab, every conversation on this device ----------
     try {
@@ -12920,16 +12969,16 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       if (!CTXM.hidden && !(e.target.closest && e.target.closest(".ov10-ctxm,[data-ov10-ctx]"))) ctxMenu(false);
       if (!inPop && (!MM.hidden || !HM.hidden || !IM.hidden)) pop(null);
       if (!x) return;
-      if (x.hasAttribute("data-ov10-clear")) { fresh(); arrive(); Q.focus({ preventScroll: true }); }
+      if (x.hasAttribute("data-ov10-clear")) { if (OV10.busy) OV10.busy.abort(); swap(TH, function () { fresh(); arrive(); Q.focus({ preventScroll: true }); }); }
       else if (x.hasAttribute("data-ov10-q")) ask(x.getAttribute("data-ov10-q"));
       else if (x.hasAttribute("data-ov10-retry")) { var ri = +x.getAttribute("data-ov10-retry"), rq = OV10.turns[ri].q; OV10.turns.splice(ri, 1); paint(); ask(rq); }
       else if (x.hasAttribute("data-ov10-ctx")) ctxMenu(CTXM.hidden);
       else if (x.hasAttribute("data-ov10-set")) { var kv = x.getAttribute("data-ov10-set").split(":"); OV8[kv[0]] = kv[1]; ov8save(); ctxPaint(); var nf = CTXM.querySelector('[data-ov10-set="' + kv[0] + ":" + kv[1] + '"]'); if (nf) nf.focus(); }
       else if (x.hasAttribute("data-ov10-pop")) { var k = x.getAttribute("data-ov10-pop"), el = k === "mode" ? MM : k === "hist" ? HM : IM; pop(el.hidden ? k : null); }
       else if (x.hasAttribute("data-ov10-use")) { PREF = x.getAttribute("data-ov10-use") === "offline" ? "offline" : ""; try { localStorage.setItem("cip-ov10use", PREF); } catch (e2) {} mode(); var f2 = $('[data-ov10-use][aria-pressed="true"]', MM); if (f2) f2.focus(); }
-      else if (x.hasAttribute("data-ov10-open")) openConv(x.getAttribute("data-ov10-open"));
-      else if (x.hasAttribute("data-ov10-wipe")) { try { localStorage.removeItem(HK); } catch (e3) {} pop(null); fresh(); }
-      else if (x.hasAttribute("data-ov10-steps")) { var ol = x.nextElementSibling, open = x.getAttribute("aria-expanded") !== "true"; x.setAttribute("aria-expanded", String(open)); if (ol) ol.hidden = !open; if (x.classList.contains("ov10-show")) $("span", x).textContent = open ? "Hide steps" : "Show steps"; }
+      else if (x.hasAttribute("data-ov10-open")) { var oid = x.getAttribute("data-ov10-open"); pop(null); swap(PG.classList.contains("landing") ? $(".ov10-land", V) : TH, function () { openConv(oid); }); }
+      else if (x.hasAttribute("data-ov10-wipe")) { try { localStorage.removeItem(HK); } catch (e3) {} pop(null); if (OV10.busy) OV10.busy.abort(); swap(PG.classList.contains("landing") ? REC : TH, function () { fresh(); arrive(); }); }
+      else if (x.hasAttribute("data-ov10-steps")) { var ol = x.nextElementSibling, on = x.getAttribute("aria-expanded") !== "true"; x.setAttribute("aria-expanded", String(on)); $("span", x).textContent = on ? "Hide steps" : "Show steps"; if (on) { ol.hidden = false; open(ol, 0, 360); } else if (still(ol)) ol.hidden = true; else { var h = ol.offsetHeight, fa = ol.animate([{ height: h + "px", opacity: 1, overflow: "hidden" }, { height: "0px", marginTop: "0px", opacity: 0, overflow: "hidden" }], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" }); fa.onfinish = function () { ol.hidden = true; }; } }
       else if (x.hasAttribute("data-ov10-leave")) location.hash = "#/" + (PAGES[FROM] ? FROM : "overview");
       else if (x.hasAttribute("data-ov10-back")) { var bi = BACKQ && BACKQ.i; BACKQ = null; location.hash = "#/ask"; setTimeout(function () { var be = TH.querySelector('.ov10-t[data-i="' + bi + '"]'); if (be) be.scrollIntoView({ block: "start" }); }, 140); }
       else if (x.hasAttribute("data-ov10-bx")) { BACKQ = null; backPaint(); }
@@ -14554,7 +14603,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       return '<div class="v8skel" aria-busy="true" aria-label="Looking up ' + esc(label) + '"><div class="v8skel-card" style="padding:20px 24px"><div style="display:flex;gap:16px;align-items:center"><div class="v8sk av"></div><div style="flex:1;display:flex;flex-direction:column;gap:10px">' + k(22, "40%") + k(14, "70%") + k(12, "45%") + '</div><div style="display:flex;gap:8px">' + k(32, "120px", "b") + k(32, "100px", "b") + '</div></div><div class="v8skel-row" style="grid-template-columns:repeat(5,1fr);margin-top:8px">' + [1, 2, 3, 4, 5].map(function () { return '<div style="display:flex;flex-direction:column;gap:8px">' + k(12, "50%") + k(16, "80%") + "</div>"; }).join("") + '</div>' + k(44, "100%", "b") + '</div><div class="v8skel-card">' + k(18, "30%") + [1, 2, 3, 4].map(function () { return '<div class="v8skel-row" style="grid-template-columns:1fr 2fr 1fr;align-items:center">' + k(12, "60%") + k(12, "70%") + k(12, "50%") + "</div>"; }).join("") + "</div></div>";
     }
     function enter(view, name) {
-      if (SEEN[name]) return;
+      if (SEEN[name] || name === "ask") return; // V10: the AI page has its own entrance, no table skeleton
       SEEN[name] = true;
       if (REDUCED) return;
       var sk = document.createElement("div"); sk.className = "v8skel"; sk.setAttribute("aria-busy", "true"); sk.setAttribute("aria-label", "Loading " + name); sk.innerHTML = skel(name);
