@@ -6485,16 +6485,17 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-ib[aria-expanded="true"]::after,html[
 html[data-vf10]:not(#a):not(#b) #app .ov10-sp{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-pg.landing .ov10-sp{display:none}
 
-/* the orb: an iridescent glass bubble drawn by a WebGL shader onto a transparent canvas (the bubble fills the middle 72%, its glow the rest) */
-html[data-vf10]:not(#a):not(#b) #app .ov10-orb{position:relative;display:block;flex:none;width:44px;height:44px}
+/* the orb: a living, fluid shape drawn by a WebGL shader onto a transparent canvas (the liquid body fills the middle 62%, its aura the rest) */
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb{position:relative;display:block;flex:none;width:56px;height:56px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-orb canvas{display:block;width:100%;height:100%;pointer-events:none}
-/* without WebGL, a still CSS bubble stands in */
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:156px;height:156px;margin:-10px 0 -6px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb.sm{margin:-6px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-orb.xs{width:42px;height:42px;margin:-6px -6px -6px -12px}
+/* without WebGL, a still CSS shape stands in */
 html[data-vf10]:not(#a):not(#b) #app .ov10-pg.nogl .ov10-orb canvas{display:none}
-html[data-vf10]:not(#a):not(#b) #app .ov10-pg.nogl .ov10-orb::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 68% 60%,rgba(250,236,160,.55),rgba(250,236,160,0) 40%),radial-gradient(circle at 50% 62%,#7FDCF6,#B8F0DA 52%,#EEF7FF 78%);border:1.5px solid #8EA9FF;box-shadow:-3px 3px 10px rgba(110,150,255,.45),inset 0 0 6px rgba(120,160,255,.35)}
-/* the small orb by each answer: a still CSS bubble */
-html[data-vf10]:not(#a):not(#b) #app .ov10-av{position:relative;flex:none;display:inline-block;width:20px;height:20px;margin:-2px 0 -2px -1px;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 34%),radial-gradient(circle at 68% 60%,rgba(250,236,160,.55),rgba(250,236,160,0) 40%),radial-gradient(circle at 50% 62%,#7FDCF6,#B8F0DA 52%,#EEF7FF 78%);border:1px solid #8EA9FF;box-shadow:-1px 1px 4px rgba(110,150,255,.45)}
-html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:124px;height:124px;margin:0 0 6px}
-html[data-vf10]:not(#a):not(#b) #app .ov10-orb.xs{width:32px;height:32px;margin:0 -2px 0 -8px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.nogl .ov10-orb::before{content:"";position:absolute;inset:19%;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;background:radial-gradient(circle at 44% 42%,rgba(255,255,255,.9),rgba(255,255,255,0) 40%),linear-gradient(135deg,#7FD2FF,#8CF0D2 38%,#C4B4FF 72%,#FFA8CE);box-shadow:0 0 14px rgba(140,160,255,.5)}
+/* the small orb by each answer: a still CSS shape */
+html[data-vf10]:not(#a):not(#b) #app .ov10-av{position:relative;flex:none;display:inline-block;width:18px;height:18px;margin:-2px 0 -2px 0;border-radius:46% 54% 52% 48%/52% 46% 54% 48%;background:radial-gradient(circle at 44% 42%,rgba(255,255,255,.9),rgba(255,255,255,0) 40%),linear-gradient(135deg,#7FD2FF,#8CF0D2 38%,#C4B4FF 72%,#FFA8CE);box-shadow:0 0 5px rgba(140,160,255,.55)}
 
 /* the sky: soft pastel light in the corners of the landing; in a conversation a faint wash at the top that brightens while an answer is made */
 html[data-vf10]:not(#a):not(#b) #app .ov10-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .9s ease}
@@ -6709,7 +6710,8 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
   html[data-vf10]:not(#a):not(#b) #app .ov8.ov10-pg{height:calc(100vh - 173px);height:calc(100dvh - 173px);min-height:420px;border-radius:20px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-hd{min-height:60px;gap:8px;padding:0 8px 0 12px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-hd > .ov10-ib:first-child{display:none}
-  html[data-vf10]:not(#a):not(#b) #app .ov10-sp,html[data-vf10]:not(#a):not(#b) #app .ov10-sp .ov10-orb{width:36px;height:36px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sp{width:36px;height:36px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-sp .ov10-orb{width:48px;height:48px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1{font-size:18px !important}
   html[data-vf10]:not(#a):not(#b) #app .ov10-tt h1.ov10-h1.q{font-size:15.5px !important}
   html[data-vf10]:not(#a):not(#b) #app .ov10-tb .ov10-beta{display:none}
@@ -6719,7 +6721,7 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-pop{left:10px;right:10px;width:auto;max-width:none}
   html[data-vf10]:not(#a):not(#b) #app .ov10-land{padding:20px 16px 24px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-land h2.ov10-hi{font-size:32px !important}
-  html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:92px;height:92px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-orb.lg{width:124px;height:124px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-land .ov10-slot{margin-top:20px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-land p.ov10-sub{font-size:14.5px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-sugg{gap:8px;margin-top:20px}
@@ -6741,8 +6743,7 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
 /* ov10 motion block: every animation on the AI page, only without reduced motion, and heavy enough to outrank the theme rule that freezes animations once the app is ready */
 @media (prefers-reduced-motion:no-preference){
   html[data-vf10]:not(#a):not(#b) .ov10-glyph i{animation:ov10turn 6s linear infinite !important}
-  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-sp .ov10-orb{animation:ov10breathe 2.2s ease-in-out infinite !important}
-  html[data-vf10]:not(#a):not(#b) #app .ov10-sky i{animation:ov10drift 24s ease-in-out infinite alternate !important}
+    html[data-vf10]:not(#a):not(#b) #app .ov10-sky i{animation:ov10drift 24s ease-in-out infinite alternate !important}
   html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line,html[data-vf10]:not(#a):not(#b) #app .ov10-pg.busy .ov10-line::after{animation:ov10flow 5s linear infinite !important}
   html[data-vf10]:not(#a):not(#b) #app .ov10-pop{animation:ov10pop .18s cubic-bezier(.2,.7,.2,1) both !important}
   html[data-vf10]:not(#a):not(#b) #app .ov10-pg.arrive .ov10-land .ov10-orb{animation:ov10orbin 1s cubic-bezier(.22,1,.36,1) backwards !important}
@@ -12710,11 +12711,12 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     DEFS.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="ov10g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7462D8"/><stop offset=".5" stop-color="#D0579A"/><stop offset="1" stop-color="#E8916A"/></linearGradient></defs></svg>';
     document.body.appendChild(DEFS);
 
-    // The orb: an iridescent glass bubble drawn in code. One WebGL shader (a soap-film body, a refracted crescent sweeping round,
-    // thin-film colour hugging the rim, two wobbling shells and a blue glow) renders once a frame into a small offscreen canvas,
-    // which is copied into every orb on screen. It swirls gently at rest and faster while an answer is being made; it stops when
-    // nothing shows it; it holds one still frame for reduced motion; without WebGL a CSS bubble stands in.
-    var ORBFRAG = "precision highp float;\nuniform float t;\nvarying vec2 uv;\n// The iridescent glass bubble: airy and translucent, a soft doubled periwinkle rim, pastel thin-film colour. Premultiplied output.\nvec3 pal(float x){ // thin-film colours: rose, peach, butter, mint\n  x=clamp(x,0.,1.)*3.;\n  vec3 c0=vec3(1.,.5,.66),c1=vec3(1.,.77,.64),c2=vec3(.97,.93,.62),c3=vec3(.68,.93,.74);\n  if(x<1.)return mix(c0,c1,x); if(x<2.)return mix(c1,c2,x-1.); return mix(c2,c3,x-2.);\n}\nmat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}\nvec4 over(vec4 d,vec3 c,float a){a=clamp(a,0.,1.);return vec4(c*a+d.rgb*(1.-a),a+d.a*(1.-a));}\nfloat ring(float r,float R,float w){return exp(-pow((r-R)/w,2.));}\nvoid main(){\n  vec2 p=(uv-.5)*2.;\n  float R=.72;\n  float left=smoothstep(.55,-.9,p.x-p.y*.35);                      // 1 on the lower left, 0 on the upper right\n  // the outer shell sits off to the lower left and wobbles round the inner one\n  vec2 c2=vec2(-.055,-.04)+vec2(cos(t*.8+.6),sin(t*1.05+.2))*.035;\n  float r=length(p),r2=length(p-c2);\n  float inside=smoothstep(R+.03,R-.03,r);\n  vec4 o=vec4(0.);\n  // glow: a pale blue haze smeared to the lower left, fading well inside the canvas\n  float rg=length(p-vec2(-.07,-.05));\n  float g=.85*(.12+.88*left)*exp(-max(rg-R*.86,0.)*4.)*smoothstep(R*.5,R*.96,rg);\n  g*=1.-smoothstep(.8,.99,length(p));\n  o=over(o,vec3(.56,.72,1.),g);\n  // body: near-white at the top, pale aqua in the middle, aqua-blue low down with a little mint to the right; mostly see-through\n  float yy=clamp(.5-p.y*.85,0.,1.);\n  vec3 aqua=vec3(.47,.76,.98),mint=vec3(.60,.92,.80),pale=vec3(.64,.92,.88),haze=vec3(.88,.94,1.);\n  vec3 low=mix(aqua,mint,smoothstep(.1,.8,p.x-p.y*.2)*.35);\n  vec3 body=mix(haze,mix(pale,low,smoothstep(.45,1.,yy)),smoothstep(.05,.6,yy));\n  body=mix(body,vec3(.56,.85,.99),smoothstep(.1,-.6,p.x)*.4*smoothstep(.0,.6,yy));          // cyan toward the left\n  o=over(o,body,(.64+.3*yy)*inside);\n  // a soft patch of butter drifting inside, now and then\n  vec2 bc=rot(-t*.42+1.)*vec2(.24,0.)+vec2(.05,-.08);\n  float lum2=pow(.5+.5*sin(t*.5+2.6),1.5);\n  o=over(o,pal(.6),exp(-dot(p-bc,p-bc)*4.5)*.5*lum2*inside);\n  // a broad refracted crescent sweeping round: a lighter side, pastel film just outside a soft arc\n  float ang=t*.7;\n  vec2 cc=rot(ang)*vec2(.34,0.);\n  float d=length(p-cc)-R*.78;\n  float lum=.3+.7*pow(.5+.5*sin(t*.6+1.),1.3);\n  o=over(o,vec3(.96,.98,1.),smoothstep(.08,-.04,d)*.08*inside);\n  float arcMask=smoothstep(-.1,.6,dot(normalize(p-cc),rot(ang+.9)*vec2(1.,0.)));\n  float band=smoothstep(-.02,.08,d)*(1.-smoothstep(.1,.28,d))*inside*(.25+.75*arcMask);\n  o=over(o,pal(clamp(d/.28,0.,1.)*.62),band*.62*lum);\n  o=over(o,vec3(1.),exp(-pow(d/.014,2.))*.55*arcMask*inside*lum);\n  // thin-film colour hugging the rim, its patch travelling slowly round\n  float a0=atan(p.y,p.x), cen=-1.9+sin(t*.45)*1.1;\n  float win=exp(-pow(atan(sin(a0-cen),cos(a0-cen))/1.,2.));\n  float rb=smoothstep(R*.6,R*.86,r)*smoothstep(R*1.02,R*.9,r);\n  o=over(o,pal(clamp((R-r)/(R*.3),0.,1.)),rb*win*.8);\n  // fresnel: the edge turns pale periwinkle, more on the lower left\n  float fr=smoothstep(R*.6,R,r); fr*=fr;\n  o=over(o,vec3(.68,.80,1.),fr*(.1+.2*left)*inside);\n  // the shells: soft, blurred lines, heavier on the lower left; the outer one offset\n  o=over(o,vec3(.60,.74,1.),ring(r,R,.034)*(.12+.3*left));                                     // soft blue body of the rim\n  o=over(o,vec3(.58,.73,1.),ring(r2,R*1.005,.016)*(.3+.35*left)*smoothstep(R-.01,R+.035,r2>0.?r:r)); // the outer shell, offset\n  o=over(o,vec3(.78,.87,1.),ring(r,R,.0075)*.75);                                                // the crisp glass edge\n  o=over(o,vec3(1.),ring(r,R*.955,.009)*.38*(1.-left*.5));                                         // a fine inner reflection\n  // a soft inner light for volume, and a highlight up and left\n  o=over(o,vec3(.93,1.,.98),exp(-dot(p-vec2(-.05,.02),p-vec2(-.05,.02))*3.2)*.16*inside);\n  o=over(o,vec3(1.),exp(-dot(p-vec2(-.26,.36),p-vec2(-.26,.36))*6.)*.18*inside);\n  gl_FragColor=o;\n}\n";
+    // The orb: a living, fluid shape drawn in code, the page's sign that something is thinking behind it. One WebGL shader draws a
+    // liquid outline that morphs and breathes, colour flowing inside around a pulsing core with ripples, and a soft aura behind.
+    // It renders once a frame into a small offscreen canvas, which is copied into every orb on screen. An energy level eases up
+    // while an answer is being made (quicker flow, livelier outline, brighter core) and back down after. It stops when nothing
+    // shows it; it holds one still frame for reduced motion; without WebGL a CSS shape stands in.
+    var ORBFRAG = "precision highp float;\nuniform float t;   // time, seconds\nuniform float e;   // energy: 0 at rest, 1 while an answer is being made\nvarying vec2 uv;\n// A living orb: a liquid outline that morphs and breathes, colour flowing inside around a pulsing core,\n// and a soft aura moving behind it. Premultiplied output on a transparent canvas.\nfloat hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}\nfloat fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<2;i++){v+=a*noise(p);p=m*p;a*=.5;}return v/.75;}\nvec3 pastel(float x){ // aqua, mint, butter, rose, lilac, and round again\n  x=fract(x)*5.;\n  vec3 c0=vec3(.42,.80,1.),c1=vec3(.46,.95,.80),c2=vec3(1.,.90,.58),c3=vec3(1.,.56,.80),c4=vec3(.66,.60,1.);\n  if(x<1.)return mix(c0,c1,x); if(x<2.)return mix(c1,c2,x-1.); if(x<3.)return mix(c2,c3,x-2.); if(x<4.)return mix(c3,c4,x-3.); return mix(c4,c0,x-4.);\n}\nvec4 over(vec4 d,vec3 c,float a){a=clamp(a,0.,1.);return vec4(c*a+d.rgb*(1.-a),a+d.a*(1.-a));}\n// the liquid outline: a few slow waves round the edge, larger while working, and a gentle breath\nfloat edgeR(float a,float tt,float k){\n  float w=.042*sin(2.*a+tt*.9+k)+.028*sin(3.*a-tt*1.25+1.+k)+.014*sin(5.*a+tt*1.9+2.*k)+.007*sin(7.*a-tt*2.6);\n  return .62*(1.+w*(1.+.7*e))*(1.+.025*sin(tt*1.4+k));\n}\nvoid main(){\n  vec2 p=(uv-.5)*2.;\n  float r=length(p),a=atan(p.y,p.x);\n  vec4 o=vec4(0.);\n  // aura behind: soft colour drifting round, stronger while working\n  float auraR=edgeR(a+.6,t*.8,2.)*1.12;\n  float aura=exp(-max(r-auraR*.82,0.)*4.2)*smoothstep(1.,.78,r);\n  vec3 auraC=mix(vec3(.62,.70,1.),vec3(1.,.72,.86),.5+.5*sin(a*1.+t*.5));\n  auraC=mix(auraC,vec3(.60,.90,.98),.5+.5*sin(a*2.-t*.7+1.)*.6);\n  o=over(o,auraC,aura*(.5+.25*e));\n  // the body\n  float R=edgeR(a,t,0.), sd=r-R;\n  float inside=smoothstep(.028,-.028,sd);\n  // flowing colour inside: warped noise, moving all the time\n  float sp=1.+.8*e;\n  vec2 q=p*.8;\n  vec2 w1=vec2(fbm(q+vec2(0.,t*.16*sp)),fbm(q+vec2(5.2,-t*.13*sp)));\n  vec2 w2=vec2(fbm(q+1.4*w1+vec2(1.7,9.2)+t*.11*sp),fbm(q+1.4*w1+vec2(8.3,2.8)-t*.09*sp));\n  float f=fbm(q+1.6*w2);\n  float ph=f*1.75+w2.x*1.05+w1.y*.4-t*.04*sp+.2;                               // where in the palette this point sits; it drifts\n  vec3 col=pastel(ph);\n  col=mix(col,vec3(.60,.88,1.),.14);                                           // keep it in a cool, airy family\n  // depth: clear and light in the middle, a little richer toward the edge\n  float depth=smoothstep(.0,R,r);\n  col=mix(col,vec3(.60,.70,1.),depth*depth*.22);\n  o=over(o,col,inside*(.5+.36*depth));\n  // the core: a soft light that drifts and pulses, brighter while working\n  vec2 cp=vec2(.07*sin(t*.7),.06*cos(t*.9))-vec2(.04,-.03);\n  float pulse=.5+.5*sin(t*(1.6+1.4*e));\n  float core=exp(-dot(p-cp,p-cp)*(7.-2.*e))*(.38+.18*pulse+.25*e);\n  o=over(o,mix(vec3(1.),col,.3),core*.85*inside);\n  float rp=fract(t*(.22+.3*e)), rr=length(p-cp);\n  o=over(o,vec3(1.),exp(-pow((rr-rp*R*.95)/.05,2.))*(1.-rp)*(.12+.2*e)*inside);\n  // the edge: soft periwinkle, film colour flowing round it, a highlight sliding along the upper left\n  float rimBand=exp(-pow(sd/.022,2.));\n  vec3 film=mix(vec3(.62,.72,1.),mix(vec3(1.,.66,.80),vec3(.70,.95,.85),.5+.5*sin(a*2.+t*.6)),.5+.5*sin(a*3.-t*.8+f*4.));\n  o=over(o,film,rimBand*.55);\n  float lightSide=smoothstep(.1,.95,dot(normalize(p+1e-4),normalize(vec2(-.55+.25*sin(t*.5),.85))));\n  o=over(o,vec3(1.),exp(-pow((sd+.045)/.022,2.))*lightSide*.55*inside);\n  // a second, fainter membrane moving out of step with the first\n  float sd2=r-edgeR(a+1.3,t*1.1,4.)*1.015;\n  o=over(o,vec3(.66,.76,1.),exp(-pow(sd2/.016,2.))*.28);\n  gl_FragColor=o;\n}\n";
     var ORBGL = (function () {
       var S = 256, c = document.createElement("canvas"), gl = null; c.width = c.height = S;
       try { gl = c.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false }); } catch (e) {}
@@ -12725,18 +12727,18 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       var loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      var uT = gl.getUniformLocation(pr, "t");
-      return { draw: function (t) { gl.viewport(0, 0, S, S); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return c; } };
+      var uT = gl.getUniformLocation(pr, "t"), uE = gl.getUniformLocation(pr, "e");
+      return { draw: function (t, e) { gl.viewport(0, 0, S, S); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, t); gl.uniform1f(uE, e); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return c; } };
     })();
     var orbHTML = function (cls) { return '<span class="ov10-orb ' + cls + '" aria-hidden="true"><canvas></canvas></span>'; };
-    var orbT = 3.4, orbLast = 0, orbRaf = 0;
+    var orbT = 3.4, orbE = 0, orbLast = 0, orbRaf = 0;
     function orbFrame(now) {
       orbRaf = 0;
       var cs = $$(".ov10-orb canvas", V).filter(function (c) { return c.offsetParent !== null; });
       if (!cs.length || document.hidden || !onAsk()) { orbLast = 0; return; }
       var dt = orbLast ? Math.min(0.05, (now - orbLast) / 1000) : 0; orbLast = now;
-      if (!REDUCED) orbT += dt * (OV10.busy ? 2.2 : 1);
-      var src = ORBGL.draw(orbT), dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!REDUCED) { orbE += ((OV10.busy ? 1 : 0) - orbE) * Math.min(1, dt * 2.5); orbT += dt * (1 + 0.5 * orbE); }
+      var src = ORBGL.draw(orbT, orbE), dpr = Math.min(2, window.devicePixelRatio || 1);
       cs.forEach(function (c) { var px = Math.max(16, Math.round(c.clientWidth * dpr)); if (c.width !== px) c.width = c.height = px; var x = c.getContext("2d"); x.clearRect(0, 0, px, px); x.drawImage(src, 0, 0, px, px); });
       if (!REDUCED) orbRaf = requestAnimationFrame(orbFrame);
     }
