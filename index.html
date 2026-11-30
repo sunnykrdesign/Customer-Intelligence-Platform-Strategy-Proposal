@@ -13027,6 +13027,8 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     };
     window.addEventListener("hashchange", function () { setTimeout(function () { backPaint(); orbs(); if (!onAsk()) { ctxMenu(false); pop(null); } }, 0); });
     document.addEventListener("visibilitychange", orbs);
+    // Where a viewer blocks blob video, fall back to the embedded data URL; if that's blocked too, the still poster stays
+    V.addEventListener("error", function (e) { var v = e.target; if (v && v.tagName === "VIDEO" && /^blob:/.test(v.currentSrc || v.src)) { v.src = "data:video/mp4;base64," + ORB64; orbs(); } }, true);
 
     // ---------- events ----------
     document.addEventListener("click", function (e) {
