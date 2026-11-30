@@ -7,7 +7,7 @@
 <meta name="description" content="Phase 1 prototype of the upGrad Customer Intelligence Platform, from sign-in to dashboard. Sample data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <script>/* V8 · Focus: V6 locked to one view (the settings below), Review panel with the version switch only */(function(){try{var s=location.search,m=/[?&]ver=(\d+)/.exec(s),vm=/[?&]v=(\d)/.exec(s);
 if(m&&(m[1]==='8'||m[1]==='9'||m[1]==='10')){localStorage.setItem('cip-v8',m[1]==='8'?'1':m[1]);localStorage.setItem('cip-version','8');}else if(m||vm){localStorage.removeItem('cip-v8');}
 var fv=localStorage.getItem('cip-v8');if((fv!=='1'&&fv!=='9'&&fv!=='10')||localStorage.getItem('cip-version')!=='8')return;
@@ -6559,8 +6559,9 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-pe{margin:0 6px 6px;font-size:13px;li
 html[data-vf10]:not(#a):not(#b) #app .ov10-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D9DAE4 transparent}
 html[data-vf10]:not(#a):not(#b) #app .ov10-pg.conv .ov10-land,html[data-vf10]:not(#a):not(#b) #app .ov10-pg.landing .ov10-th{display:none}
 html[data-vf10]:not(#a):not(#b) #app .ov10-land{display:flex;flex-direction:column;align-items:center;width:100%;max-width:900px;margin:auto;padding:20px 24px 28px;text-align:center}
-html[data-vf10]:not(#a):not(#b) #app .ov10-land h2.ov10-hi{margin:0;font-size:48px !important;line-height:1.15 !important;font-weight:500 !important;letter-spacing:-.032em !important;color:#15161C}
-html[data-vf10]:not(#a):not(#b) #app .ov10-hi em{font-style:normal;background:linear-gradient(95deg,#7462D8,#C9579A 55%,#E08A62);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the greeting: Figtree Regular, with the name in Instrument Serif italic a size up, filled with the orb's blue, lilac and rose (the right padding keeps the italic's last stroke inside the fill) */
+html[data-vf10]:not(#a):not(#b) #app .ov10-land h2.ov10-hi{margin:0;font-size:44px !important;line-height:1.15 !important;font-weight:400 !important;letter-spacing:-.03em !important;color:#1D1F2E}
+html[data-vf10]:not(#a):not(#b) #app .ov10-hi em{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:1.28em;line-height:1;letter-spacing:-.01em;padding-right:.06em;background:linear-gradient(95deg,#4F86F0 0%,#8C74F0 45%,#D77BB4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 html[data-vf10]:not(#a):not(#b) #app .ov10-land p.ov10-sub{max-width:620px;margin:10px 0 0;font-size:16px;line-height:1.5;color:#4E5468}
 html[data-vf10]:not(#a):not(#b) #app .ov10-sub a{color:#6A55C8;text-decoration:none}
 html[data-vf10]:not(#a):not(#b) #app .ov10-sub a:hover{text-decoration:underline;text-underline-offset:3px}
