@@ -6694,6 +6694,12 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-cg > span{font-size:12px;font-weight:
 html[data-vf10]:not(#a):not(#b) #app .ov10-cg > div{display:flex;gap:4px;padding:3px;border-radius:12px;background:#F4F3FA}
 html[data-vf10]:not(#a):not(#b) #app .ov10-cg button{flex:1;height:32px;border:0;border-radius:9px;background:transparent;color:#4A4F63;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
 html[data-vf10]:not(#a):not(#b) #app .ov10-cg button[aria-pressed="true"]{background:#fff;color:#15161C;box-shadow:0 1px 3px rgba(21,22,28,.1)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg.ov10-bz > div{flex-wrap:wrap !important;gap:6px !important;padding:0 !important;background:none !important;border-radius:0 !important}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg.ov10-bz button{flex:0 0 auto !important;height:30px !important;min-height:30px !important;padding:0 12px !important;border-radius:999px !important;background:#F4F3FA !important;color:#4A4F63 !important;font-size:12.5px !important;box-shadow:none !important}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg.ov10-bz button:hover{background:#ECEAF6 !important;color:#15161C !important}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg.ov10-bz button[aria-pressed="true"]{background:#5B63C4 !important;color:#fff !important;font-weight:600 !important}
+html[data-vf10]:not(#a):not(#b) #app .ov10-cg.ov10-bz button:focus-visible{outline:2px solid #5B63C4;outline-offset:2px}
+@media (max-width:820px){html[data-vf10]:not(#a):not(#b) #app .ov10-cg.ov10-bz button{height:36px !important;min-height:36px !important;font-size:13px !important}}
 html[data-vf10]:not(#a):not(#b) #app .ov10-cg select{height:36px;padding:0 10px;border:1px solid #E3E4EE;border-radius:10px;background:#fff;color:#15161C;font:500 13px/1 Figtree,Inter,sans-serif}
 
 /* ---------- the way back from the Overview ---------- */
@@ -12865,7 +12871,8 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       $(".ov10-ctx", CMP).setAttribute("aria-label", full);
       var seg = function (k, opts) { return '<div class="ov10-cg" role="group" aria-label="' + k[1] + '"><span>' + k[1] + "</span><div>" + opts.map(function (o) { return '<button type="button" data-ov10-set="' + k[0] + ":" + o[0] + '" aria-pressed="' + (OV8[k[0]] === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div></div>"; };
       CTXM.innerHTML = '<p class="ov10-ch">Questions use this view. It\'s the Overview\'s own filter, so changing it changes the dashboard too.</p>' + seg(["tab", "Looking at"], [["prospects", "Prospects"], ["learners", "Learners"]]) + seg(["range", "Range"], [["30D", "30 days"], ["90D", "90 days"], ["12M", "12 months"]]) +
-        '<div class="ov10-cg"><span>Business</span><select data-ov10-biz aria-label="Business">' + BIZE.map(function (b) { return '<option value="' + b + '"' + (OV8.biz === b ? " selected" : "") + ">" + esc(bizL(b)) + "</option>"; }).join("") + "</select></div>";
+        // Business as chips: all choices at once, so no second dropdown can run off the bottom of the page
+        '<div class="ov10-cg ov10-bz" role="group" aria-label="Business"><span>Business</span><div>' + BIZE.map(function (b) { return '<button type="button" data-ov10-set="biz:' + b + '" aria-pressed="' + (OV8.biz === b) + '">' + esc(b === "All" ? "All" : bizL(b)) + "</button>"; }).join("") + "</div></div>";
     }
     function ctxMenu(on) { if (on) pop(null); CTXM.hidden = !on; $$("[data-ov10-ctx]", CMP).forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); if (on) { ctxPaint(); ctxPlace(); var f = $('[aria-pressed="true"]', CTXM); if (f) f.focus({ preventScroll: true }); } }
     // Open below the button when there's room (the landing), otherwise above it (the docked box); always inside the surface
@@ -13147,7 +13154,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       else if (x.hasAttribute("data-ov10-q")) ask(x.getAttribute("data-ov10-q"));
       else if (x.hasAttribute("data-ov10-retry")) { var ri = +x.getAttribute("data-ov10-retry"), rq = OV10.turns[ri].q; OV10.turns.splice(ri, 1); paint(); ask(rq); }
       else if (x.hasAttribute("data-ov10-ctx")) ctxMenu(CTXM.hidden);
-      else if (x.hasAttribute("data-ov10-set")) { var kv = x.getAttribute("data-ov10-set").split(":"); OV8[kv[0]] = kv[1]; ov8save(); ctxPaint(); var nf = CTXM.querySelector('[data-ov10-set="' + kv[0] + ":" + kv[1] + '"]'); if (nf) nf.focus(); }
+      else if (x.hasAttribute("data-ov10-set")) { var kv = x.getAttribute("data-ov10-set").split(":"); OV8[kv[0]] = kv[1]; ov8save(); ctxPaint(); ctxPlace(); var nf = CTXM.querySelector('[data-ov10-set="' + kv[0] + ":" + kv[1] + '"]'); if (nf) nf.focus(); }
       else if (x.hasAttribute("data-ov10-pop")) { var k = x.getAttribute("data-ov10-pop"), el = k === "mode" ? MM : k === "hist" ? HM : IM; pop(el.hidden ? k : null); }
       else if (x.hasAttribute("data-ov10-use")) { PREF = x.getAttribute("data-ov10-use") === "offline" ? "offline" : ""; try { localStorage.setItem("cip-ov10use", PREF); } catch (e2) {} mode(); var f2 = $('[data-ov10-use][aria-pressed="true"]', MM); if (f2) f2.focus(); }
       else if (x.hasAttribute("data-ov10-open")) { var oid = x.getAttribute("data-ov10-open"); pop(null); swap(PG.classList.contains("landing") ? landWords() : TH, function () { openConv(oid); }); }
