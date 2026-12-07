@@ -6646,6 +6646,18 @@ html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hb li{grid-t
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hl{grid-column:1;grid-row:1;overflow:visible;white-space:normal;line-height:1.35}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-hv{grid-column:2;grid-row:1;align-self:start}
 html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c.ov10-stk .ov8-ht{grid-column:1 / -1;grid-row:2;height:7px}
+/* answers from other pages: a person, the directory, the dictionary, a definition */
+html[data-vf10]:not(#a):not(#b) #app .ov10-cs.n2 > .ov10-wide{grid-column:1 / -1}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c p.ov10-def{margin:0;font-size:14px;line-height:1.55;color:#3F4458}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-mini{margin:4px 0 -4px;font-size:12px;font-weight:600;color:#6B7086}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov10-kv{max-height:none}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov10-kv :is(th,td){white-space:normal;vertical-align:top;line-height:1.45}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov10-kv tbody th{width:38%;font-weight:500;color:#6B7086}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov10-kv tbody td{color:#15161C}
+html[data-vf10]:not(#a):not(#b) #app .ov10-th .ov10-c .ov8-tbl td{white-space:normal;min-width:72px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pl{padding:0;border:0;background:none;color:#5B4BC4;font:inherit;font-weight:500;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#D9D3F5;text-underline-offset:3px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pl:hover{text-decoration-color:currentColor}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pl:focus-visible{outline:2px solid #5B4BC4;outline-offset:2px;border-radius:3px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-go{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:auto;padding:4px 0;border:0;background:none;color:#5B4BC4;font:500 13px/1 Figtree,Inter,sans-serif;cursor:pointer}
 html[data-vf10]:not(#a):not(#b) #app .ov10-go:hover{color:#3F2FA8;text-decoration:underline;text-underline-offset:3px}
 html[data-vf10]:not(#a):not(#b) #app .ov10-go svg{transition:transform .18s}
@@ -12533,6 +12545,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       var T = TOOLS[tool]; if (!T) return { errs: ["Unknown tool " + tool + ". Tools: " + Object.keys(TOOLS).join(", ")] };
       var v = norm(T.s, input || {}, ""), errs = check(T.s, v, "input", []);
       if (errs.length) return { errs: errs };
+      if (T.x) return T.x(v); // the platform tools (a profile, people, the dictionary, a page, a term) build their own spec
       var sp = { c: T.c, range: v.range || OV8.range, biz: v.business || OV8.biz };
       if (T.c === "kpi_tiles") sp.metrics = v.metrics;
       if (T.c === "trend_chart") sp.metric = v.metric;
@@ -12551,6 +12564,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       return { rows: rows, tot: tot, sc: sc, pc: function (v) { return Math.round(v / tot * 100) + "%"; } };
     }
     function build(sp) {
+      if (XB[sp.c]) return XB[sp.c](sp);
       var q = { range: sp.range, biz: sp.biz }, C = ovdCalc(q), rl = RL[sp.range], bl = bizL(sp.biz), o = { sub: rl + " · " + bl, data: {} };
       if (sp.c === "kpi_tiles") {
         var ms = sp.metrics.map(function (m) { var d = MET[m]; return { m: m, l: d.l, v: d.v(C), f: d.f, p: d.p === "range" ? rl : d.p }; });
@@ -12621,6 +12635,417 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       return { head: [], rows: [] };
     }
 
+    // ---------- beyond the Overview: a learner's profile, the People directory, the Data dictionary, Identity and audits, and what terms mean ----------
+    // The same rule as the charts: every fact and figure comes from the page's own data (the sample profiles, the directory, the
+    // dictionary catalogue, the pages' own tiles), never from the model. Contact details stay masked and under-18 profiles stay
+    // restricted here exactly as they do on the profile.
+    var BZ = { WP: "W", SA: "S", KH: "K", International: "N", Internshala: "I" }; // an Overview business → the directory's business letter
+    var BZE = ["WP", "SA", "KH", "International", "Internshala"];
+    var bzName = function (c) { return (BU4[c] || [c])[0]; };
+    var lc = function (s) { return String(s == null ? "" : s).toLowerCase(); };
+    var tx = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+    var lc1 = function (s) { s = String(s || ""); return s.charAt(0).toLowerCase() + s.slice(1); };
+    var cap1 = function (s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+    var stem = function (w) { return lc(w).replace(/[^a-z0-9_]/g, "").replace(/(ies)$/, "y").replace(/(es|s)$/, "").slice(0, 6); };
+    var words = function (s) { return lc(s).replace(/['’]s\b/g, "").split(/[^a-z0-9_+]+/).filter(function (w) { return w.length > 2 && STOP.indexOf(w) < 0; }); };
+    var STOP = ["the", "and", "for", "are", "was", "were", "what", "which", "who", "whom", "how", "does", "did", "has", "have", "with", "from", "this", "that", "our", "their", "they", "them", "she", "her", "his", "him", "about", "tell", "show", "give", "list", "any", "all", "can", "could", "would", "should", "into", "per", "its", "there", "where", "when", "why", "been", "being", "much", "many", "more", "most", "less", "than", "then", "some", "data", "upgrad", "please", "know", "want", "need", "mean", "means", "meaning", "define", "explain", "is", "a", "an"];
+    var tbl = function (head, rows, num) { // the dashboard's own table markup; num: which columns are figures
+      return '<div class="ov8-tbl"><table><thead><tr>' + head.map(function (h, i) { return "<th" + (num && num.indexOf(i) >= 0 ? ' class="n"' : "") + ' scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        rows.map(function (r) { return "<tr>" + r.map(function (c, i) { var h = c && c.html != null ? c.html : esc(c); return i ? "<td" + (num && num.indexOf(i) >= 0 ? ' class="n"' : "") + ">" + h + "</td>" : '<th scope="row">' + h + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; };
+    var kv = function (rows) { return '<div class="ov8-tbl ov10-kv"><table><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>"; };
+    var mini = function (s) { return '<p class="ov8-mini">' + esc(s) + "</p>"; };
+
+    // ----- people -----
+    function pplAll() { return dirRows().filter(function (r) { return !(r.p && r.p.density); }); } // the layout stress-test profile stays out
+    var PROF = function () { return pplAll().filter(function (r) { return r.id; }); };
+    function whoIs(s) { // a name, first name, surname or ID, alone or inside a sentence → the directory row
+      var q = " " + lc(s).replace(/['’]s\b/g, "").replace(/[^a-z0-9_ ]/g, " ").replace(/\s+/g, " ").trim() + " ", rows = pplAll(); if (!q.trim()) return null;
+      var has = function (w) { return w && q.indexOf(" " + w + " ") >= 0; };
+      var hit = rows.filter(function (r) { return has(lc(r.gid)) || (r.id && q.trim() === lc(r.id)); })[0]; if (hit) return hit;
+      if (/ (minor|under 18|under-18|underage|name hidden|school student|child) /.test(q)) { hit = rows.filter(function (r) { return r.minor && r.id; })[0]; if (hit) return hit; }
+      var named = rows.filter(function (r) { return !r.minor; }).sort(function (a, b) { return (b.id ? 1 : 0) - (a.id ? 1 : 0); });
+      hit = named.filter(function (r) { return has(lc(r.name)) || has(lc(r.name).replace(/ /g, "")); })[0]; if (hit) return hit;
+      var by = function (k) { var m = named.filter(function (r) { var n = lc(r.name).split(" "); return has(k === 0 ? n[0] : n[n.length - 1]); }); return m.length === 1 || (m.length > 1 && m[0].id && !m[1].id) ? m[0] : null; };
+      return by(0) || by(1);
+    }
+    function daysAgo(s) { // "Today", "Yesterday", "12 Nov", "14 Mar 2025" → days before the prototype's today
+      s = String(s || ""); if (/today/i.test(s)) return 0; if (/yesterday/i.test(s)) return 1;
+      var m = /^(\d{1,2}) ([A-Za-z]{3})(?: (\d{4}))?/.exec(s); if (!m) return 1e6;
+      var mo = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(lc(m[2])); if (mo < 0) return 1e6;
+      return Math.round((TODAY4 - new Date(+(m[3] || 2026), mo, +m[1])) / 864e5);
+    }
+    var revN = function (s) { return +String(s || "").replace(/[^\d]/g, "") || 0; };
+    var STATES = ["Lead", "Prospect", "Counselled", "Paid", "Learning", "Alumni", "Refunded", "Restricted"];
+    var SEGN = { leads: "lead", learning: "learning", alumni: "alumni", minors: "restricted" };
+    function pplFind(f) {
+      var rows = pplAll().filter(function (r) {
+        if (f.business && r.bus.indexOf(BZ[f.business]) < 0) return false;
+        if (f.segment && segOf(r) !== SEGN[f.segment]) return false;
+        if (f.state && lc(r.state) !== lc(f.state)) return false;
+        if (f.city && lc(r.city).indexOf(lc(f.city)) < 0) return false;
+        if (f.stage && lc(r.stage).indexOf(lc(f.stage).replace(/s$/, "")) < 0) return false;
+        if (f.name && !r.minor && lc(r.name).indexOf(lc(f.name)) < 0) return false;
+        if (f.name && r.minor) return false;
+        if (f.days != null && daysAgo(r.last) > f.days) return false;
+        return true;
+      });
+      if (f.sort === "revenue") rows.sort(function (a, b) { return revN(b.rev) - revN(a.rev); });
+      else if (f.sort === "last_active") rows.sort(function (a, b) { return daysAgo(a.last) - daysAgo(b.last); });
+      else if (f.sort === "name") rows.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+      return rows;
+    }
+    var pplWhat = function (f) { // the filters in words: "Alumni in KnowledgeHut, in Pune"
+      var who = f.segment ? cap1(f.segment === "minors" ? "Minors" : f.segment) : f.state ? f.state + (/s$/.test(f.state) ? "" : "s") : f.stage ? cap1(f.stage) : "People";
+      return [who + (f.sort === "revenue" ? " by revenue" : f.sort === "last_active" ? " by last active" : ""), f.business ? "in " + OV8_BN[f.business] : "", f.city ? "in " + cap1(f.city) : "", f.name ? "named “" + f.name + "”" : "", f.days != null ? (f.days === 0 ? "active today" : "active in the past " + f.days + " days") : ""].filter(Boolean).join(", ").replace(/, in /g, " in ").replace(/, named/, " named");
+    };
+
+    // ----- one person: the facts their profile shows, in the topics asked for -----
+    var PTOP = ["overview", "businesses", "courses", "consent", "insights", "lead_record", "activity", "details"];
+    var HIDE = "Hidden until you give a reason on the profile. Every reveal is logged.", MINOR = "Restricted until a guardian consents";
+    var evOf = function (id) { var p = PEOPLE[id], f = id === "karan" && (PEOPLE.arjun || PEOPLE4 && PEOPLE4.arjun); return (f ? f.events : p.events) || []; }; // Karan's Activity tab shows the Figma sample
+    var monY = function (s) { var m = /^(\d{4})-(\d{2})/.exec(s || ""); return m ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + m[1] : s || ""; };
+    function leadNow(id, bu, kind) { // the newest stage or owner change for this business, from the Activity history
+      var e = evOf(id).filter(function (x) { return x[0] === bu && x[8] === kind; })[0]; if (!e) return "";
+      var d = String(e[4] || ""), m = /→\s*(.+)$/.exec(d) || /^Assigned to\s+(.+)$/i.exec(d); return (m ? m[1] : d).split(" · ")[0].trim() + " (since " + e[1] + ")";
+    }
+    function personFacts(id, topics, actQ, about) {
+      var p = PEOPLE[id]; if (!p) return null;
+      var minor = !!p.restricted, out = { tiles: null, parts: [], data: {} }, ins = p.ins || {};
+      var bizRows = p.lifecycle.map(function (l) { return [bzName(l.bu), l.stage + " · since " + monY(l.since)]; });
+      topics.forEach(function (t) {
+        if (minor && t !== "overview" && t !== "businesses") { if (!out.data.restricted) { out.parts.push({ h: "Restricted", kv: [["Profile", MINOR + ". Ask the data shows only their life stage and businesses."]] }); out.data.restricted = MINOR; } return; }
+        if (t === "overview") {
+          out.tiles = minor ? [["State", "Restricted", "Under 18"], ["Businesses", String(p.lifecycle.length), p.lifecycle.map(function (l) { return (BU4[l.bu] || [l.bu, l.bu])[1]; }).join(", ")]]
+            : [["State", ins.state || "—", "Overall relationship"], ["Lifetime revenue", ins.revenue || "₹0", ins.revenueD || "All businesses"], ["Last active", ins.last || "—", "First seen " + (ins.first || "—")]];
+          var f = minor ? [["Life stage", p.stage], ["City", p.city], ["Under 18", MINOR]] : [["Headline", p.headline], ["Life stage", p.stage], ["Age band", p.ageBand], ["City", p.city]].concat(ins.intent ? [["Intent", ins.intent]] : []).concat(ins.nbp ? [["Next-best programme", ins.nbp]] : []);
+          out.parts.push({ h: "", kv: f }); out.data.overview = f.map(function (r) { return r[0] + ": " + r[1]; }).concat(out.tiles.map(function (x) { return x[0] + ": " + x[1] + " (" + x[2] + ")"; }));
+          if (!minor && p.summary) out.data.summary = String(p.summary);
+        } else if (t === "businesses") { out.parts.push({ h: "Businesses", kv: bizRows }); out.data.businesses = bizRows.map(function (r) { return r[0] + ": " + r[1]; }); }
+        else if (t === "courses") {
+          var cr = (p.courses || []).map(function (c) { return [c.p.replace(/\s*\[sample\]\s*$/i, ""), [bzName(c.bu), c.statusFull || c.status, c.pct && c.status !== "Completed" ? c.pct + "% done" : "", c.result, c.cert].filter(Boolean).join(" · ")]; });
+          out.parts.push({ h: "Courses with upGrad", kv: cr.length ? cr : [["Courses", "None yet"]] }); out.data.courses = cr.length ? cr.map(function (r) { return r[0] + ": " + r[1]; }) : ["None yet"];
+        } else if (t === "consent") {
+          var rc = reach(p, TEAMS.central), c = p.consent || {};
+          var rows = rc.map(function (x) { return [x[0], x[1] ? "Can contact" : "Can't contact"]; }).concat([["Callback", c.callback ? "Agreed" : "Not agreed"], ["Share across upGrad", c.cross ? "Agreed" : "Not agreed"], ["Legal basis", c.basis || "To be confirmed by Legal"],
+            ["Contact details", (p.emails || []).length + " email" + ((p.emails || []).length === 1 ? "" : "s") + ", " + (p.phones || []).length + " mobile" + ((p.phones || []).length === 1 ? "" : "s") + ". " + HIDE]]);
+          out.parts.push({ h: "Consent and reach", kv: rows }); out.data.consent = rows.map(function (r) { return r[0] + ": " + r[1]; });
+        } else if (t === "insights") {
+          var it = []; ((p.v4 || {}).insights || []).forEach(function (g) { g.items.forEach(function (x) { if (x.k !== "Lifetime revenue" && it.length < 9) it.push([x.k, String(x.v)]); }); });
+          out.parts.push({ h: "Insights", kv: it.length ? it : [["Insights", "Not scored yet"]] }); out.data.insights = it.map(function (r) { return r[0] + ": " + r[1]; });
+        } else if (t === "lead_record") {
+          var j = p.j || {}, L0 = j.v10leads || [], F = v10Data().fields, M = v10Data().map;
+          if (!L0.length) { out.parts.push({ h: "Lead record", kv: [["LSQ leads", "None on this profile"]] }); out.data.lead_record = "No LSQ leads"; return; }
+          out.data.lead_record = L0.map(function (l) {
+            var v = l[3], g = function (lab) { var i = F.map(function (x) { return x[1]; }).indexOf(lab); return i < 0 || v[i] == null || v[i] === "" ? "" : F[i][2] === "Date" ? v10Day(v[i], true) : String(v[i]); };
+            var to = M[l[2]], rows = [["Business", l[2] + " → " + (to ? OV8_BN[to] || to : "flagged for mapping")], ["Created", g("Created On")], ["Programme of interest", g("Program of Interest")], ["Lead source", g("Lead Source")], ["Latest channel", g("Latest Channel")], ["First channel", g("First Channel")]]
+              .concat([["Stage now", leadNow(id, l[1], "Stage changed")], ["Owner now", leadNow(id, l[1], "Owner changed")]]).filter(function (r) { return r[1]; });
+            out.parts.push({ h: l[0], kv: rows });
+            return { lead: l[0], fields: rows.map(function (r) { return r[0] + ": " + r[1]; }).concat(F.map(function (x, i) { return v[i] == null || v[i] === "" ? "" : x[1] + " (" + x[3] + "): " + (x[2] === "Date" ? v10Day(v[i], true) : v[i]); }).filter(Boolean)) };
+          });
+        } else if (t === "activity") {
+          var all = evOf(id), qs = words(actQ || "").map(stem).filter(function (w) { return ["activ", "event", "histor", "timeli", "recent", "latest", "last"].indexOf(w) < 0; });
+          var ev = all.filter(function (e) { if (!qs.length) return true; var h = lc([e[3], e[4], e[8], e[2] === "P" ? "payment paid" : ""].join(" ")); return qs.some(function (w) { return h.indexOf(w) >= 0; }); });
+          var shown = ev.slice(0, 8);
+          out.parts.push({ h: (qs.length ? cap1(actQ) : "Activity") + " · newest first", rows: shown.map(function (e) { return [e[1] || "", bzName(e[0]), e[3] + (e[4] ? " · " + e[4] : "")]; }), head: ["Date", "Business", "Event"] });
+          out.data.activity = { matching_events: ev.length, of_all_events: all.length, shown: shown.map(function (e) { return (e[1] || "") + " · " + bzName(e[0]) + " · " + e[3] + (e[4] ? " · " + e[4] : "") + (e[7] ? " · flag: " + e[7] : ""); }) };
+          if (id === "karan") out.data.activity.note = "Karan's Activity tab shows the Figma sample timeline.";
+        } else if (t === "details") {
+          var pool = [];
+          var V4 = p.v4 || {};
+          (V4.sections || []).forEach(function (s) { if (s.key !== "leads") (s.rows || []).forEach(function (r) { pool.push([r.l, r.mask ? HIDE : r.restricted ? MINOR : r.multi ? r.multi.join(", ") : String(r.v == null ? "" : r.v), s.t]); }); });
+          (V4.insights || []).forEach(function (g) { g.items.forEach(function (x) { pool.push([x.k, String(x.v), g.t || "Insights"]); }); });
+          var aw = words(about || "").map(stem), hits = pool;
+          if (aw.length) { hits = pool.map(function (r) { var l = lc(r[0]), v = lc(r[1]), sc = 0; aw.forEach(function (w) { if (l.indexOf(w) >= 0) sc += 3; else if (v.indexOf(w) >= 0) sc += 1; }); return [r, sc]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0]; }); }
+          else hits = (V4.sections || []).filter(function (s) { return s.key !== "leads" && s.key !== "consent"; }).map(function (s) { return [s.t, s.sum]; });
+          hits = hits.slice(0, 8).filter(function (r) { return r[1] && !/^not captured/i.test(r[1]) || aw.length; });
+          out.parts.push({ h: aw.length ? cap1(about) : "Profile", kv: hits.length ? hits.map(function (r) { return [r[0], r[1] || "Not captured"]; }) : [[cap1(about), "Not on this profile"]] });
+          out.data.details = hits.length ? hits.map(function (r) { return r[0] + ": " + (r[1] || "Not captured"); }) : ["Not on this profile: " + about];
+        }
+      });
+      return out;
+    }
+
+    // ----- the Data dictionary -----
+    var PRI = { P0: "Must have for Phase 1", P1: "Should have", P2: "Nice to have" }, TIER = { T0: "Doesn't identify anyone", T1: "Identifies them: kept in the vault, hashed in analytics", T2: "Sensitive: shown as bands only" };
+    var PARTN = {}; PARTS.forEach(function (p) { PARTN[p[0]] = p[1]; });
+    var srcSay = function (r) { var k = Object.keys(r.src); return r.a + (k.length ? " comes from " + andL(k.map(function (x) { return SYSNAME[x] + (r.src[x][0] && r.src[x][0].length <= 22 ? " (" + r.src[x][0] + ")" : ""); })) + "." : " is worked out by the platform" + (r.b ? " from " + lc1(r.b).replace(/\.$/, "") : "") + "."); };
+    var srcLine = function (r) { return Object.keys(r.src).map(function (k) { return SYSNAME[k] + ": " + r.src[k].join(", "); }).join("; ") || "Built by the platform"; };
+    function dictFind(f) {
+      var aw = words(f.query || "").map(stem);
+      var rows = ALL.filter(function (r) {
+        if (f.part && r.part !== f.part) return false;
+        if (f.system && !r.src[f.system]) return false;
+        if (f.priority && r.p !== f.priority) return false;
+        if (f.tier && r.tier !== f.tier) return false;
+        if (f.below && !(r.cov < f.below)) return false;
+        return true;
+      }).map(function (r) {
+        if (!aw.length) return [r, 1];
+        var a = lc(r.a), sc = lc(f.query).trim() === a ? 50 : 0, hay = lc([r.q, r.s || "", r.m || "", r.b || ""].join(" ")), fl = lc(Object.keys(r.src).map(function (k) { return r.src[k].join(" "); }).join(" "));
+        aw.forEach(function (w) { if (a.indexOf(w) >= 0) sc += 6; else if (fl.indexOf(w) >= 0) sc += 3; else if (hay.indexOf(w) >= 0) sc += 1; });
+        if (fl.split(/[\s,]+/).indexOf(lc(f.query).trim()) >= 0) sc += 40;
+        return [r, sc];
+      }).filter(function (x) { return x[1] > 0; });
+      if (rows.some(function (x) { return x[1] >= 40; })) rows = rows.filter(function (x) { return x[1] >= 40; });
+      if (aw.length) { var top = Math.max.apply(null, rows.map(function (x) { return x[1]; }).concat([0])); rows = rows.filter(function (x) { return x[1] >= Math.min(6, top) || x[1] >= top * 0.5; }); }
+      rows = rows.sort(function (a, b) { return f.sort === "lowest_coverage" ? a[0].cov - b[0].cov : f.sort === "highest_coverage" ? b[0].cov - a[0].cov : aw.length ? b[1] - a[1] : 0; }).map(function (x) { return x[0]; });
+      return rows;
+    }
+    var dictWhat = function (f) {
+      var bits = [f.priority ? f.priority + " items" : "Items", f.tier ? "in tier " + f.tier : "", f.part ? "in " + PARTN[f.part] : "", f.system ? "from " + SYSNAME[f.system] : "", f.below ? "below " + f.below + "% coverage" : ""].filter(Boolean).join(" ");
+      return f.query ? "“" + f.query + "”" + (bits !== "Items" ? " · " + bits : "") : bits;
+    };
+
+    // ----- the platform pages' own tiles and lists, read from the pages as they stand -----
+    var tilesOf = function (sel) { return $$(sel).map(function (k) { var o = k.querySelector(".odo"); return [tx(k.querySelector(".k")), (o && o.getAttribute("data-odo")) || tx(k.querySelector(".v")), tx(k.querySelector(".d"))]; }); };
+    var IDV = function () { return $('.view[data-view="identity"]'); };
+    function platform(topic) {
+      if (topic === "people_totals") { var t = tilesOf('.view[data-view="people"] .kpis .kpi'); return { title: "People at a glance", sub: "Every business · one row per person", tiles: t, page: "people", data: t.map(function (x) { return x[0] + ": " + x[1] + " (" + x[2] + ")"; }), cap: t[0][0] + ": " + t[0][1] + ", " + t[0][2] + ". " + t[1][0] + ": " + t[1][1] + " (" + t[1][2] + ")." }; }
+      if (topic === "identity_matching") {
+        var rl = $$(".list .row", IDV()).filter(function (r) { return !r.closest("#mergeLog"); }).map(function (r) { return [tx($(".title", r)), tx($(".val", r)), tx($(".desc", r))]; });
+        return { title: "How matching works", sub: "Identity and audits · we only merge on proof", rows: rl, head: ["Evidence", "Action", "What happens"], page: "identity", data: rl.map(function (r) { return r[0] + " → " + r[1] + ": " + r[2]; }), cap: rl.length ? rl[0][0] + ": " + lc1(rl[0][2]) + "." + (rl[1] ? " " + rl[1][0] + ": " + lc1(rl[1][2]) + "." : "") : "" };
+      }
+      if (topic === "merge_audits") {
+        var au = tx($('[data-bind="auditsDone"]') && $('[data-bind="auditsDone"]').parentNode) || "", cs = tx($("#auditSummary")), on = tx($("#auditOn"));
+        var tl = [["Audited this week", au.replace(/ this week$/, ""), "A random sample of automatic merges"]];
+        return { title: "Merge audits", sub: "Identity and audits · this week", tiles: tl, kv: [["Why", "Wrong merges set the false-merge rate."], ["Case on screen", (on ? "Merged on " + on + ". " : "") + cs], ["False-merge rate", "Not shown in this prototype yet"]], page: "identity", data: [tl[0][0] + ": " + tl[0][1], "Case on screen: " + cs, "Wrong merges set the false-merge rate; the rate itself isn't shown in this prototype."], cap: au ? au.replace(/ this week$/, "") + " sampled merges audited this week. Wrong ones set the false-merge rate." : "" };
+      }
+      if (topic === "merge_log") {
+        var lg = $$("#mergeLog .row").map(function (r) { var ds = $$(".desc", r), d = tx(ds[0]).split(" · "); return [tx($(".title", r)), d[0] || "", cap1(d[1] || ""), tx(ds[1])]; });
+        return { title: "Merge log", sub: "Identity and audits · every merge can be undone", rows: lg, head: ["Who", "What happened", "Evidence", "When"], page: "identity", sel: "#mergeLog", data: lg.map(function (r) { return r.join(" · "); }), cap: lg.length ? "Latest: " + lg[0][0] + ", " + lc(lg[0][1]) + " on " + lc(lg[0][2]) + " (" + lg[0][3] + ")." : "" };
+      }
+      if (topic === "dictionary_health") { var d = tilesOf("#dmKpis .kpi"); return { title: "Data dictionary health", sub: "Coverage, sources and checked mappings", tiles: d.slice(0, 4), kv: d.slice(4).map(function (x) { return [x[0], x[1] + " · " + x[2]]; }), page: "data", data: d.map(function (x) { return x[0] + ": " + x[1] + " (" + x[2] + ")"; }), cap: d.length > 2 ? d[1][0] + ": " + d[1][1] + ". " + d[2][0] + ": " + d[2][1] + " (" + d[2][2].replace(/^Lowest: /, "lowest: ") + ")." : "" }; }
+      if (topic === "source_systems") {
+        var sy = SYSTEMS.map(function (s) { var n = 0, fl = 0, y = SYNC[s[0]]; ALL.forEach(function (r) { if (r.src[s[0]]) { n++; fl += r.src[s[0]].length; } }); return [s[1] + (s[1] !== s[0] ? " (" + s[0] + ")" : ""), s[2], (y.ok ? "Synced " : "Partly synced · ") + y.at + (y.note ? " · " + y.note : ""), n + " items · " + fl + " fields"]; });
+        return { title: "Source systems", sub: "What feeds the platform", rows: sy, head: ["System", "What it is", "Sync", "In the dictionary"], page: "data", sel: "#dmSources", data: sy.map(function (r) { return r.join(" · "); }), cap: sy.length + " systems feed the platform: " + andL(SYSTEMS.map(function (y) { return y[1]; })) + ". " + sy.filter(function (r) { return /^Synced/.test(r[2]); }).length + " are synced" + sy.filter(function (r) { return !/^Synced/.test(r[2]); }).map(function (r) { var q = r[2].split(" · "); return "; " + r[0] + " is " + lc(q[0]) + (q[2] ? ": " + lc1(q[2]) : ""); }).join("") + "." };
+      }
+      return null;
+    }
+    var PLAT = ["people_totals", "identity_matching", "merge_audits", "merge_log", "dictionary_health", "source_systems"];
+
+    // ----- what a term means: the prototype's own definitions -----
+    var GLOSS = [
+      ["Unified profile", "One row per person, across every upGrad business. The identity layer builds it from LSQ, HubSpot, Prism, OMS and Sales Insights and gives it a global person ID that is never reused.", "people", /unified profiles?|one row per person|single (customer |learner )?view|learner 360|customer intelligence|identity layer/],
+      ["Crossover", "People who moved from one upGrad business to another, each counted once. For prospects: now enquiring in another business. For learners: enrolled in another business.", "overview", /cross ?-?overs?\b/],
+      ["How merging works", "Two records are merged automatically only on proof: the same verified phone or email. A shared phone, like a parent's, links two people without merging them. A similar name, device or location is never used as evidence.", "identity", /\bmerg|matching|duplicates?|de-?dup|link(ed)? (people|records)|identity resolution/],
+      ["False-merge rate", "How often an automatic merge joins two different people. Each week a random sample of automatic merges is audited, and the wrong ones set the rate.", "identity", /false[- ]?merges?|wrong merges?|merge audits?|audit(ed|ing)? merges?/],
+      ["Consent", "Only contact a learner for purposes they agreed to. Each channel (call, email, SMS, WhatsApp and ads) has its own consent, and where systems disagree, the most restrictive value wins.", "lookup", /consent|opt(ed)?[- ]?out|\bdnd\b|do not (call|contact)|dpdp/],
+      ["Contact details", "Phones and emails stay masked until you say why you need them, and every reveal is logged.", "lookup", /contact details|reveal|mask(ed|ing)?/],
+      ["Minors", "Data about learners under 18 is restricted until a guardian consents: their name and contact details stay hidden and they can't be contacted.", "people", /\bminors?\b|under[- ]?18|guardian|underage/],
+      ["Reachable", "A prospect upGrad may contact: they consented, a phone or email is verified, and they're an adult.", "overview", /reachab|reach\b/],
+      ["Active prospects", "Unique people active in the lead journey in the period.", "overview", /active prospects?|^\s*prospects?\s*$/],
+      ["90-day conversion", "Enquiry to enrolment: the share of people who enquired and went on to enrol within 90 days.", "overview", /90[- ]?day conversion|conversion rate|\bconversion\b/],
+      ["Median days to enrol", "The middle value of the days from an opportunity being created to enrolment.", "overview", /median days|days to enrol|time to enrol/],
+      ["New paid learners", "People whose first paid enrolment with upGrad fell in the period.", "overview", /new (paid )?learners?|first paid/],
+      ["Active and past learners", "Active learners haven't completed their programme yet. Past learners completed or left. Free-course and self-paced learners are counted on their own.", "overview", /active learners?|past learners?|learning now|alumni/],
+      ["Lead record", "One record per LSQ lead, exactly as LSQ holds it. A person can have several leads; each lead's values stay with it and are never merged across leads.", "lookup", /lead records?|lsq leads?|^\s*leads?\s*$/],
+      ["BU field mapping", "Each LSQ lead carries a business tag (mx_Business_Unit_Lead_Journey). The platform maps the tag to an upGrad business; a tag with no mapping is flagged for mapping.", "lookup", /bu (field )?mapping|business unit|mx_business_unit|business tag/],
+      ["Coverage", "In the Data dictionary: the share of profiles that hold a value for an item. For Activity items, the share with at least one such event in the past 90 days.", "data", /coverage|how complete|completeness|fill rate/],
+      ["Priority (P0, P1, P2)", "In the Data dictionary. P0: must have for Phase 1. P1: should have. P2: nice to have. P0 items below 60% coverage block Phase 1.", "data", /\bp[012]\b|must[- ]have|priorit|should have|nice to have/],
+      ["Sensitivity tier (T0, T1, T2)", "In the Data dictionary. T0: doesn't identify anyone. T1: identifies them, so it's kept in the vault and hashed in analytics. T2: sensitive, shown as bands only.", "data", /\bt[012]\b|tiers?\b|sensitiv|vault|hashed/],
+      ["Phase 1", "The first release of the platform. Five systems feed it (LSQ, HubSpot, Prism, OMS and Sales Insights), alongside Infinity CMS events from every site. Its must-have (P0) items need at least 60% coverage.", "data", /phase ?(1|one)/],
+      ["Source systems", "LSQ (LeadSquared, a CRM), HubSpot (a CRM), Prism (the learning platform), OMS (orders and payments) and Sales Insights (call analysis for Study Abroad and Working Professionals).", "data", /source systems?|which systems|leadsquared|\blsq\b|hubspot|\bprism\b|\boms\b|sales insights/],
+      ["Businesses", "Working Professionals (WP), Study Abroad (SA), KnowledgeHut (KH), International, Learning Centres (LC) and Internshala.", "overview", /\bbusinesses\b|business units?|verticals?|\bwp\b|\bsa\b|\bkh\b|knowledge ?hut|internshala|learning cent/],
+      ["Life stage", "Where a person is in life and career: school, undergraduate, early career (0 to 3 years), mid career (3 to 8 years) or senior (8 years plus).", "overview", /life ?stages?/],
+      ["Ask the data", "This page. Ask in plain words and the answer comes back as the platform's own charts, tables and profile facts, with a button to see each one where it lives. Every figure comes from the data, never from the model.", "ask", /ask the data|this page|what can you (do|answer)|how do(es)? (this|you) work|help/]
+    ];
+    var CODES = { p0: ["P0", "Priority P0: must have for Phase 1. P0 items below 60% coverage block Phase 1."], p1: ["P1", "Priority P1: should have."], p2: ["P2", "Priority P2: nice to have."],
+      t0: ["T0", "Sensitivity tier T0: doesn't identify anyone."], t1: ["T1", "Sensitivity tier T1: identifies them, so it's kept in the vault and hashed in analytics."], t2: ["T2", "Sensitivity tier T2: sensitive, so it's shown as bands only."] };
+    function define(term) { // a code, the glossary, then the dictionary item
+      var t = " " + lc(term).replace(/[?.!]/g, " ").replace(/\s+/g, " ") + " ", g = null, cd = (t.match(/\b([pt][012])\b/) || [])[1];
+      if (cd && words(term).length <= 2) return { term: CODES[cd][0], def: CODES[cd][1], page: "data", from: "glossary" };
+      GLOSS.forEach(function (x) { if (!g && (lc(x[0]) === t.trim() || x[3].test(t))) g = x; });
+      if (g) return { term: g[0], def: g[1], page: g[2], from: "glossary" };
+      var it = dictFind({ query: term })[0];
+      if (it && words(term).map(stem).some(function (w) { return lc(it.a).indexOf(w) >= 0; })) return { term: it.a, def: it.q + (it.m ? " " + cap1(it.m.replace(/\.?$/, ".")) : ""), page: "data", item: it, from: "dictionary" };
+      return null;
+    }
+
+    // ----- the tools for all of this -----
+    TOOLS.show_person = { c: "person_card", d: "Show one sample learner's profile: overview, businesses, courses, consent and reach, insights, LSQ lead record, activity, or profile details. Contact details stay masked and under-18 profiles stay restricted. Returns the facts shown.",
+      s: { type: "object", properties: { person: { type: "string", description: "Name, first name or person ID (upg_…)" }, topics: { type: "array", items: { type: "string", enum: PTOP }, minItems: 1, maxItems: 3 }, activity: { type: "string", description: "With topic activity: only events matching these words, like calls, stage changes, payments" }, about: { type: "string", description: "With topic details: the profile field asked about, like budget, employer, degree" } }, required: ["person"], additionalProperties: false } };
+    TOOLS.find_people = { c: "people_table", d: "Find people in the People directory (sample rows) by business, segment, state, city, life stage, name or recent activity. Returns the matching rows: name, life stage, city, businesses, state, revenue, last active.",
+      s: { type: "object", properties: { business: { type: "string", enum: BZE }, segment: { type: "string", enum: Object.keys(SEGN) }, state: { type: "string", enum: STATES }, city: { type: "string" }, life_stage: { type: "string" }, name: { type: "string" }, active_within_days: { type: "integer", minimum: 0, maximum: 365 }, sort: { type: "string", enum: ["revenue", "last_active", "name"] }, limit: { type: "integer", minimum: 3, maximum: 15 } }, additionalProperties: false } };
+    TOOLS.search_dictionary = { c: "dict_items", d: "Search the Data dictionary: what an item means, which source systems and fields feed it, how it's worked out, its coverage, priority (P0 to P2) and sensitivity tier (T0 to T2). Returns the items shown.",
+      s: { type: "object", properties: { query: { type: "string", description: "Words to find, like city, consent, budget, mx_City" }, part: { type: "string", enum: PARTS.map(function (p) { return p[0]; }) }, system: { type: "string", enum: SYSTEMS.map(function (s) { return s[0]; }) }, priority: { type: "string", enum: ["P0", "P1", "P2"] }, tier: { type: "string", enum: ["T0", "T1", "T2"] }, coverage_below: { type: "integer", minimum: 1, maximum: 100 }, sort: { type: "string", enum: ["lowest_coverage", "highest_coverage", "as_listed"] }, limit: { type: "integer", minimum: 1, maximum: 15 } }, additionalProperties: false } };
+    TOOLS.show_platform = { c: "platform_card", d: "Show one of the platform pages' own summaries: people_totals (People page tiles), identity_matching (how records are matched and merged), merge_audits, merge_log, dictionary_health (Data dictionary tiles) or source_systems (what feeds the platform and its sync). Returns the figures shown.",
+      s: { type: "object", properties: { topic: { type: "string", enum: PLAT } }, required: ["topic"], additionalProperties: false } };
+    TOOLS.explain_term = { c: "definition", d: "Explain what a term means on this platform, from its own definitions: a metric, a Data dictionary item, a code like P0 or T1, a source system or a rule like consent or merging. Returns the definition shown.",
+      s: { type: "object", properties: { term: { type: "string" } }, required: ["term"], additionalProperties: false } };
+    TOOLS.show_person.x = function (v) {
+      var who = whoIs(v.person); if (!who) return { errs: ['input.person "' + v.person + '" isn\'t one of the sample people. Profiles: ' + PROF().map(function (r) { return r.minor ? "the under-18 learner (" + r.gid + ")" : r.name; }).join(", ")] };
+      if (!who.id) return { errs: [who.name + " is a directory row with no full profile. Call find_people with name \"" + who.name + "\" instead."] };
+      return { spec: { c: "person_card", id: who.id, topics: v.topics || ["overview"], act: v.activity || "", about: v.about || "" } };
+    };
+    TOOLS.find_people.x = function (v) { return { spec: { c: "people_table", f: { business: v.business, segment: v.segment, state: v.state, city: v.city, stage: v.life_stage, name: v.name, days: v.active_within_days, sort: v.sort, limit: v.limit } } }; };
+    TOOLS.search_dictionary.x = function (v) { return { spec: { c: "dict_items", f: { query: v.query || "", part: v.part, system: v.system, priority: v.priority, tier: v.tier, below: v.coverage_below, sort: v.sort, limit: v.limit } } }; };
+    TOOLS.show_platform.x = function (v) { return { spec: { c: "platform_card", topic: v.topic } }; };
+    var focusCap = function (x, f) {
+      var m, t = f && x.tiles && x.tiles.filter(function (y) { return y[0].indexOf(f) === 0; })[0], r = f && x.rows && x.rows.filter(function (y) { return String(y[0]).indexOf(f) === 0; })[0];
+      return t ? t[0] + ": " + t[1] + ", " + t[2] + "." : r && r.length > 3 && (m = /^(Synced|Partly synced)(?: · | )([^·]+?)(?: · (.*))?$/.exec(r[2])) ? r[0] + " is " + lc(m[1]) + " (last sync " + lc1(m[2]) + ")" + (m[3] ? ": " + lc1(m[3]) : "") + ". " + r[3].replace(" · ", " and ") + " in the Data dictionary come from it." : x.cap; };
+    TOOLS.explain_term.x = function (v) { return define(v.term) ? { spec: { c: "definition", term: String(v.term) } } : { errs: ['No definition for "' + v.term + '". Try search_dictionary, or one of: ' + GLOSS.map(function (g) { return g[0]; }).join(", ")] }; };
+    ALIAS.segment = { "lead": "leads", "prospects": "leads", "learners": "learning", "current learners": "learning", "minor": "minors", "under 18": "minors" };
+    ALIAS.sort = { "lowest": "lowest_coverage", "highest": "highest_coverage", "doc": "as_listed", "recent": "last_active", "spend": "revenue" };
+    ALIAS.system = { "leadsquared": "LSQ", "sales insights": "SI", "hubspot": "HubSpot", "prism": "Prism", "oms": "OMS" };
+    ALIAS.part = { "learner profile": "profile", "learning and skills": "learning", "skills": "learning" };
+
+    // ----- the cards -----
+    var XB = {};
+    XB.person_card = function (sp) {
+      var p = PEOPLE[sp.id]; if (!p) return null;
+      var F = personFacts(sp.id, sp.topics, sp.act, sp.about); if (!F) return null;
+      var minor = !!p.restricted, nm = minor ? "Name hidden · under 18" : p.name, o = { tab: "", sub: p.gid + " · " + p.stage + " · " + p.city, data: F.data, cls: "ov10-wide" };
+      o.title = nm; o.data.person = nm + " (" + p.gid + ")";
+      o.body = (F.tiles ? ov8tiles(F.tiles) : "") + F.parts.map(function (x) { return (x.h ? mini(x.h) : "") + (x.rows ? (x.rows.length ? tbl(x.head, x.rows) : '<p class="ov10-def">No matching events.</p>') : kv(x.kv)); }).join("");
+      var first = F.parts.filter(function (x) { return x.h; })[0];
+      var t0 = sp.topics[0], part = function (h) { return F.parts.filter(function (x) { return x.h === h; })[0]; }, val = function (x, k) { var r = x && x.kv && x.kv.filter(function (y) { return y[0] === k; })[0]; return r ? r[1] : ""; };
+      if (minor) o.cap = "This learner is under 18, so the profile is restricted until a guardian consents.";
+      else if (sp.contact) o.cap = nm + "'s phone and email stay hidden here. Open the profile and give a reason to reveal them; every reveal is logged.";
+      else if (t0 === "overview") o.cap = nm + " is " + lc(p.stage) + " in " + p.city + ": " + lc(F.tiles[0][1]) + " overall, lifetime revenue " + F.tiles[1][1] + (F.tiles[2][1] && F.tiles[2][1] !== "—" ? ", last active " + F.tiles[2][1] : "") + ".";
+      else if (t0 === "consent") { var ok = (part("Consent and reach").kv || []).slice(0, 5).filter(function (r) { return r[1] === "Can contact"; }).map(function (r) { return r[0] === "Call" || r[0] === "Ads" ? lc(r[0]) : r[0] === "Email" ? "email" : r[0]; }); o.cap = ok.length ? nm + " can be contacted by " + andL(ok) + "." : nm + " can't be contacted on any channel right now."; }
+      else if (t0 === "lead_record") { var lp0 = F.parts.filter(function (x) { return x.kv && val(x, "Business"); })[0], st = val(lp0, "Stage now"), ow = val(lp0, "Owner now"); o.cap = lp0 ? nm + "'s " + lp0.h + (st ? " is at " + st : "") + (ow ? (st ? ", " : " is ") + "owned by " + ow : "") + (!st && !ow ? ": " + lc(val(lp0, "Lead source") || val(lp0, "Created")) : "") + "." : nm + " has no LSQ lead."; }
+      else if (t0 === "activity" && F.data.activity) o.cap = F.data.activity.matching_events + " matching event" + (F.data.activity.matching_events === 1 ? "" : "s") + " for " + nm + (F.data.activity.shown[0] ? ". Latest: " + F.data.activity.shown[0].split(" · ").slice(0, 3).join(", ") : "") + ".";
+      else if (t0 === "courses") { var cs0 = (part("Courses with upGrad") || {}).kv || []; o.cap = cs0[0] && cs0[0][0] !== "Courses" ? nm + (cs0.length > 1 ? " has " + cs0.length + " courses: " : "'s course: ") + cs0.map(function (r) { return r[0] + " (" + r[1].split(" · ").slice(1, 3).map(lc1).join(", ") + ")"; }).join("; ") + "." : nm + " hasn't started a course with upGrad yet."; }
+      else if (t0 === "insights" && (p.ins || {}).intent) o.cap = nm + "'s intent is " + lc1(p.ins.intent).replace(" · ", ": ").replace(/\.$/, "") + (p.ins.nbp ? ". Next-best programme: " + p.ins.nbp.replace(/^\s*\[[^\]]*\]\s*/, "").replace(/\.$/, "") : "") + ".";
+      else { var fp = F.parts.filter(function (x) { return x.kv && x.kv[0]; })[0]; o.cap = fp ? nm + (t0 === "businesses" ? " is with " + (fp.kv.length > 1 ? fp.kv.length + " businesses: " : "") + andL(fp.kv.map(function (r) { return r[0] + " (" + lc1(r[1]).replace(" · ", " ") + ")"; })) : "'s " + lc(fp.kv[0][0]) + ": " + String(fp.kv[0][1]).replace(/\.$/, "")) + "." : nm + "'s profile."; }
+      o.step = "Read " + (minor ? "the under-18 learner's" : nm + "'s") + " profile (" + sp.topics.map(function (t) { return t.replace("_", " "); }).join(", ") + ")";
+      o.nav = { label: "Open profile", page: "lookup", id: sp.id, tab: sp.topics.indexOf("activity") >= 0 && !minor ? "Activity" : "" };
+      return o;
+    };
+    XB.people_table = function (sp) {
+      var f = sp.f || {}, rows = pplFind(f), lim = f.limit || 8, shown = rows.slice(0, lim), all = pplAll().length;
+      var o = { title: pplWhat(f), sub: rows.length + " of " + all + " sample rows · contact details stay masked", cls: "ov10-wide" };
+      o.body = shown.length ? tbl(["Person", "Life stage", "Businesses", "State", "Revenue", "Last active"], shown.map(function (r) {
+        var n = r.minor ? "Name hidden · under 18" : r.name;
+        return [{ html: r.id ? '<button type="button" class="ov10-pl" data-ov10-person="' + esc(r.id) + '">' + esc(n) + "</button>" : esc(n) }, r.stage + " · " + r.city, r.bus.map(function (b) { return (BU4[b] || [b, b])[1]; }).join(", "), r.state, r.rev, r.last];
+      }), [4]) : '<p class="ov10-def">No one in the sample directory matches.</p>';
+      o.data = { matching: rows.length, sample_rows: all, rows: shown.map(function (r) { return (r.minor ? "Name hidden (under 18)" : r.name) + " · " + r.gid + " · " + r.stage + ", " + r.city + " · " + r.bus.map(bzName).join(", ") + " · " + r.state + " · revenue " + r.rev + " · last active " + r.last + (r.id ? " · has a full profile" : ""); }) };
+      if (rows.length > shown.length) o.data.not_shown = rows.length - shown.length + " more";
+      var nmOf = function (r) { return r.minor ? "an under-18 learner" : r.name; };
+      o.cap = !rows.length ? "No one in the sample directory matches." : f.sort === "revenue" ? "Highest revenue: " + nmOf(shown[0]) + " (" + shown[0].rev + ")" + (shown[1] ? ", then " + nmOf(shown[1]) + " (" + shown[1].rev + ")" : "") + "." :
+        f.sort === "last_active" ? "Most recently active: " + nmOf(shown[0]) + " (" + shown[0].last + ")" + (shown[1] ? ", then " + nmOf(shown[1]) + " (" + shown[1].last + ")" : "") + "." :
+        rows.length <= 4 ? rows.length + " of " + all + " sample people: " + andL(rows.map(nmOf)) + "." : rows.length + " of " + all + " sample people match, including " + andL(rows.slice(0, 3).map(nmOf)) + ".";
+      o.step = "Searched the People directory for " + lc1(o.title);
+      o.nav = { label: "Show in People", page: "people", seg: f.segment ? SEGN[f.segment] : "all", q: f.name || f.city || "" };
+      return o;
+    };
+    XB.dict_items = function (sp) {
+      var f = sp.f || {}, rows = dictFind(f), lim = f.limit || 8, shown = rows.slice(0, lim), o = { cls: "ov10-wide" };
+      if (!rows.length) return null;
+      var one = shown.length === 1 || (f.query && lc(f.query).trim() === lc(shown[0].a)), r = shown[0];
+      if (one) {
+        o.title = r.a; o.sub = "Data dictionary · " + PARTN[r.part] + (r.s ? " · " + r.s : "");
+        o.body = ov8tiles([["Coverage", r.cov + "%", r.part === "activity" ? "With an event in 90 days" : "Profiles with a value"], ["Priority", r.p, PRI[r.p] || ""], ["Sensitivity", r.tier || "—", TIER[r.tier] || "Not tiered"]]) +
+          '<p class="ov10-def">' + esc(r.q) + "</p>" + (Object.keys(r.src).length ? tbl(["Source", "Fields"], Object.keys(r.src).map(function (k) { return [SYSNAME[k], r.src[k].join(", ")]; })) : "") +
+          kv([["How it's worked out", r.m || "—"]].concat(r.b ? [["Built from", r.b]] : []).concat([["Mapping", r.pending ? "Pending source export" : r.ok ? "Verified against source exports" : "Not verified yet"]]));
+        o.data = { item: r.a, part: PARTN[r.part], answers: r.q, coverage: r.cov + "%", priority: r.p + " (" + (PRI[r.p] || "") + ")", tier: r.tier ? r.tier + " (" + TIER[r.tier] + ")" : "none", sources: srcLine(r), rule: r.m || "", mapping: r.pending ? "pending" : r.ok ? "verified" : "not verified" };
+        o.cap = srcSay(r) + " Coverage " + r.cov + "%, priority " + r.p + ".";
+      } else {
+        o.title = "Data dictionary: " + dictWhat(f); o.sub = rows.length + " of " + ALL.length + " items" + (f.sort === "lowest_coverage" ? " · lowest coverage first" : "");
+        o.body = tbl(["Item", "Part", "Main source", "Coverage", "Priority"], shown.map(function (x) { return [x.a, PARTN[x.part], x.main ? SYSNAME[x.main] : "Built by the platform", x.cov + "%", x.p + (x.tier ? " · " + x.tier : "")]; }), [3]);
+        o.data = { matching: rows.length, items: shown.map(function (x) { return x.a + " · " + PARTN[x.part] + " · " + x.cov + "% coverage · " + x.p + (x.tier ? " · " + x.tier : "") + " · " + srcLine(x); }) };
+        if (rows.length > shown.length) o.data.not_shown = rows.length - shown.length + " more";
+        var two = shown[0].a + " (" + shown[0].cov + "%)" + (shown[1] ? ", then " + shown[1].a + " (" + shown[1].cov + "%)" : "");
+        o.cap = f.query ? srcSay(shown[0]) + " " + (rows.length - 1) + " more item" + (rows.length === 2 ? "" : "s") + " match “" + f.query + "”." :
+          f.priority === "P0" && f.below ? rows.length + " must-have item" + (rows.length === 1 ? " is" : "s are") + " below " + f.below + "% coverage" + (f.below === 60 ? ", which blocks Phase 1" : "") + ". Lowest: " + two + "." :
+          rows.length + " of " + ALL.length + " items" + (f.system ? " come from " + SYSNAME[f.system] : f.below ? " are below " + f.below + "% coverage" : " match") + ". " + (f.sort === "lowest_coverage" ? "Lowest: " + two : "They include " + shown[0].a + " (" + shown[0].cov + "%)" + (shown[1] ? " and " + shown[1].a + " (" + shown[1].cov + "%)" : "")) + ".";
+      }
+      o.step = "Searched the Data dictionary" + (f.query ? " for “" + f.query + "”" : "");
+      o.nav = { label: "Show in Data dictionary", page: "data", part: r.part, q: one ? r.a : f.query || "", pri: f.priority, tier: f.tier, sys: f.system, sort: f.sort === "lowest_coverage" ? "cov" : "doc" };
+      return o;
+    };
+    XB.platform_card = function (sp) {
+      var x = platform(sp.topic); if (!x) return null;
+      var o = { title: x.title, sub: x.sub, cls: "ov10-wide", data: { figures: x.data }, cap: focusCap(x, sp.focus) };
+      o.body = (x.tiles ? ov8tiles(x.tiles) : "") + (x.rows ? tbl(x.head, x.rows) : "") + (x.kv ? kv(x.kv) : "");
+      o.step = "Read “" + x.title + "” on " + (PAGES[x.page] || x.page);
+      o.nav = { label: "Show in " + (PAGES[x.page] || x.page), page: x.page, sel: x.sel };
+      return o;
+    };
+    XB.definition = function (sp) {
+      var d = define(sp.term); if (!d) return null;
+      var o = { title: d.term, sub: "What it means · " + (d.page === "ask" ? "Ask the data" : PAGES[d.page] || "Data dictionary"), data: { term: d.term, definition: d.def }, cap: (function (ss) { return ss[0].length < 60 && ss[1] ? ss[0] + " " + ss[1] : ss[0]; })(d.def.split(/(?<=\.)\s/)) };
+      o.body = '<p class="ov10-def">' + esc(d.def) + "</p>" + (d.item ? kv([["Comes from", srcLine(d.item)], ["Coverage", d.item.cov + "% · " + d.item.p + (d.item.tier ? " · " + d.item.tier : "")]]) : "");
+      if (d.item) { o.data.comes_from = srcLine(d.item); o.data.coverage = d.item.cov + "%"; }
+      o.step = "Looked up what “" + d.term + "” means";
+      o.nav = d.page === "ask" ? null : d.item ? { label: "Show in Data dictionary", page: "data", part: d.item.part, q: d.item.a } : { label: "Show in " + (PAGES[d.page] || "Overview"), page: d.page };
+      return o;
+    };
+
+    // ----- the offline answer for all of this: which part of the platform a question is about -----
+    var OVA = /cross ?-?over|\bmoved\b|another business|other business|\broutes?\b|\btrend|per month|\bmonthly\b|\bchannels?\b|\bfunnel|\bconver|programme areas?|\bdemand\b|certificat|top (enrolled )?(programmes|courses)|\bshare\b|\bmedian\b|\bhow many\b|\btotal\b|self-?paced|free course/; // the Overview's figures
+    var OVN = /\bprospects?\b|\benquir|new (paid )?learners|paid learners|active learners|past learners|life stage/; // the Overview's nouns, unless the question asks who
+    var WHO = /\bwho (are|is|has|have|spent|was|were)\b|\bwhich (people|learners?|leads?|prospects?|persons?|students|alumni)\b|\blist (of |the |all )?(people|learners?|leads?|prospects?|alumni|everyone)|\bfind (people|learners?|someone|anyone)|\bnames? of\b|\b(people|anyone|someone|everyone) (in|from|who|with|named|called)\b|\b(learners?|leads?|prospects?|alumni) (who|named|called|from)\b|\bdirectory\b|\bsample (people|learners?)\b|\btop (spenders|customers)\b|\bhighest revenue\b|\bmost (valuable|revenue)\b/;
+    var DICTW = /\b(data dictionary|dictionary|fields?|attributes?|items?|columns?|mx_\w+|source fields?|mapped|mappings?|which systems?|what systems?|comes? from|sourced|captured|stored|coverage|p0|p1|p2|t0|t1|t2|must[- ]have|tier)\b/;
+    function parseMore(text) {
+      var s = " " + lc(text).replace(/[’']/g, "'").replace(/[^a-z0-9%&.'_+\s-]/g, " ").replace(/\s+/g, " ") + " ", has = function (re) { return re.test(s); };
+      var defQ = has(/\b(what does|what do) .+ mean\b|\bmeaning of\b|\bdefin(e|ition)\b|\bexplain\b|\bwhat counts as\b|\bhow (is|are|do you|does it) .*\b(calculated|counted|defined|measured|worked out)\b|^ what (is|are) (a|an) \w+/);
+      var idQ = has(/\bmerg|\bunmerg|\baudit|\blinked\b|\bduplicat/), who = idQ ? null : whoIs(text);
+      if (who) {
+        if (!who.id) return { c: "people_table", f: { name: who.name } };
+        var tp = [], add = function (k) { if (tp.indexOf(k) < 0) tp.push(k); };
+        var contactQ = has(/\b(phone|mobile|number|e-?mail|email address|contact details|address)\b/), consentQ = contactQ || has(/\bconsent|\bcan (we|i|you) (call|e-?mail|message|text|whatsapp|contact|reach|sms)|\bwhatsapp|\bsms\b|\bopt(ed)? ?out|\breachable\b|\breach (her|him|them)\b|\bok to (call|contact)\b|\bcontactable\b/);
+        var DETW = /\bbudget|\bdegree|\beducation|\bcollege|\buniversit|\bqualif|\bscore|\bielts|\bgre\b|\bemployer|\bcompany|\bjob\b|\brole\b|\bcareer|\bexperience|\bsalary|\bincome|\bage\b|\bbirth|\bgender|\blanguage|\bcountry|\bparent|\bfamily|\binterests?\b|\bgoal|\baspir|\bplans?\b|\bdevice|\bskills?\b|\blinkedin|\bhometown|\blives\b|\bliving\b|\bwork(s|ing)? (at|for)\b/;
+        if (has(DETW)) add("details");
+        if (has(/\blead\b|\blsq\b|\bstage\b|\bowner|\bowns?\b|\bassigned\b|\bcounsellor|\bwho (handles|is handling|manages)|\bprogramme of interest|\bprogram of interest|\blead source|\bsource\b|\bchannel\b|\butm\b|\bcampaign\b/)) add("lead_record");
+        if (consentQ) add("consent");
+        if (has(/\bcourses?\b|\bprogress\b|\bcertificat|\bmodule|\bstudying\b|\bresults?\b|\bgrades?\b/) && tp.indexOf("lead_record") < 0) add("courses");
+        if (has(/\bintent|\blikely|\bnext[- ]best|\bfatigue|\bspeed to lead|\binsights?\b|\brisk\b|\bconvert|\bhot\b|\bwarm\b|\bcold\b|\bworth\b|\brevenue|\bspen(t|d)|\bvalue\b/)) add("insights");
+        var actW = (s.match(/\b(calls?|stage changes?|owner changes?|payments?|tickets?|support|re-?captur\w*|enquir\w*|enrol\w*|certificat\w*|webinars?|counselling|deferrals?|refunds?|applications?)\b/) || [""])[0];
+        if ((has(/\bactivit|\bhistory|\btimeline|\bcalls?\b|\bcalled\b|\bticket|\bevents?\b|\bpayments?\b|\bpaid\b|\brecaptur|\bre-captur|\bwhat happened|\blast (contact|touch)|\bmissed\b|\bpicked\b|\benrol|\bjoined\b|\bwhen did\b|\brefund|\bdefer/) && !has(/\bcan (we|i|you) call\b/)) || (actW && !consentQ)) add("activity");
+        if (has(/\benrol|\bjoined\b|\bwhich business|\bbusinesses\b|\bverticals?\b/)) add("businesses");
+        var ab = s.replace(/'s\b/g, " ").replace(/\b(what|which|is|are|was|does|do|did|has|have|the|a|an|of|for|about|tell|me|show|give|her|his|their|s|where|how|much|many|she|he|they|work|works|working|at|in)\b/g, " ").replace(new RegExp("\\b(" + lc(who.name).split(" ").join("|") + "|" + lc(who.gid) + ")\\b", "g"), " ").replace(/[^a-z0-9_ ]/g, " ").replace(/\s+/g, " ").trim();
+        if (!tp.length) tp = ["overview"];
+        if (has(/\benrol|\bjoined\b/) && tp.indexOf("businesses") > 0) tp = ["businesses"].concat(tp.filter(function (k) { return k !== "businesses"; }));
+        return { c: "person_card", id: who.id, topics: tp.slice(0, 3), act: tp.indexOf("activity") >= 0 ? actW : "", about: tp[0] === "details" ? ab : "", contact: contactQ || undefined };
+      }
+      var whatIs = /^ what(?: is|'s| are) (?!the |our |my |this |that |a |an )([a-z0-9_ +-]{2,40}) $/.exec(s), short = words(text).length <= 3 && !/\?\s*$/.test(String(text)) ? define(text) : null;
+      if (whatIs && words(whatIs[1]).length <= 4 && define(whatIs[1])) return { c: "definition", term: whatIs[1].trim() };
+      if (defQ) { var term = s.replace(/\b(what does|what do|mean|meaning of|the meaning of|define|definition of|explain|what counts as|what is|what are|how is|how are|calculated|counted|defined|measured|worked out|a|an|the|by|in|on|this|platform|dashboard)\b/g, " ").replace(/\s+/g, " ").trim(); if (term && define(term)) return { c: "definition", term: term }; }
+      if (has(/\bunified profiles?\b|\bhow many (people|profiles|persons|minors|alumni)\b|\bknown to (2|two)|\bminors\b.*\b(how many|count|number)|\bpeople (page|at a glance|totals?)\b|\bhow many .*\b(know|profiles)\b/)) return { c: "platform_card", topic: "people_totals", focus: has(/\bminors?\b|under ?18/) ? "Minors" : has(/\balumni\b/) ? "Alumni" : has(/\blearning now\b|\bcurrently learning\b/) ? "Learning now" : has(/\b(2|two)\+? businesses|\bmore than one business|\bknown to\b/) ? "Known to 2+" : "" };
+      if (has(/\bmerge log\b|\brecent(ly)? merge|\blatest merge|\bunmerge|\bwho (was|got) merged/)) return { c: "platform_card", topic: "merge_log" };
+      if (has(/\baudit|\bfalse[- ]?merge|\bwrong merge/)) return { c: "platform_card", topic: "merge_audits" };
+      if (has(/\bmerg|\bmatching\b|\bmatched\b|\bduplicat|\bde-?dup|\bidentity (resolution|layer|graph)|\bresolve (identit|people)|\blink(ed)? (people|records)/)) return { c: "platform_card", topic: "identity_matching" };
+      if (has(/\bsync|\bsource systems?\b|\bwhich systems\b|\bwhat systems\b|\bsystems (feed|do we|are)|\bpending export|\bstale\b|\bdata sources?\b|\bfeeds? (the|this) platform/)) return { c: "platform_card", topic: "source_systems", focus: (SYSTEMS.filter(function (y) { return s.indexOf(" " + lc(y[0]) + " ") >= 0 || s.indexOf(" " + lc(y[1]) + " ") >= 0; })[0] || [])[1] };
+      if (has(/\bblocks? phase|\bblocking phase|\bphase ?(1|one) (gaps|blockers)|\bgaps? (for|in|blocking) phase/)) return { c: "dict_items", f: { query: "", priority: "P0", below: 60, sort: "lowest_coverage" } };
+      if (has(/\bdictionary (health|coverage|summary|at a glance)|\bhow (complete|good) is (the|our) data|\bdata quality|\bmappings? verified|\boverall coverage|\bphase ?(1|one) (ready|readiness)/)) return { c: "platform_card", topic: "dictionary_health" };
+      if (short && short.from === "glossary" && short.page !== "overview" && !has(OVA)) return { c: "definition", term: String(text).trim() };
+      if (has(OVA) || (has(OVN) && !has(WHO))) return null; // the Overview's own questions stay with the Overview
+      // the People directory: who / which people / list, or a city from it
+      var city = null; pplAll().forEach(function (r) { var c = lc(r.city).split(",")[0]; if (!city && c.length > 3 && s.indexOf(" " + c + " ") >= 0) city = r.city.split(",")[0]; });
+      var peopleQ = has(WHO);
+      if (peopleQ || (city && has(/\b(people|persons?|learners?|leads?|prospects?|alumni|students|customers|anyone|someone|everyone|who|lives?|living|based|from)\b/))) {
+        var f = { city: city || undefined };
+        BRE.forEach(function (b) { if (!f.business && BZ[b[0]] && new RegExp("\\b(?:" + b[1] + ")\\b").test(s)) f.business = b[0]; });
+        if (has(/\bminors?\b|\bunder ?18\b/)) f.segment = "minors"; else if (has(/\balumni\b|\bcompleted\b|\bpast learners?\b/)) f.segment = "alumni"; else if (has(/\bleads?\b|\bprospects?\b|\bcounselled\b/)) f.segment = "leads"; else if (has(/\b(currently )?learning\b|\bactive learners?\b|\bcurrent learners?\b|\benrolled\b/)) f.segment = "learning";
+        if (has(/\brefund/)) { f.state = "Refunded"; delete f.segment; }
+        var STG2 = ["working professional", "senior professional", "early career", "undergraduate", "final-year", "recent graduate", "school", "gap year", "career break"]; STG2.forEach(function (x) { if (!f.stage && s.indexOf(x) >= 0) f.stage = x; });
+        if (has(/\bactive today\b|\btoday\b/)) f.days = 0; else if (has(/\bthis week\b|\bpast week\b|\blast week\b|\brecently active\b|\bactive recently\b/)) f.days = 7;
+        if (has(/\brevenue|\bspen(t|d)|\bpaid the most|\bvaluable|\btop (spenders|customers)/)) f.sort = "revenue"; else if (has(/\brecent|\blatest|\blast active/)) f.sort = "last_active";
+        return { c: "people_table", f: f };
+      }
+      if (has(DICTW)) {
+        var g = { query: "" };
+        PARTS.forEach(function (p) { if (s.indexOf(" " + lc(p[1]) + " ") >= 0) g.part = p[0]; });
+        SYSTEMS.forEach(function (x) { if (new RegExp("\\b(" + lc(x[0]) + "|" + lc(x[1]) + ")\\b").test(s) && x[0] !== "SI" || (x[0] === "SI" && has(/\bsales insights\b/))) g.system = x[0]; });
+        var pm = s.match(/\bp([012])\b/); if (pm) g.priority = "P" + pm[1]; else if (has(/\bmust[- ]have/)) g.priority = "P0";
+        var tm = s.match(/\bt([012])\b/); if (tm) g.tier = "T" + tm[1];
+        var bm = s.match(/\b(?:below|under|less than|lower than) (\d{1,3}) ?%/); if (bm) g.below = +bm[1]; else if (has(/\blow (coverage)?|\bgaps?\b|\bmissing\b|\bweak\b|\bpoor\b|\bblock/)) { g.sort = "lowest_coverage"; g.below = 60; if (has(/\bblock|\bgaps?\b/)) g.priority = g.priority || "P0"; }
+        if (has(/\bhighest coverage|\bbest coverage|\bmost complete/)) g.sort = "highest_coverage";
+        g.query = s.replace(/\b(data dictionary|dictionary|fields?|attributes?|items?|columns?|source fields?|mapped|mappings?|which systems?|what systems?|comes? from|sourced|captured|stored|coverage|p0|p1|p2|t0|t1|t2|must[- ]have|tiers?|sensitivity|priority|low|lowest|highest|best|worst)\b/g, " ").replace(/\b(which|what|where|does|do|is|are|the|a|an|in|of|for|from|come|comes|our|have|has|with|show|me|list|all|by|data|low|lowest|highest|below|under|less|than|gaps?|missing|weak|blocks?|phase|one|\d+ ?%|leadsquared|lsq|hubspot|prism|oms|sales insights|learner profile|learning and skills|activity|insights)\b/g, " ").replace(/[^a-z0-9_ ]/g, " ").replace(/\s+/g, " ").trim();
+        if (g.query && !dictFind(g).length) g.query = "";
+        return { c: "dict_items", f: g };
+      }
+      return null;
+    }
+    // Nothing matched at all: the closest thing anywhere, a term or a dictionary item, before giving up.
+    function parseLast(text) {
+      var w = words(text); if (!w.length || w.length > 6) return null;
+      var d = define(text); if (d && d.from === "glossary") return { c: "definition", term: text };
+      var it = dictFind({ query: text }); if (it.length && it.length <= 12) return { c: "dict_items", f: { query: w.join(" ") } };
+      return null;
+    }
+
     // ---------- the offline answer: a deterministic phrase matcher over the same catalog ----------
     var BRE = [["Internshala", "internshala"], ["KH", "knowledge ?hut|kh"], ["SA", "study abroad|sa|abroad"], ["LC", "learning cent(?:re|er)s?|lc"], ["International", "international|intl"], ["WP", "working professionals?|wp"]];
     function parse(text) {
@@ -12631,6 +13056,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       var area = has(/programme areas?|subject areas?/), learnW = /learner|enrol(l)?ed|certif|paid|alumni|programmes?|courses?/.test(s.replace(/programme areas?/g, " ")), prosW = has(/prospect|enquir|inquir|lead|conver|channel|demand|interest|funnel/);
       var tab = learnW && !prosW ? "learners" : prosW && !learnW ? "prospects" : has(/\blearners?\b/) ? "learners" : has(/\bprospects?\b/) ? "prospects" : null;
       var R = range || OV8.range, B = biz || OV8.biz, out = [], add = function (sp) { if (out.length < MAXC) out.push(sp); }, act = null;
+      if (!/^\s*(switch|set|filter|change|apply|go)\b/.test(s) && !has(/\b(dashboard|overview|tab)\b/)) { var more = parseMore(text); if (more && build(more)) return { specs: [more], action: null, dom: more.c }; }
       var cmd = /^\s*(show|switch|set|filter|go|change|open|apply|view)\b/.test(s) && (biz || range || tab) && !has(/\b(which|what|how|why|who|top|best|most|biggest|trend|compare)\b/);
       if (cmd) act = { c: "action", tab: tab || OV8.tab, range: R, biz: B };
       if (has(/cross ?over|moved|move[sd]? |switched (to|business)|went (to|on)|where did .+ go\b|ended up|other business|another business|between business|route/)) {
@@ -12661,9 +13087,11 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       else if (has(/active prospects|how many prospects|reach|consent|median|days to enrol|time to enrol/)) add({ c: "kpi_tiles", metrics: ["active_prospects", "reachable", "conversion_90d", "median_days_to_enrol"].filter(function (m) { return !/median|days/.test(s) || m !== "reachable"; }).slice(0, 4), range: R, biz: B });
       if (has(/compare|by business|which business|each business|per business|across business|businesses side/) && !out.some(function (x) { return x.c === "crossover_flow" || /^business_/.test(x.dim || ""); })) add(tab === "learners" ? { c: "data_table", ds: "top_programmes", range: R, biz: "All" } : { c: "data_table", ds: "business_summary", range: R, biz: B });
       if (!out.length && (biz || range || tab)) add({ c: "kpi_tiles", metrics: (tab || OV8.tab) === "learners" ? ["new_paid_learners", "total_learners", "certificates_all_time"] : ["active_prospects", "conversion_90d", "median_days_to_enrol"], range: R, biz: B });
+      if (!out.length && !act) { var last = parseLast(text); if (last) out.push(last); }
       out = out.filter(function (sp) { return build(sp); });
-      return { specs: out, action: act };
+      return { specs: out, action: act, dom: out[0] ? out[0].c : "" };
     }
+    var HELPQ = ["Which channel converts best?", "What stage is Sneha Iyer's lead?", "Which must-have fields have low coverage?", "How does merging work?"];
     var SUGG = ["Which crossover route is biggest?", "How are certificates trending?", "Which channel converts best?", "Top programmes in KnowledgeHut", "Which programme areas are rising?", "New paid learners in Study Abroad, last 12 months"];
     // ---------- the answer text: Claude's summary may only quote figures the tools returned ----------
     function nums(s) { return (String(s).match(/\d[\d,]*(?:\.\d+)?/g) || []).map(function (x) { return x.replace(/,/g, "").replace(/\.0+$/, ""); }); }
@@ -12672,7 +13100,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       var os = specs.map(build).filter(Boolean), one = function (o) { return o.cap.split(/(?<=\.)\s/)[0]; }; if (!os.length) return "";
       return os.length > 1 && specs[0].c === "kpi_tiles" && specs[1].c === "trend_chart" ? one(os[0]) + " " + one(os[1]) : os[0].cap; }
     var actLabel = function (a) { return (a.tab === "learners" ? "Learners" : "Prospects") + " · " + RL[a.range] + " · " + bizL(a.biz); };
-    var HELP = "I couldn't match that to this Overview. Ask about prospects, learners, certificates, channels, programme areas or people moving between businesses.";
+    var HELP = "I couldn't match that to the platform's data. Ask about prospects, learners and businesses, a sample learner by name, people in the directory, any item in the Data dictionary, identity and merges, or what a term means.";
     var ERR = { rate_limited: "Claude is busy for you right now. Try again in a minute.", session_expired: "Your Claude session has ended. Sign in again to ask Claude.", refused: "Claude couldn't answer that one.", empty_completion: "Claude didn't write an answer.", prompt_too_large: "This conversation got too long for Claude. Start a new one.", upstream_error: "The connection to Claude dropped." };
     var GONE = { not_granted: 1, sampling_disabled: 1, not_declared: 1, capability_disabled: 1, capability_removed: 1 };
 
@@ -12684,28 +13112,41 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
         if (!fn) return off();
         OV10.sample = fn; OV10.mode = "claude";
         if (typeof fn.limits !== "function") return done();
-        fn.limits().then(function (L) { OV10.tools = !!(L && L.tools && L.tools.maxCount >= Object.keys(TOOLS).length); done(); }, function () { OV10.tools = false; done(); });
+        fn.limits().then(function (L) { OV10.tmax = L && L.tools ? +L.tools.maxCount || 0 : 0; OV10.tools = OV10.tmax >= 3; done(); }, function () { OV10.tools = false; done(); });
       }, off);
     });
     function prompt(q) {
       var st = OV8, hist = OV10.turns.slice(0, -1).slice(-3).map(function (x) { return "- " + x.q + " → shown: " + (x.specs.map(function (sp) { var o = build(sp); return o ? o.title + " (" + o.sub + ")" : ""; }).filter(Boolean).join("; ") || "nothing") + (x.sum ? ". Answer: " + x.sum : ""); }).join("\n");
-      return ["You are Ask the data, the AI page of upGrad's Customer Intelligence prototype (sample data). Answer the viewer's question by calling the page's show_* tools: each one draws one of the Overview's own charts on this page and returns the exact figures it shows.",
+      return ["You are Ask the data, the AI page of upGrad's Customer Intelligence prototype (sample data). Answer the viewer's question by calling the page's tools: each one draws a card on this page (one of the Overview's charts, a learner's profile, people from the directory, Data dictionary items, a platform page's summary or a definition) and returns the exact facts and figures it shows.",
         "", "The dashboard is set to: " + (st.tab === "learners" ? "Learners" : "Prospects") + " tab, " + RL[st.range] + " (" + st.range + "), " + bizL(st.biz) + (st.biz === "All" ? "" : " (" + st.biz + ")") + ". Use these unless the question names another range or business.",
         "", "What the data covers:",
         "- Prospects (in the lead journey): active prospects, reachable %, 90-day conversion, median days to enrol; life stage by business; demand by programme area and its 12-month change; channel mix and channel conversion; the funnel (enquired, counselled, applied or paid, enrolled) by business; currently active % by business.",
         "- Learners (paid with us): new paid learners (with 12 months of monthly values), total, active, past, free-course and self-paced learners, certificates issued, top enrolled programmes.",
         "- Crossover: people who moved from one upGrad business to another. Prospects: now enquiring in another business. Learners: enrolled in another business.",
         "Businesses: WP (Working Professionals), SA (Study Abroad), KH (KnowledgeHut), International, LC (Learning Centres), Internshala. Ranges: 30D, 90D, 12M.",
+        "- Learner profiles (show_person), for the sample people with full profiles: " + PROF().map(function (r) { return r.minor ? "an under-18 learner (" + r.gid + ", restricted)" : r.name + " (" + r.gid + ")"; }).join(", ") + ". Topics: overview, businesses, courses, consent (reach on each channel), insights (intent, next-best programme and more), lead_record (each LSQ lead as LSQ holds it, with its stage and owner now), activity (calls, stage, owner and source changes, re-captures, tickets, payments and more), details (any profile field, like budget, education or employer).",
+        "- The People directory (find_people): " + pplAll().length + " sample rows of everyone upGrad knows, with life stage, city, businesses, state, revenue and last active.",
+        "- The Data dictionary (search_dictionary): " + ALL.length + " items in four parts (Learner profile, Learning and skills, Activity, Insights), each with its source systems and fields, how it's worked out, coverage, priority (P0 to P2) and sensitivity tier (T0 to T2).",
+        "- Platform pages (show_platform): People totals, how identity matching works, merge audits, the merge log, Data dictionary health, and the source systems (LSQ, HubSpot, Prism, OMS, Sales Insights) with their sync.",
+        "- What a term means (explain_term): metrics, rules like consent, merging and minors, codes like P0 or T1, and source systems.",
         "", "Rules:",
-        "1. Call 1 to 3 show_* tools, the fewest that answer the question. One is usually enough.",
-        "2. Then write the answer: one or two plain sentences, at most 40 words. No preamble, headings or lists. Quote figures exactly as the tools returned them. Never calculate, estimate or round a new figure, and never mention a number the tools did not return.",
+        "1. Call 1 to 3 tools, the fewest that answer the question. One is usually enough. A named person: show_person. A list of people: find_people. A field, its source or its coverage: search_dictionary. A total, trend, ranking or comparison across businesses: the Overview tools.",
+        "2. Then write the answer: one or two plain sentences, at most 40 words. No preamble, headings or lists. Quote figures and facts exactly as the tools returned them. Never calculate, estimate or round a new figure, never mention a number the tools did not return, and never add facts from general knowledge.",
         "3. If a tool returns an error, fix the input and call it once more.",
         "4. Call propose_filters only when the viewer asks to change or apply the dashboard's view, for example \"switch to learners\" or \"filter to Study Abroad\".",
-        "5. If the question isn't about this data, call no tools and say in one sentence what you can answer."].concat(hist ? ["", "Earlier in this conversation:", hist] : []).concat(["", "Question: " + q]).join("\n");
+        "5. Phones and emails are never shown here, and under-18 profiles stay restricted: say so, and point to the profile, where giving a reason reveals contact details.",
+        "6. If the prototype doesn't hold what's asked, say so in one sentence and show the closest thing it does hold. If the question isn't about upGrad's customer data at all, call no tools and say in one sentence what you can answer."].concat(hist ? ["", "Earlier in this conversation:", hist] : []).concat(["", "Question: " + q]).join("\n");
     }
     function jsonPrompt(q) {
       return prompt(q).replace(/\nRules:[\s\S]*?(?=\n\n(Earlier|Question))/, "\nReply with only JSON: {\"components\": [{\"tool\": <name>, \"input\": {...}}]}, 1 to 3 components, the fewest that answer the question. Tools:\n" +
         Object.keys(TOOLS).map(function (k) { return "- " + k + ": " + TOOLS[k].d + " Input schema: " + JSON.stringify(TOOLS[k].s); }).join("\n") + "\nIf the question isn't about this data, reply {\"components\": []}.");
+    }
+    // Every tool when the view allows that many; otherwise the ones for the part of the platform the question is about come first.
+    function pickTools(pred) {
+      var names = Object.keys(TOOLS), max = OV10.tmax || names.length; if (names.length <= max) return names;
+      var lead = { person_card: ["show_person", "find_people"], people_table: ["find_people", "show_person"], dict_items: ["search_dictionary", "explain_term"], platform_card: ["show_platform", "search_dictionary"], definition: ["explain_term", "search_dictionary"] }[pred.dom] || [];
+      var order = lead.concat(["show_kpis", "show_ranking", "show_person", "find_people", "search_dictionary", "explain_term", "show_platform", "show_table", "show_trend", "show_crossover", "propose_filters"]);
+      return order.filter(function (n, i) { return TOOLS[n] && order.indexOf(n) === i; }).slice(0, max);
     }
     function viaClaude(t, el, pred) {
       var ctl = new AbortController(), allowed = nums(t.q).concat(["2025", "2026", "30", "90"]), fails = {}, at = 0, last = "", used = false;
@@ -12722,7 +13163,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
         }, function (e) { var c = e && e.code || "upstream_error"; if (GONE[c]) OV10.mode = "offline"; if (c !== "cancelled") fall((GONE[c] ? "Claude isn't available here, so" : (ERR[c] || ERR.upstream_error) + " Meanwhile,") + " this is the offline answer."); else t.note = "Stopped."; t.retry = c !== "cancelled" && !GONE[c]; mode(); done(); });
         return;
       }
-      var tools = Object.keys(TOOLS).map(function (name) {
+      var tools = pickTools(pred).map(function (name) {
         return { name: name, description: TOOLS[name].d, inputSchema: TOOLS[name].s, execute: function (input, cx) {
           if (cx && cx.signal && cx.signal.aborted) throw new Error("Stopped by the viewer.");
           var r = toSpec(name, input);
@@ -12730,8 +13171,8 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
           used = true; at = last.length;
           if (r.spec.c === "action") { t.action = r.spec; paintTurn(el, t, true); return { shown: "A button that sets the dashboard to " + actLabel(r.spec) + ". Nothing changes until the viewer presses it." }; }
           if (t.specs.length >= MAXC) throw new Error("Nothing was shown: at most " + MAXC + " charts per answer. Write the answer now.");
-          var o = build(r.spec); if (!o) throw new Error("Nothing was shown: no crossover route matches. Routes run from " + XFROM.join(", ") + ".");
-          t.specs.push(r.spec); paintTurn(el, t, true); status(el, "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); keepNums(o.data); keepNums(o.sub);
+          var o = build(r.spec); if (!o) throw new Error(r.spec.c === "crossover_flow" ? "Nothing was shown: no crossover route matches. Routes run from " + XFROM.join(", ") + "." : r.spec.c === "dict_items" ? "Nothing was shown: no Data dictionary item matches. Try fewer or other words, or no query with a filter." : "Nothing was shown: nothing matches that input.");
+          t.specs.push(r.spec); paintTurn(el, t, true); status(el, o.step ? o.step + "…" : "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); keepNums(o.data); keepNums(o.sub);
           return { shown: o.title, filters: o.sub, figures: o.data };
         } };
       });
@@ -12741,7 +13182,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
         var txt = used ? tail(res.text, at) : res.text.trim(), bad = unknownNums(txt, allowed);
         if (!used && !t.action) { if (bad.length || !txt || nums(txt).length) fall("Claude answered without the data, so this is the offline answer."); else t.sum = txt; }
         else if (!txt) t.sum = caption(t.specs);
-        else if (bad.length) { t.sum = caption(t.specs); t.note = "Claude's summary quoted a figure that isn't in these charts (" + bad.slice(0, 2).join(", ") + "), so this summary is built from the data instead."; }
+        else if (bad.length) { t.sum = caption(t.specs); t.note = "Claude's summary quoted a figure that isn't in these cards (" + bad.slice(0, 2).join(", ") + "), so this summary is built from the data instead."; }
         else { t.sum = txt; t.chk = nums(txt).length; }
         if (res.truncated) t.note = (t.note ? t.note + " " : "") + "Claude's answer was cut short.";
         done();
@@ -12826,10 +13267,10 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       '<span class="ov10-line" aria-hidden="true"></span>' +
       '<div class="ov10-pop ov10-mm" id="ov10mm" hidden></div><div class="ov10-pop ov10-hm" id="ov10hm" hidden></div>' +
       '<div class="ov10-pop ov10-im" id="ov10im" hidden><h3>About Ask the data</h3><ul>' +
-      [[ICH, "Answers are the Overview's own charts, drawn from its sample data."], [ITUNE, "Questions use the view next to the box: Prospects or Learners, the range and the business. It's the Overview's own filter, so changing it changes the dashboard too."],
-       [IOK, "With Claude, every figure in the sentence is checked against the charts. Without Claude, answers come from phrase matching."], [IGO, "Show on dashboard opens a chart on the Overview, with a way back to your answer."]].map(function (x) { return "<li>" + x[0] + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul></div></header>" +
+      [[ICH, "Answers are the platform's own charts, profiles and records, drawn from its sample data."], [ITUNE, "Questions about prospects, learners and crossover use the view next to the box: Prospects or Learners, the range and the business. It's the Overview's own filter, so changing it changes the dashboard too."],
+       [IOK, "With Claude, every figure in the sentence is checked against the cards. Without Claude, answers come from phrase matching."], [IGO, "A card's button opens it where it lives (the Overview, People, a profile or Identity and audits), with a way back to your answer."], [IINFO, "Contact details stay hidden and under-18 profiles stay restricted, as everywhere else."]].map(function (x) { return "<li>" + x[0] + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul></div></header>" +
       '<div class="ov10-body" id="ov10body"><div class="ov10-land">' + orbHTML("lg") + '<h2 class="ov10-hi" id="ov10hi"></h2>' +
-      '<p class="ov10-sub">Ask about prospects, learners or crossover. I answer with <a href="#/overview">the Overview\'s own charts</a>.</p><div class="ov10-slot" id="ov10slotL"></div>' +
+      '<p class="ov10-sub">Ask about prospects, learners, a person, data fields or merges. I answer with <a href="#/overview">the platform\'s own data</a>.</p><div class="ov10-slot" id="ov10slotL"></div>' +
       '<div class="ov10-sugg" role="group" aria-label="Suggested questions">' + SUGL.map(function (s, i) { return '<button type="button" data-ov10-q="' + esc(s[1]) + '" style="--d:' + i + '">' + s[0] + esc(s[1]) + "</button>"; }).join("") + "</div>" +
       '<div class="ov10-rec" id="ov10rec"></div></div><div class="ov10-th" id="ov10th"></div></div>' +
       '<div class="ov10-dock"><div class="ov10-slot" id="ov10slotC"></div></div><p class="ov10-fine" id="ov10mode"></p></div>' + '<span class="ov10-vh" aria-live="polite" id="ov10live"></span>';
@@ -12837,7 +13278,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     var PG = $("#ov10pg", V), TH = $("#ov10th", V), BODY = $("#ov10body", V), TT = $("#ov10tt", V), REC = $("#ov10rec", V), MM = $("#ov10mm", V), HM = $("#ov10hm", V), IM = $("#ov10im", V);
     // The question box: one floating card, in the middle of the landing and docked at the bottom of a conversation
     var CMP = document.createElement("form"); CMP.className = "ov10-cmp"; CMP.id = "ov10f"; CMP.noValidate = true;
-    CMP.innerHTML = '<div class="ov10-box"><div class="ov10-in"><span class="ov10-qi" aria-hidden="true">' + SPKG(18) + '</span><label class="ov10-vh" for="ov10q">Ask a question about the Overview\'s data</label><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off" placeholder="Ask about your data…"></textarea></div>' +
+    CMP.innerHTML = '<div class="ov10-box"><div class="ov10-in"><span class="ov10-qi" aria-hidden="true">' + SPKG(18) + '</span><label class="ov10-vh" for="ov10q">Ask a question about upGrad\'s customer data</label><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off" placeholder="Ask about your data…"></textarea></div>' +
       '<div class="ov10-row"><button type="button" class="ov10-ctx" data-ov10-ctx aria-expanded="false" aria-controls="ov10ctxm">' + ITUNE + "<span></span>" + ICHD + '</button><span class="ov10-kh">Enter to ask</span><button type="submit" class="ov10-send" aria-label="Ask">' + ISEND + "</button></div></div>" +
       '<div class="ov10-ctxm" id="ov10ctxm" hidden></div>';
     var SLOTL = $("#ov10slotL", V), SLOTC = $("#ov10slotC", V); SLOTL.appendChild(CMP);
@@ -12853,11 +13294,11 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     var useC = function () { return OV10.mode === "claude" && PREF !== "offline"; };
     function mode() {
       var m = OV10.mode, f = $("#ov10mode", V);
-      f.textContent = m === "checking" ? "Connecting to Claude…" : useC() ? "Claude answers with the Overview's sample data and its own charts. Check important figures on the dashboard." : "Offline answers: phrase matching on the Overview's sample data. Check important figures on the dashboard.";
+      f.textContent = m === "checking" ? "Connecting to Claude…" : useC() ? "Claude answers from the platform's sample data, with its own cards. Check important figures on their pages." : "Offline answers: phrase matching on the platform's sample data. Check important figures on their pages.";
       PG.setAttribute("data-mode", m === "checking" ? "checking" : useC() ? "claude" : "offline");
       var opt = function (k, ic, b, s, on, dis) { return '<button type="button" class="ov10-opt" data-ov10-use="' + k + '" aria-pressed="' + on + '"' + (dis ? " disabled" : "") + '><span class="ic">' + ic + '</span><span class="tx"><b>' + b + "</b><small>" + s + "</small></span>" + (on ? IOK : "") + "</button>"; };
       MM.innerHTML = '<h3>Answers from</h3>' + opt("claude", SPKG(18), "Claude", m === "claude" ? "Picks the charts and writes the answer. Every figure is checked." : m === "checking" ? "Connecting…" : "Not available here. Open the prototype in Claude to use it.", useC(), m !== "claude") +
-        opt("offline", ICH, "Offline", "Instant answers by phrase matching. Same charts, no AI.", !useC(), false);
+        opt("offline", ICH, "Offline", "Instant answers by phrase matching. Same cards, no AI.", !useC(), false);
     }
     function live(t) { var l = $("#ov10live", V); l.textContent = ""; setTimeout(function () { l.textContent = "Answer: " + (t.sum || "") + (t.specs.length ? " " + t.specs.length + " chart" + (t.specs.length > 1 ? "s" : "") + " shown." : ""); }, 60); }
     function sendState() { var b = !!OV10.busy; SEND.innerHTML = b ? ISTOP : ISEND; SEND.setAttribute("aria-label", b ? "Stop" : "Ask"); SEND.classList.toggle("stop", b); SEND.classList.toggle("on", !b && !!Q.value.trim()); }
@@ -12956,29 +13397,40 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     }
 
     // ---------- turns ----------
-    function hl(s) { return String(s || "").split(/(₹?\d[\d,]*(?:\.\d+)?%?)/).map(function (x, i) { return i % 2 ? "<mark>" + esc(x) + "</mark>" : esc(x); }).join(""); }
+    // Figures stand out in the answer; dates, times, IDs and codes (6 Feb 2024, 10:14, lead 3305671, P1, upg_…) stay plain
+    var HLMON = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*";
+    function hl(s) {
+      s = String(s || ""); var out = "", at = 0, re = /₹?\d[\d,]*(?:\.\d+)?(?:%|K\b|L\b|Cr\b)?/g, m;
+      while ((m = re.exec(s))) {
+        var a = s.slice(0, m.index), z = s.slice(m.index + m[0].length), v = m[0];
+        if (/[A-Za-z_:\/.]$/.test(a) || /^[A-Za-z_:\/]/.test(z) || new RegExp("^\\s" + HLMON + "\\b").test(z) || new RegExp("\\b" + HLMON + "\\s$").test(a) || /^\d{5,}$/.test(v)) continue;
+        out += esc(s.slice(at, m.index)) + "<mark>" + esc(v) + "</mark>"; at = m.index + v.length;
+      }
+      return out + esc(s.slice(at));
+    }
     var ctxOf = function (t) { var c = t.ctx || { tab: OV8.tab, range: OV8.range, biz: OV8.biz }; return [c.tab === "learners" ? "Learners" : "Prospects", RL[c.range] || RL["90D"], bizL(c.biz || "All")]; };
     var andL = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; };
     function stepsLI(t) {
-      var li = function (s) { return "<li>" + IOK + "<span>" + esc(s) + "</span></li>"; }, os = t.specs.map(build).filter(Boolean).map(function (o) { return o.title; });
-      var s = [li("Used " + ctxOf(t).join(" · "))];
+      var li = function (s) { return "<li>" + IOK + "<span>" + esc(s) + "</span></li>"; }, ob = t.specs.map(build).filter(Boolean), os = ob.filter(function (o) { return !o.step; }).map(function (o) { return o.title; });
+      var s = os.length || !ob.length ? [li("Used " + ctxOf(t).join(" · "))] : [];
+      ob.forEach(function (o) { if (o.step) s.push(li(o.step)); }); // a profile, the directory, the dictionary or a page: what was read
       if (os.length) s.push(li("Drew " + andL(os)));
       if (t.action) s.push(li("Offered to set the Overview to " + actLabel(t.action)));
-      if (!t.run && t.by === "claude") s.push(li(t.chk ? "Checked " + t.chk + " figure" + (t.chk > 1 ? "s" : "") + " against the charts" : "Answered by Claude from the charts' own figures"));
-      else if (!t.run && t.by === "offline") s.push(li("Answered offline, by matching your words to the Overview's charts"));
+      if (!t.run && t.by === "claude") s.push(li(t.chk ? "Checked " + t.chk + " figure" + (t.chk > 1 ? "s" : "") + " against the cards" : "Answered by Claude from the cards' own facts and figures"));
+      else if (!t.run && t.by === "offline") s.push(li("Answered offline, by matching your words to the platform's data"));
       return s.join("");
     }
     function cardHTML(sp, k) {
       var o = build(sp); if (!o) return "";
       return '<section class="ov8-card ov10-c' + (o.cls ? " " + o.cls : "") + '" aria-label="' + esc(o.title) + '"><div class="ov8-ch"><div><h3>' + esc(o.title) + '</h3><p class="ov8-sub">' + esc(o.sub) + "</p></div></div>" +
-        '<div class="ov8-viz">' + o.body + '</div><button type="button" class="ov10-go" data-ov10-go="' + k + '">Show on dashboard' + IGO + "</button></section>";
+        '<div class="ov8-viz">' + o.body + "</div>" + (o.nav === null || (o.nav && NAVHIDE.indexOf(o.nav.page) >= 0) ? "" : '<button type="button" class="ov10-go" data-ov10-go="' + k + '">' + esc(o.nav ? o.nav.label : "Show on dashboard") + IGO + "</button>") + "</section>";
     }
     var hasBody = function (t) { return !!(t.specs.length || t.sum || t.action || t.note); };
     // Columns for the cards: what the question predicts while it runs (so a second card fills a waiting slot), what was drawn at the end
     var cols = function (t) { return Math.min(Math.max(t.run ? Math.max(t.specs.length, t.pc || 1) : t.specs.length, 1), 2); };
     function tailHTML(t, i) {
       var act = t.action ? '<div class="ov10-act"><div><b>Set the Overview to</b><span>' + esc(actLabel(t.action)) + '</span></div><button type="button" data-ov10-apply="' + i + '">Apply</button></div>' : "";
-      var hlp = !t.run && !t.specs.length && !t.action ? '<div class="ov10-chips">' + SUGG.slice(0, 4).map(function (s) { return '<button type="button" data-ov10-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>" : "";
+      var hlp = !t.run && !t.specs.length && !t.action ? '<div class="ov10-chips">' + HELPQ.map(function (s) { return '<button type="button" data-ov10-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>" : "";
       return hlp + act + (t.note ? '<p class="ov10-note">' + esc(t.note) + "</p>" : "") + (t.retry && useC() ? '<button type="button" class="ov10-retry" data-ov10-retry="' + i + '">Ask Claude again</button>' : "");
     }
     function turnHTML(t, i) {
@@ -13095,11 +13547,11 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       follow = true; open(el, 0, 420); rise($(".ov10-me", el), 0, 14); rise($(".ov10-step", el), 260, 6); stick(700);
       ready.then(function () {
         mode();
-        if (useC()) { viaClaude(t, el, { specs: pred.specs, action: pred.action }); return; }
+        if (useC()) { viaClaude(t, el, { specs: pred.specs, action: pred.action, dom: pred.dom }); return; }
         var tm = [], stop = function () { tm.forEach(clearTimeout); t.specs = pred.specs; t.action = pred.action; t.by = "offline"; t.sum = t.specs.length ? caption(t.specs) : t.action ? "" : HELP; end(el, t); };
         OV10.busy = { abort: stop }; busy(true);
         var o = pred.specs[0] && build(pred.specs[0]); // the offline answer is instant; a short beat shows what it's doing
-        if (o && !REDUCED) tm.push(setTimeout(function () { status(el, "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); }, 650));
+        if (o && !REDUCED) tm.push(setTimeout(function () { status(el, o.step ? o.step + "…" : "Drawing " + o.title.charAt(0).toLowerCase() + o.title.slice(1) + "…"); }, 650));
         tm.push(setTimeout(stop, REDUCED ? 0 : 1300));
       });
     }
@@ -13115,7 +13567,8 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
 
     // ---------- Show on dashboard, and back ----------
     function backPaint() {
-      BP.hidden = !(BACKQ && onOv());
+      var at = (location.hash.replace(/^#\/?/, "") || "").split("/")[0], pg = BACKQ && (BACKQ.page || "overview");
+      BP.hidden = !(BACKQ && S.step === "app" && (pg === "overview" ? onOv() : at === pg));
       if (!BP.hidden) BP.innerHTML = '<span class="s">' + SPKG(16) + '</span><span class="q">From your question <b>“' + esc(BACKQ.q) + '”</b></span><button type="button" class="b" data-ov10-back>' + SVG(LN("M15 10H5M9 6l-4 4 4 4", 1.7), 15) + 'Back to answer</button><button type="button" class="x" data-ov10-bx aria-label="Dismiss">' + IX + "</button>";
     }
     function goTo(g, sel, route, ti) {
@@ -13131,13 +13584,29 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       }, 340);
     }
 
+    // A card about a person, the directory, the dictionary or a platform page opens that page, set to what the card showed
+    function navTo(n, ti) {
+      BACKQ = ti != null && OV10.turns[ti] ? { i: ti, q: OV10.turns[ti].q, page: n.page } : null;
+      if (n.page === "lookup") openPerson(n.id);
+      else if (n.page === "people") { P.seg = n.seg || "all"; P.q = n.q || ""; P.open = null; var ps = $("#pSearch"); if (ps) ps.value = P.q; if (location.hash !== "#/people") location.hash = "#/people"; renderPeople(true); }
+      else if (n.page === "data") { D = { part: n.part || "profile", q: n.q || "", pri: n.pri || "all", tier: n.tier || "all", sys: n.sys || "all", sort: n.sort || "doc" }; var ds = $("#dmSearch"); if (ds) ds.value = D.q; if (location.hash !== "#/data") location.hash = "#/data"; dmRender(); }
+      else location.hash = "#/" + n.page;
+      setTimeout(function () {
+        backPaint();
+        if (n.tab) { var tb = $$('.view[data-view="lookup"] [role="tab"]').filter(function (b) { return b.textContent.trim().indexOf(n.tab) === 0; })[0]; if (tb) tb.click(); }
+        var el = n.sel && $(n.sel); if (!el) { window.scrollTo(0, 0); return; }
+        el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
+        el.classList.remove("ov10-flash"); void el.offsetWidth; el.classList.add("ov10-flash"); setTimeout(function () { el.classList.remove("ov10-flash"); }, 1900);
+      }, 380);
+    }
+
     // ---------- the page comes and goes with its route ----------
     ov10Open = function (q) { if (q) { ask(q); return; } if (!onAsk()) location.hash = "#/ask"; setTimeout(function () { Q.focus({ preventScroll: true }); }, onAsk() ? 0 : 300); };
     var _v6Enter10 = v6Enter;
     v6Enter = function (name, view) {
       _v6Enter10(name, view);
       if (name === "ask") { if (TH.children.length !== OV10.turns.length) paint(); layout(); mode(); ctxPaint(); sendState(); arrive(); if (!PG.classList.contains("landing")) BODY.scrollTop = BODY.scrollHeight; setTimeout(function () { if (onAsk()) Q.focus({ preventScroll: true }); }, 60); }
-      else { if (PAGES[name]) FROM = name; if (name !== "overview") BACKQ = null; }
+      else { if (PAGES[name]) FROM = name; if (BACKQ && name !== (BACKQ.page || "overview")) BACKQ = null; }
       backPaint();
     };
     window.addEventListener("hashchange", function () { setTimeout(function () { backPaint(); orbs(); if (!onAsk()) { ctxMenu(false); pop(null); } }, 0); });
@@ -13145,7 +13614,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
 
     // ---------- events ----------
     document.addEventListener("click", function (e) {
-      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx],[data-ov10-pop],[data-ov10-use],[data-ov10-open],[data-ov10-wipe],[data-ov10-steps],[data-ov10-leave]");
+      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx],[data-ov10-pop],[data-ov10-use],[data-ov10-open],[data-ov10-wipe],[data-ov10-steps],[data-ov10-leave],[data-ov10-person]");
       var inPop = e.target.closest && e.target.closest(".ov10-pop,[data-ov10-pop]");
       if (!CTXM.hidden && !(e.target.closest && e.target.closest(".ov10-ctxm,[data-ov10-ctx]"))) ctxMenu(false);
       if (!inPop && (!MM.hidden || !HM.hidden || !IM.hidden)) pop(null);
@@ -13164,7 +13633,8 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       else if (x.hasAttribute("data-ov10-back")) { var bi = BACKQ && BACKQ.i; BACKQ = null; location.hash = "#/ask"; setTimeout(function () { var be = TH.querySelector('.ov10-t[data-i="' + bi + '"]'); if (be) be.scrollIntoView({ block: "start" }); }, 140); }
       else if (x.hasAttribute("data-ov10-bx")) { BACKQ = null; backPaint(); }
       else if (x.hasAttribute("data-ov10-apply")) { var ai = +x.getAttribute("data-ov10-apply"), ac = OV10.turns[ai].action; goTo({ tab: ac.tab, range: ac.range, biz: ac.biz }, ".ov8-top", null, ai); }
-      else { var kk = x.getAttribute("data-ov10-go").split(":"), sp = OV10.turns[+kk[0]] && OV10.turns[+kk[0]].specs[+kk[1]], o = sp && build(sp); if (o) goTo(o.go, o.sel, o.route, +kk[0]); }
+      else if (x.hasAttribute("data-ov10-person")) { var pt = x.closest(".ov10-t"); navTo({ page: "lookup", id: x.getAttribute("data-ov10-person") }, pt ? +pt.getAttribute("data-i") : null); }
+      else { var kk = x.getAttribute("data-ov10-go").split(":"), sp = OV10.turns[+kk[0]] && OV10.turns[+kk[0]].specs[+kk[1]], o = sp && build(sp); if (o && o.nav) navTo(o.nav, +kk[0]); else if (o) goTo(o.go, o.sel, o.route, +kk[0]); }
     });
     CTXM.addEventListener("change", function (e) { if (e.target.matches("[data-ov10-biz]")) { OV8.biz = e.target.value; ov8save(); ctxPaint(); var s = $("[data-ov10-biz]", CTXM); if (s) s.focus(); } });
     CMP.addEventListener("submit", function (e) { e.preventDefault(); if (OV10.busy) { OV10.busy.abort(); return; } ask(Q.value); });
