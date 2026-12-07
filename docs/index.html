@@ -11,7 +11,7 @@
 <script>/* V8 · Focus: V6 locked to one view (the settings below), Review panel with the version switch only */(function(){try{var s=location.search,m=/[?&]ver=(\d+)/.exec(s),vm=/[?&]v=(\d)/.exec(s);
 if(m&&(m[1]==='8'||m[1]==='9'||m[1]==='10')){localStorage.setItem('cip-v8',m[1]==='8'?'1':m[1]);localStorage.setItem('cip-version','8');}else if(m||vm){localStorage.removeItem('cip-v8');}
 var fv=localStorage.getItem('cip-v8');if((fv!=='1'&&fv!=='9'&&fv!=='10')||localStorage.getItem('cip-version')!=='8')return;
-document.documentElement.setAttribute('data-vfocus','');if(fv==='9'||fv==='10')document.documentElement.setAttribute('data-vf9','');if(fv==='10')document.documentElement.setAttribute('data-vf10',''); /* V10: V9 plus Ask the data on the Overview */ /* V9: a copy of V8 where the final data goes; V8 stays as it is */
+document.documentElement.setAttribute('data-vfocus','');if(fv==='9'||fv==='10')document.documentElement.setAttribute('data-vf9','');if(fv==='10')document.documentElement.setAttribute('data-vf10',''); /* V10: V9 plus Ask Intelligence on the Overview */ /* V9: a copy of V8 where the final data goes; V8 stays as it is */
 var u=new URLSearchParams(s),P={preview:'1',card:'top',tabs:'top',bar:'high',pin:'0',nav:'overview,people,lookup,identity',lay5:'fold',life:'strip',tr:'focus',glow:'0',sb:'ink',auth:'off',si:'circle',pl:'ccink'};
 for(var k in P)u.set(k,P[k]);u.delete('ver');u.delete('v');if(m&&!u.get('p'))u.set('p','dindayal');
 history.replaceState(null,'',location.pathname+'?'+u.toString()+(m?(location.hash||(m[1]==='10'?'#/overview':'#/lookup')):location.hash));}catch(e){}})();</script>
@@ -6437,7 +6437,7 @@ html[data-vf9] #app .ov8 .ov9-pm button{min-width:0;padding:0 2px !important;bor
 html[data-vf9] #app .ov8 .ov8-card.fill .ov8-mo{max-height:none !important}
 </style>
 <style id="ov10">
-/* V10 · Ask the data: an AI section of its own (#/ask). One calm white surface: a header, the conversation and a docked question box, plus the way back from a chart on the Overview. Only under html[data-vf10]. */
+/* V10 · Ask Intelligence: an AI section of its own (#/ask). One calm white surface: a header, the conversation and a docked question box, plus the way back from a chart on the Overview. Only under html[data-vf10]. */
 html[data-vf10] .ov10-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @property --ov10a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes ov10turn{to{--ov10a:360deg}}
@@ -6859,7 +6859,7 @@ html[data-vfocus]:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7)
 }
 </style>
 <style id="ans10">
-/* V10 · Ask the data answers (option 1): the answer text steps down, chart titles lead, lighter tiles and bars */
+/* V10 · Ask Intelligence answers (option 1): the answer text steps down, chart titles lead, lighter tiles and bars */
 html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub p.ov10-sum{font-size:14.5px !important;line-height:1.6 !important;color:#4A4F63 !important;max-width:860px}
 html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-sum mark{color:#15161C !important;font-weight:600 !important;background:none !important}
 html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-ch h3{font-size:15px !important;font-weight:600 !important;color:#15161C !important;letter-spacing:-.005em}
@@ -7520,7 +7520,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   <button type="button" class="rv-x" id="rvClose" aria-label="Close review panel"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
   <div class="rv-panel" id="rvPanel" role="dialog" aria-label="Review controls" tabindex="-1" hidden>
     <div class="rv-head"><b>Review</b><span>For design review, not part of the product</span></div>
-    <div class="rv-sec"><span class="rv-k">Design version</span><div class="rv-seg" id="vswitch" role="group" aria-label="Design version"><button type="button" data-v="3" aria-pressed="false" title="V1 · Classic">V1</button><button type="button" data-v="4" aria-pressed="false" title="V2 · Learner 360">V2</button><button type="button" data-v="6" aria-pressed="false" title="V3 · Master">V3</button><button type="button" data-v="7" aria-pressed="false" title="V4 · Crisp">V4</button><button type="button" data-v="9" aria-pressed="false" title="V5 · Learner 360 data">V5</button><button type="button" data-v="8" aria-pressed="false" title="V6 · Polished">V6</button><button type="button" data-v="5" aria-pressed="false" title="V7 · Atmosphere">V7</button><button type="button" data-v="8f" aria-pressed="false" title="V8 · Focus">V8</button><button type="button" data-v="9f" aria-pressed="false" title="V9 · Final data">V9</button><button type="button" data-v="10f" aria-pressed="false" title="V10 · Ask the data (latest)">V10</button></div><p class="rv-note" id="vNote"></p></div>
+    <div class="rv-sec"><span class="rv-k">Design version</span><div class="rv-seg" id="vswitch" role="group" aria-label="Design version"><button type="button" data-v="3" aria-pressed="false" title="V1 · Classic">V1</button><button type="button" data-v="4" aria-pressed="false" title="V2 · Learner 360">V2</button><button type="button" data-v="6" aria-pressed="false" title="V3 · Master">V3</button><button type="button" data-v="7" aria-pressed="false" title="V4 · Crisp">V4</button><button type="button" data-v="9" aria-pressed="false" title="V5 · Learner 360 data">V5</button><button type="button" data-v="8" aria-pressed="false" title="V6 · Polished">V6</button><button type="button" data-v="5" aria-pressed="false" title="V7 · Atmosphere">V7</button><button type="button" data-v="8f" aria-pressed="false" title="V8 · Focus">V8</button><button type="button" data-v="9f" aria-pressed="false" title="V9 · Final data">V9</button><button type="button" data-v="10f" aria-pressed="false" title="V10 · Ask Intelligence (latest)">V10</button></div><p class="rv-note" id="vNote"></p></div>
     <div class="rv-sec"><span class="rv-k">Sign in</span><div class="rv-seg" id="rvAuth" role="group" aria-label="Sign in and team"><button type="button" data-auth="off">Skip</button><button type="button" data-auth="on">Show</button></div><p class="rv-note" id="rvAuthNote"></p></div>
     <div class="rv-sec rv-v6x"><span class="rv-k">Hero motion</span>
       <div class="rv-rows"><label class="rv-row"><span>Hero glow follows the cursor</span><input type="checkbox" class="switch rv-switch" id="rvGlow6" aria-label="Hero glow follows the cursor"></label></div>
@@ -7636,7 +7636,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   var TEAMS = {
-    central:    { label: "Central data team", desc: "Overview, person lookup and identity audits", routes: ["overview", "people", "lookup", "identity", "data"].concat(document.documentElement.hasAttribute("data-vf10") ? ["ask"] : []), home: "overview", bu: null }, // V10 adds the Ask the data page
+    central:    { label: "Central data team", desc: "Overview, person lookup and identity audits", routes: ["overview", "people", "lookup", "identity", "data"].concat(document.documentElement.hasAttribute("data-vf10") ? ["ask"] : []), home: "overview", bu: null }, // V10 adds the Ask Intelligence page
     internshala:{ label: "Internshala counseling", desc: "Look up learners during calls", routes: ["lookup"], home: "lookup", bu: "Internshala" },
     wp:         { label: "Working Professionals counseling", desc: "Look up learners during calls", routes: ["lookup"], home: "lookup", bu: "Working Professionals" },
     unacademy:  { label: "Unacademy counseling", desc: "Look up learners during calls", routes: ["lookup"], home: "lookup", bu: "Unacademy" }
@@ -7657,7 +7657,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   }
   var FOCUS8 = document.documentElement.hasAttribute("data-vfocus");
   var FOCUS9 = FOCUS8 && document.documentElement.hasAttribute("data-vf9"); // V9 · Final data: V8's view, kept separate so V8 stays as it is
-  var FOCUS10 = FOCUS9 && document.documentElement.hasAttribute("data-vf10"); // V10 · Ask the data: V9 plus a generative answer panel on the Overview
+  var FOCUS10 = FOCUS9 && document.documentElement.hasAttribute("data-vf10"); // V10 · Ask Intelligence: V9 plus a generative answer panel on the Overview
   var FV = FOCUS10 ? "10f" : FOCUS9 ? "9f" : "8f";
   var SOLO8 = false;
   if (FOCUS8) { try { if (Q.get("review") === "0") sessionStorage.setItem("cip-v8solo", "1"); SOLO8 = sessionStorage.getItem("cip-v8solo") === "1"; } catch (e) { SOLO8 = Q.get("review") === "0"; } }
@@ -7801,7 +7801,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   });
 
   /* ---------- App ---------- */
-  var titles = { overview: "Overview", people: "People", lookup: "Look up a person", identity: "Identity and audits", data: "Data dictionary", ask: "Ask the data" };
+  var titles = { overview: "Overview", people: "People", lookup: "Look up a person", identity: "Identity and audits", data: "Data dictionary", ask: "Ask Intelligence" };
   function renderApp() {
     var team = TEAMS[S.team];
     $("#meName").textContent = S.name;
@@ -10132,7 +10132,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     "6": ["V3", "Master", "Everything so far with less on screen: three Look up layouts, Find, a rebuilt Overview with richer charts, and a motion layer."],
     "9": ["V5", "Learner 360 data", "V4 Crisp, unchanged, with the PM's Learner 360 sample people: five profiles with every value's source and date added, their activity in the model's sub-sections, and their insights."],
     "8": ["V6", "Polished", "V5 taken to a finished level: the same product, structure and look, with refined spacing, hierarchy and states, and purposeful motion."],
-    "10f": ["V10", "Ask the data", "The latest. V9 with an Ask the data panel on the Overview: ask a question in plain words and get the answer as the dashboard's own charts, with the filters to match."],
+    "10f": ["V10", "Ask Intelligence", "The latest. V9 with an Ask Intelligence panel on the Overview: ask a question in plain words and get the answer as the dashboard's own charts, with the filters to match."],
     "9f": ["V9", "Final data", "A copy of V8, where the final data and its changes go, so V8 stays as it is."],
     "8f": ["V8", "Focus", "V6 fixed to one view for review: the folding Look up layout with the strip journey, tabs on top, the Ink sidebar and the Cover · Ink person card, opening on Din Dayal. No layout options to switch."],
     "5": ["V7", "Atmosphere", "V6's content in a new look: a soft gradient atmosphere, a sidebar that expands or collapses to a rail, coloured figure tiles, gradient charts and richer motion."],
@@ -11065,7 +11065,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     if (routes.indexOf("overview") >= 0) [["flow", "Flow"], ["stack", "Stack"], ["focus", "Focus"]].forEach(function (s) { it.push({ g: "Trends", t: "Show trends as " + s[1], s: s[0] === V6.style ? "Current" : "Overview", ic: IC6.chart, run: function () { V6.style = s[0]; if (location.hash !== "#/overview") location.hash = "#/overview"; else renderStudio6(true, true); requestAnimationFrame(slideAll); } }); });
     it.push({ g: "Actions", t: "Copy link to this view", s: "Opens without the Review panel", ic: IC6.link, run: function () { copy(viewLink(), $("#rvShareUrl"), "Link to this view copied"); } });
     it.push({ g: "Actions", t: "Share this dashboard", s: "Preview link", ic: IC6.link, run: function () { var b = $('.side [data-action="share"]'); if (b) b.click(); } });
-    if (FOCUS10 && ov10Open) it.unshift({ g: "Ask the data", t: "Ask the data", s: "Answers as this dashboard's charts", ic: IC6.chart, run: function () { ov10Open(); } }); // V10
+    if (FOCUS10 && ov10Open) it.unshift({ g: "Ask Intelligence", t: "Ask Intelligence", s: "Answers as this dashboard's charts", ic: IC6.chart, run: function () { ov10Open(); } }); // V10
     if (!SHARED) ["3", "4", "6", "7", "9", "8", "5"].forEach(function (v) { it.push({ g: "Design version", t: "Switch to " + vName(v) + (v === "5" ? " (latest)" : ""), s: curV() === v ? "Current" : "", ic: IC6.ver, run: function () { var b = $('#vswitch [data-v="' + v + '"]'); if (b) b.click(); } }); });
     return it;
   }
@@ -11074,7 +11074,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     PAL.items = palAll().filter(function (x) { return !q || (x.t + " " + x.s + " " + x.g).toLowerCase().indexOf(q) >= 0; });
     var raw = $("#v6palQ").value.trim(), tm = TEAMS[S.team] || TEAMS.central;
     if (raw.length >= 3 && tm.routes.indexOf("lookup") >= 0 && NAVHIDE.indexOf("lookup") < 0) PAL.items.unshift({ g: "Look up a caller", t: "Look up \u201c" + raw + "\u201d", s: "Phone or email", ic: IC6.find, run: function () { if (location.hash !== "#/lookup") location.hash = "#/lookup"; $("#lookup").value = raw; runLookup(raw); } });
-    if (FOCUS10 && ov10Open && /[a-z]{2,}\s+[a-z]{2,}/i.test(raw) && !/^ask( the( data)?)?$/i.test(raw)) PAL.items.unshift({ g: "Ask the data", t: "Ask \u201c" + raw + "\u201d", s: "Answer as charts", ic: IC6.chart, run: function () { ov10Open(raw); } }); // V10: a question goes to Ask the data
+    if (FOCUS10 && ov10Open && /[a-z]{2,}\s+[a-z]{2,}/i.test(raw) && !/^ask( the( data)?| intelligence)?$/i.test(raw)) PAL.items.unshift({ g: "Ask Intelligence", t: "Ask \u201c" + raw + "\u201d", s: "Answer as charts", ic: IC6.chart, run: function () { ov10Open(raw); } }); // V10: a question goes to Ask Intelligence
     if (PAL.sel >= PAL.items.length) PAL.sel = 0;
     if (!PAL.items.length) { list.innerHTML = '<div class="v6pal-none">No matches for “' + esc(q) + "”</div>"; return; }
     var g = null;
@@ -12092,7 +12092,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   }
 
   // ---------- the Overview's numbers ----------
-  // One source for the sample tables and headline figures: the dashboard draws from here, and so does V10's Ask the data,
+  // One source for the sample tables and headline figures: the dashboard draws from here, and so does V10's Ask Intelligence,
   // so an answer can never quote a figure the dashboard doesn't show.
   var OVD = {
     FUN: { WP: [142000, 51000, 9800, 8900], SA: [68000, 29000, 6100, 3200], KH: [54000, 17000, 3900, 3700], International: [21000, 8400, 1600, 1400], LC: [18000, 9100, 2400, 2200], Internshala: [81000, null, 7300, 7000] }, // enquired, counselled, applied or paid, enrolled (90 days)
@@ -12446,7 +12446,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   var _v6Enter8 = v6Enter;
   v6Enter = function (name, view) { _v6Enter8(name, view); if (name === "overview") ov8render(); };
   /* v10genui start */
-  // V10 · Ask the data. A question in plain words is answered with the Overview's own components (KPI tiles, the 12-month line,
+  // V10 · Ask Intelligence. A question in plain words is answered with the Overview's own components (KPI tiles, the 12-month line,
   // ranked bars, crossover routes, a table) and the filters to match. Claude, through the artifact's sample capability, picks the
   // components by calling page tools; every tool input is normalised and checked against its schema before anything renders, and
   // every figure comes from OVD/ovdCalc, never from the model. Where Claude isn't available (GitHub Pages, declined, an error) a
@@ -12739,7 +12739,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       var minor = !!p.restricted, out = { tiles: null, parts: [], data: {} }, ins = p.ins || {};
       var bizRows = p.lifecycle.map(function (l) { return [bzName(l.bu), l.stage + " · since " + monY(l.since)]; });
       topics.forEach(function (t) {
-        if (minor && t !== "overview" && t !== "businesses") { if (!out.data.restricted) { out.parts.push({ h: "Restricted", kv: [["Profile", MINOR + ". Ask the data shows only their life stage and businesses."]] }); out.data.restricted = MINOR; } return; }
+        if (minor && t !== "overview" && t !== "businesses") { if (!out.data.restricted) { out.parts.push({ h: "Restricted", kv: [["Profile", MINOR + ". Ask Intelligence shows only their life stage and businesses."]] }); out.data.restricted = MINOR; } return; }
         if (t === "overview") {
           out.tiles = minor ? [["State", "Restricted", "Under 18"], ["Businesses", String(p.lifecycle.length), p.lifecycle.map(function (l) { return (BU4[l.bu] || [l.bu, l.bu])[1]; }).join(", ")]]
             : [["State", ins.state || "—", "Overall relationship"], ["Lifetime revenue", ins.revenue || "₹0", ins.revenueD || "All businesses"], ["Last active", ins.last || "—", "First seen " + (ins.first || "—")]];
@@ -12873,7 +12873,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       ["Source systems", "LSQ (LeadSquared, a CRM), HubSpot (a CRM), Prism (the learning platform), OMS (orders and payments) and Sales Insights (call analysis for Study Abroad and Working Professionals).", "data", /source systems?|which systems|leadsquared|\blsq\b|hubspot|\bprism\b|\boms\b|sales insights/],
       ["Businesses", "Working Professionals (WP), Study Abroad (SA), KnowledgeHut (KH), International, Learning Centres (LC) and Internshala.", "overview", /\bbusinesses\b|business units?|verticals?|\bwp\b|\bsa\b|\bkh\b|knowledge ?hut|internshala|learning cent/],
       ["Life stage", "Where a person is in life and career: school, undergraduate, early career (0 to 3 years), mid career (3 to 8 years) or senior (8 years plus).", "overview", /life ?stages?/],
-      ["Ask the data", "This page. Ask in plain words and the answer comes back as the platform's own charts, tables and profile facts, with a button to see each one where it lives. Every figure comes from the data, never from the model.", "ask", /ask the data|this page|what can you (do|answer)|how do(es)? (this|you) work|help/]
+      ["Ask Intelligence", "This page. Ask in plain words and the answer comes back as the platform's own charts, tables and profile facts, with a button to see each one where it lives. Every figure comes from the data, never from the model.", "ask", /ask the data|this page|what can you (do|answer)|how do(es)? (this|you) work|help/]
     ];
     var CODES = { p0: ["P0", "Priority P0: must have for Phase 1. P0 items below 60% coverage block Phase 1."], p1: ["P1", "Priority P1: should have."], p2: ["P2", "Priority P2: nice to have."],
       t0: ["T0", "Sensitivity tier T0: doesn't identify anyone."], t1: ["T1", "Sensitivity tier T1: identifies them, so it's kept in the vault and hashed in analytics."], t2: ["T2", "Sensitivity tier T2: sensitive, so it's shown as bands only."] };
@@ -12990,7 +12990,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     };
     XB.definition = function (sp) {
       var d = define(sp.term); if (!d) return null;
-      var o = { title: d.term, sub: "What it means · " + (d.page === "ask" ? "Ask the data" : PAGES[d.page] || "Data dictionary"), data: { term: d.term, definition: d.def }, cap: (function (ss) { return ss[0].length < 60 && ss[1] ? ss[0] + " " + ss[1] : ss[0]; })(d.def.split(/(?<=\.)\s/)) };
+      var o = { title: d.term, sub: "What it means · " + (d.page === "ask" ? "Ask Intelligence" : PAGES[d.page] || "Data dictionary"), data: { term: d.term, definition: d.def }, cap: (function (ss) { return ss[0].length < 60 && ss[1] ? ss[0] + " " + ss[1] : ss[0]; })(d.def.split(/(?<=\.)\s/)) };
       o.body = '<p class="ov10-def">' + esc(d.def) + "</p>" + (d.item ? kv([["Comes from", srcLine(d.item)], ["Coverage", d.item.cov + "% · " + d.item.p + (d.item.tier ? " · " + d.item.tier : "")]]) : "");
       if (d.item) { o.data.comes_from = srcLine(d.item); o.data.coverage = d.item.cov + "%"; }
       o.step = "Looked up what “" + d.term + "” means";
@@ -13143,7 +13143,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     });
     function prompt(q) {
       var st = OV8, hist = OV10.turns.slice(0, -1).slice(-3).map(function (x) { return "- " + x.q + " → shown: " + (x.specs.map(function (sp) { var o = build(sp); return o ? o.title + " (" + o.sub + ")" : ""; }).filter(Boolean).join("; ") || "nothing") + (x.sum ? ". Answer: " + x.sum : ""); }).join("\n");
-      return ["You are Ask the data, the AI page of upGrad's Customer Intelligence prototype (sample data). Answer the viewer's question by calling the page's tools: each one draws a card on this page (one of the Overview's charts, a learner's profile, people from the directory, Data dictionary items, a platform page's summary or a definition) and returns the exact facts and figures it shows.",
+      return ["You are Ask Intelligence, the AI page of upGrad's Customer Intelligence prototype (sample data). Answer the viewer's question by calling the page's tools: each one draws a card on this page (one of the Overview's charts, a learner's profile, people from the directory, Data dictionary items, a platform page's summary or a definition) and returns the exact facts and figures it shows.",
         "", "The dashboard is set to: " + (st.tab === "learners" ? "Learners" : "Prospects") + " tab, " + RL[st.range] + " (" + st.range + "), " + bizL(st.biz) + (st.biz === "All" ? "" : " (" + st.biz + ")") + ". Use these unless the question names another range or business.",
         "", "What the data covers:",
         "- Prospects (in the lead journey): active prospects, reachable %, 90-day conversion, median days to enrol; life stage by business; demand by programme area and its 12-month change; channel mix and channel conversion; the funnel (enquired, counselled, applied or paid, enrolled) by business; currently active % by business.",
@@ -13279,8 +13279,8 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     function orbs() { if (ORBGL && !orbRaf) orbRaf = requestAnimationFrame(orbFrame); }
 
     // The sidebar link: a nav link like the others (so it gets the active pill and the phone tab bar), with a gradient spark
-    var NAVA = document.createElement("a"); NAVA.href = "#/ask"; NAVA.className = "ov10-nav"; NAVA.setAttribute("data-route", "ask"); NAVA.setAttribute("data-short", "Ask AI");
-    NAVA.innerHTML = '<span class="ni"><span class="ov10-glyph" aria-hidden="true"><i></i></span>Ask the data<em class="ov10-ai" aria-hidden="true">AI</em><span class="ov10-vh">, AI agent</span></span>';
+    var NAVA = document.createElement("a"); NAVA.href = "#/ask"; NAVA.className = "ov10-nav"; NAVA.setAttribute("data-route", "ask"); NAVA.setAttribute("data-short", "Ask");
+    NAVA.innerHTML = '<span class="ni"><span class="ov10-glyph" aria-hidden="true"><i></i></span>Ask Intelligence<em class="ov10-ai" aria-hidden="true">AI</em><span class="ov10-vh">, AI agent</span></span>';
     var NAV = $(".side nav.nav"); if (NAV) NAV.insertBefore(NAVA, $("a", NAV));
 
     // The page
@@ -13289,10 +13289,10 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     var tipB = function (attr, label, ic, ctl) { return '<button type="button" class="ov10-ib" ' + attr + ' aria-label="' + label + '" data-t="' + label + '"' + (ctl ? ' aria-haspopup="true" aria-expanded="false" aria-controls="' + ctl + '"' : "") + ">" + ic + "</button>"; };
     V.innerHTML = '<div class="ov8 ov10-pg landing' + (ORBGL ? "" : " nogl") + '" id="ov10pg"><div class="ov10-sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
       '<header class="ov10-hd">' + tipB("data-ov10-leave", "Back to Overview", IBACK) + '<span class="ov10-sp" aria-hidden="true">' + orbHTML("sm") + '</span><div class="ov10-tt" id="ov10tt"></div>' +
-      '<div class="ov10-grp">' + tipB("data-ov10-clear", "New conversation", IEDIT) + tipB('data-ov10-pop="hist"', "History", ICLOCK, "ov10hm") + tipB('data-ov10-pop="info"', "About Ask the data", IINFO, "ov10im") + "</div>" +
+      '<div class="ov10-grp">' + tipB("data-ov10-clear", "New conversation", IEDIT) + tipB('data-ov10-pop="hist"', "History", ICLOCK, "ov10hm") + tipB('data-ov10-pop="info"', "About Ask Intelligence", IINFO, "ov10im") + "</div>" +
       '<span class="ov10-line" aria-hidden="true"></span>' +
       '<div class="ov10-pop ov10-mm" id="ov10mm" hidden></div><div class="ov10-pop ov10-hm" id="ov10hm" hidden></div>' +
-      '<div class="ov10-pop ov10-im" id="ov10im" hidden><h3>About Ask the data</h3><ul>' +
+      '<div class="ov10-pop ov10-im" id="ov10im" hidden><h3>About Ask Intelligence</h3><ul>' +
       [[ICH, "Answers are the platform's own charts, profiles and records, drawn from its sample data."], [ITUNE, "Questions about prospects, learners and crossover use the view next to the box: Prospects or Learners, the range and the business. It's the Overview's own filter, so changing it changes the dashboard too."],
        [IOK, "With Claude, every figure in the sentence is checked against the cards. Without Claude, answers come from phrase matching."], [IGO, "A card's button opens it where it lives (the Overview, People, a profile or Identity and audits), with a way back to your answer."], [IINFO, "Contact details stay hidden and under-18 profiles stay restricted, as everywhere else."]].map(function (x) { return "<li>" + x[0] + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul></div></header>" +
       '<div class="ov10-body" id="ov10body"><div class="ov10-land">' + orbHTML("lg") + '<h2 class="ov10-hi" id="ov10hi"></h2>' +
@@ -13304,7 +13304,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     var PG = $("#ov10pg", V), TH = $("#ov10th", V), BODY = $("#ov10body", V), TT = $("#ov10tt", V), REC = $("#ov10rec", V), MM = $("#ov10mm", V), HM = $("#ov10hm", V), IM = $("#ov10im", V);
     // The question box: one floating card, in the middle of the landing and docked at the bottom of a conversation
     var CMP = document.createElement("form"); CMP.className = "ov10-cmp"; CMP.id = "ov10f"; CMP.noValidate = true;
-    CMP.innerHTML = '<div class="ov10-box"><div class="ov10-in"><span class="ov10-qi" aria-hidden="true">' + SPKG(18) + '</span><label class="ov10-vh" for="ov10q">Ask a question about upGrad\'s customer data</label><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off" placeholder="Ask about your data…"></textarea></div>' +
+    CMP.innerHTML = '<div class="ov10-box"><div class="ov10-in"><span class="ov10-qi" aria-hidden="true">' + SPKG(18) + '</span><label class="ov10-vh" for="ov10q">Ask a question about upGrad\'s customer data</label><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off" placeholder="Ask anything about your customers…"></textarea></div>' +
       '<div class="ov10-row"><button type="button" class="ov10-ctx" data-ov10-ctx aria-expanded="false" aria-controls="ov10ctxm">' + ITUNE + "<span></span>" + ICHD + '</button><span class="ov10-kh">Enter to ask</span><button type="submit" class="ov10-send" aria-label="Ask">' + ISEND + "</button></div></div>" +
       '<div class="ov10-ctxm" id="ov10ctxm" hidden></div>';
     var SLOTL = $("#ov10slotL", V), SLOTC = $("#ov10slotC", V); SLOTL.appendChild(CMP);
@@ -13370,9 +13370,9 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     }
     window.addEventListener("resize", mmPlace);
 
-    // ---------- the header: Ask the data, or the conversation's first question ----------
+    // ---------- the header: Ask Intelligence, or the conversation's first question ----------
     function head() {
-      var tb = '<button type="button" class="ov10-tb" data-ov10-pop="mode" aria-haspopup="true" aria-expanded="false" aria-controls="ov10mm">Ask the data<span class="ov10-beta">Beta</span>' + ICHD + "</button>";
+      var tb = '<button type="button" class="ov10-tb" data-ov10-pop="mode" aria-haspopup="true" aria-expanded="false" aria-controls="ov10mm">Ask Intelligence<span class="ov10-beta">Beta</span>' + ICHD + "</button>";
       var nh = OV10.turns.length ? '<h1 class="ov10-h1 q">' + esc(OV10.turns[0].q) + "</h1>" + tb : '<h1 class="ov10-h1">' + tb + "</h1>", was = TT.getAttribute("data-k"), k = OV10.turns.length ? OV10.turns[0].q : "";
       if (was !== k) { TT.innerHTML = nh; TT.setAttribute("data-k", k); if (was !== null && !REDUCED && TT.animate) TT.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,1,.36,1)" }); }
       var lv = $("[data-ov10-leave]", V), to = PAGES[FROM] || "Overview"; lv.setAttribute("aria-label", "Back to " + to); lv.setAttribute("data-t", "Back to " + to);
@@ -13463,7 +13463,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       var w = when(t.at);
       return '<article class="ov10-t' + (t.run ? " run" : "") + '" data-i="' + i + '" aria-label="' + esc(t.q) + '">' +
         '<div class="ov10-me">' + (w ? "<small>" + w + "</small>" : "") + '<p class="ov10-qb">' + esc(t.q) + "</p></div>" +
-        '<div class="ov10-a' + (hasBody(t) ? "" : " empty") + '"><div class="ov10-who">' + orbHTML("av") + 'Ask the data' + (w ? " <small>" + w + "</small>" : "") + '</div><div class="ov10-bub">' +
+        '<div class="ov10-a' + (hasBody(t) ? "" : " empty") + '"><div class="ov10-who">' + orbHTML("av") + 'Ask Intelligence' + (w ? " <small>" + w + "</small>" : "") + '</div><div class="ov10-bub">' +
         '<button type="button" class="ov10-show" data-ov10-steps aria-expanded="false"><span>Show steps</span>' + ICHR + '</button><ol class="ov10-steps" hidden>' + stepsLI(t) + "</ol>" +
         '<p class="ov10-sum">' + hl(t.sum) + '</p><div class="ov10-cs n' + cols(t) + '">' + t.specs.map(function (sp, k) { return cardHTML(sp, i + ":" + k); }).join("") + '</div><div class="ov10-tail">' + tailHTML(t, i) + "</div></div></div>" +
         (t.run ? '<div class="ov10-step" role="status">' + orbHTML("xs") + '<span class="ov10-stt"></span></div>' : "") + "</article>";
@@ -13687,7 +13687,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
 
     mode(); ctxPaint(); layout(); sendState(); if (OV10.turns.length) paint();
     ready.then(mode);
-    if (S.step === "app") renderApp(); // the route list now includes Ask the data; draw the sidebar and the current page again
+    if (S.step === "app") renderApp(); // the route list now includes Ask Intelligence; draw the sidebar and the current page again
     window.CIP10 = { parse: parse, toSpec: toSpec, build: build, check: check, norm: norm, tools: TOOLS, unknownNums: unknownNums, prompt: prompt, ask: ask, state: OV10 }; // for the prototype's own tests
   })();
   // V10 · Learner profile data from the Learner 360 data model (rows 8, 37, 46 and 55–81, and its PersonActivity rows). The person page shows BU field mapping in
