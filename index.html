@@ -13666,41 +13666,6 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     CMP.addEventListener("submit", function (e) { e.preventDefault(); if (OV10.busy) { OV10.busy.abort(); return; } ask(Q.value); });
     Q.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!OV10.busy) ask(Q.value); } });
     Q.addEventListener("input", grow);
-    // The question box's placeholder types out sample questions, one after another, so people see what they can ask.
-    // General questions only: no named people (upGrad has crores of learners; an example about one person means nothing to most).
-    // Only while the box is empty, on this page, with the tab visible. Tab puts the question shown into the box.
-    // Reduced motion: each question appears whole and changes every few seconds.
-    (function () {
-      var TWQ = ["How many active prospects?", "What's our 90-day conversion rate?", "Which programmes have the most learners?", "Which business gets the most crossover?",
-        "Which must-have fields have low coverage?", "What does reachable mean?", "How does merging work?"];
-      var BASE = Q.getAttribute("placeholder"), KH = $(".ov10-kh", CMP), qi = 0, ch = 0, ph = "wait", tm = null, shown = "";
-      var live = function () { return onAsk() && !Q.value && !document.hidden; };
-      function hint() { if (KH) KH.textContent = !Q.value && ph !== "wait" && Q.placeholder !== BASE ? "Tab to use · Enter to ask" : "Enter to ask"; }
-      function set(t) { Q.setAttribute("placeholder", t); hint(); }
-      function step() {
-        tm = null; if (!live()) return;
-        var q = TWQ[qi], d; shown = q;
-        if (REDUCED) { set(q); qi = (qi + 1) % TWQ.length; tm = setTimeout(step, 3800); return; }
-        if (ph === "wait") { ph = "type"; ch = 0; set(""); d = 260; }
-        else if (ph === "type") { ch++; set(q.slice(0, ch)); d = ch >= q.length ? (ph = "hold", 2300) : 34 + Math.random() * 46; }
-        else if (ph === "hold") { ph = "del"; d = 16; }
-        else { ch--; set(q.slice(0, Math.max(0, ch))); if (ch <= 0) { ph = "type"; qi = (qi + 1) % TWQ.length; d = 380; } else d = 16; }
-        tm = setTimeout(step, d);
-      }
-      function kick(delay) { if (tm || !live()) return; tm = setTimeout(step, delay || 0); }
-      function stop() { if (tm) { clearTimeout(tm); tm = null; } }
-      Q.addEventListener("input", function () { if (Q.value) stop(); else kick(600); hint(); });
-      Q.addEventListener("keydown", function (e) {
-        if (e.key !== "Tab" || e.shiftKey || Q.value || !shown || Q.placeholder === BASE) return;
-        e.preventDefault(); stop(); Q.value = shown;
-        Q.dispatchEvent(new Event("input", { bubbles: true })); Q.setSelectionRange(Q.value.length, Q.value.length);
-      });
-      document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else kick(400); });
-      window.addEventListener("hashchange", function () { setTimeout(function () { if (onAsk()) kick(900); else stop(); }, 0); });
-      // the box is cleared after each question is asked: start again when it empties
-      new MutationObserver(function () { if (!Q.value) kick(1200); }).observe(TH || CMP, { childList: true });
-      kick(1600);
-    })();
     V.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       if (!CTXM.hidden) { e.preventDefault(); ctxMenu(false); $(".ov10-ctx", CMP).focus(); return; }
