@@ -6778,6 +6778,40 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
   html[data-vf10]:has(.ov10-view:not([hidden])) .review{bottom:200px}
   html[data-vf10] .ov10-back{bottom:96px}
 }
+/* The goose: a pixel character on the question box. Scoped by html[data-vf10] alone, because it leaves #app while it's dragged. */
+html[data-vf10] .ov10-goose{--gp:2.5px;position:absolute;right:26px;bottom:calc(100% - 3px);z-index:3;width:calc(22 * var(--gp));height:calc(29 * var(--gp));touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html[data-vf10] .ov10-goose.fly{position:fixed;left:0;top:0;right:auto;bottom:auto;z-index:900;cursor:grabbing;will-change:transform}
+html[data-vf10] .ov10-goose :is(.gr,.ga){position:absolute;inset:0}
+html[data-vf10] .ov10-goose .ga{transform-origin:50% 100%}
+html[data-vf10] .ov10-goose svg{position:absolute;display:block;overflow:visible;max-width:none}
+html[data-vf10] .ov10-goose .gs{left:0;top:0;width:100%;height:100%}
+html[data-vf10] .ov10-goose .gs.r{transform:scaleX(-1)}
+html[data-vf10] .ov10-goose .gc{left:calc(-4 * var(--gp));top:calc(-19 * var(--gp));width:calc(30 * var(--gp));height:calc(35 * var(--gp));transform-origin:50% 100%;transform:scale(.15,0);opacity:0;transition:transform .34s cubic-bezier(.3,1.5,.5,1),opacity .16s}
+html[data-vf10] .ov10-goose.chute .gc{transform:none;opacity:1}
+html[data-vf10] .ov10-goose .gsh{position:absolute;left:calc(3 * var(--gp));right:calc(4 * var(--gp));bottom:-2px;height:5px;border-radius:50%;background:rgba(21,22,28,.13);filter:blur(1px)}
+html[data-vf10] .ov10-goose.fly .gsh{display:none}
+html[data-vf10] .ov10-pg.conv .ov10-goose::before{content:"";position:absolute;inset:-16px -18px -3px -20px;z-index:-1;border-radius:46%;background:radial-gradient(closest-side,#fff 58%,rgba(255,255,255,0));pointer-events:none}
+html[data-vf10] .ov10-goose .gq{position:absolute;bottom:calc(100% + 1px);pointer-events:none;opacity:0;transform:translateY(5px) scale(.7);transform-origin:20% 100%;transition:opacity .14s,transform .2s cubic-bezier(.3,1.5,.5,1)}
+html[data-vf10] .ov10-goose .gq svg{position:static}
+html[data-vf10] .ov10-goose .gq.on{opacity:1;transform:none}
+html[data-vf10] .ov10-goose .ga.wad{transform:translateX(var(--wx,0px));transition:transform .66s linear}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose .ov10-land .ov10-slot{margin-top:98px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose.conv .ov10-th{padding-bottom:84px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pop h3.ov10-h2{margin-top:12px;padding-top:12px;border-top:1px solid #EEEEF4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt .ov10-sw{flex:none;align-self:center;position:relative;width:36px;height:22px;border-radius:999px;background:#D5D7E2;transition:background .18s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt .ov10-sw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(21,22,28,.25);transition:transform .18s cubic-bezier(.3,1.3,.5,1)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt[aria-checked="true"] .ov10-sw{background:#5B4BC4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt[aria-checked="true"] .ov10-sw::after{transform:translateX(14px)}
+@media (max-width:640px){
+  html[data-vf10] .ov10-goose{--gp:2px;right:18px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose .ov10-land .ov10-slot{margin-top:80px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose.conv .ov10-th{padding-bottom:70px}
+}
+@keyframes ov10gHop{0%{transform:scale(1.06,.9)}30%{transform:translateY(-16px) scale(.96,1.06)}60%{transform:scale(1.08,.9)}80%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes ov10gLand{0%{transform:scale(1.14,.8)}55%{transform:scale(.95,1.06)}100%{transform:none}}
+@keyframes ov10gBob{50%{transform:translateY(calc(-1 * var(--gp)))}}
+@keyframes ov10gTilt{0%,100%{transform:rotate(0)}15%,80%{transform:rotate(-9deg)}}
+@keyframes ov10gDot{0%{opacity:.18}34%{opacity:1}67%,100%{opacity:.18}}
 /* ov10 motion block: every animation on the AI page, only without reduced motion, and heavy enough to outrank the theme rule that freezes animations once the app is ready */
 @media (prefers-reduced-motion:no-preference){
   html[data-vf10]:not(#a):not(#b) .ov10-glyph i{animation:ov10turn 6s linear infinite !important}
@@ -6794,6 +6828,11 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm{animation:ov10pop .18s cubic-bezier(.2,.7,.2,1) both !important}
   html[data-vf10]:not(#a):not(#b) .ov10-back{animation:ov10up .35s cubic-bezier(.2,.7,.2,1) both !important}
   html[data-vf10]:not(#a):not(#b) .ov10-flash{animation:ov10flash 1.8s ease-out !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.hop{animation:ov10gHop .56s cubic-bezier(.3,.6,.4,1) !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.land{animation:ov10gLand .42s cubic-bezier(.3,1.4,.5,1) !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.bob{animation:ov10gBob .18s ease-out !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.tilt{animation:ov10gTilt 1.5s ease-in-out !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .gq.dots .gd{animation:ov10gDot 1.1s linear infinite !important;animation-delay:calc(var(--i) * .22s) !important}
 }
 @media (prefers-reduced-motion:reduce){
   html[data-vf10] :is(.ov10-glyph i,.ov10-sky i,.ov10-orb,.ov10-sp .ov10-orb,.ov10-line,.ov10-line::after,.ov10-pop,.ov10-hi,.ov10-sub,.ov10-sugg button,.ov10-rec,.ov10-step i b,.ov10-step .ov10-stt,.ov10-ctxm,.ov10-back,.ov10-flash){animation:none !important}
@@ -13289,6 +13328,189 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     $("#app").appendChild(BP);
     var BACKQ = null;
 
+    // ---------- The goose: a pixel character standing on the question box ----------
+    // Drawn in code (one SVG path per colour, no image), in the style of the reference pin. It idles (blinks, looks round,
+    // wags its tail, turns its back, waddles, flaps), watches you type, thinks while an answer is made, hops when one lands,
+    // shrugs at a question it can't match, and honks when tapped. Drag it anywhere: let go above its spot and a parachute
+    // brings it back down; let go below and it flaps back up. The title menu (Answers from) has a switch to turn it off.
+    var GKEY = "cip-ov10goose", GON = (function () { try { return localStorage.getItem(GKEY) !== "0"; } catch (e) { return true; } })();
+    var GPAL = { k: "#18181C", e: "#18181C", w: "#FFFFFF", g: "#D5D9E2", o: "#F7AE1F", f: "#F29A1A", r: "#F2561D", b: "#2F8EF2", n: "#13508E" };
+    var GRAW = {"stand": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "blink": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwkkwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "up": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "tail": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk......kk..|...kwwwwwwwwkk...kwk..|..kwwwwwwwwwwwkkkwwk..|.kwwwwwwwwwwwwwkgwwk..|kwwwwwwwwwwwwwwwkgwk..|kwwwwwwwwwwwwwwwwkgk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "step1": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "step2": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok...koook......|....koook..kkkkk......", "wings": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "dangle": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok....kok.......|....koook..koook......", "back": "......kkkkk...........|.....kwwwwrk..........|....kwwwwwrrk.........|....knnnnnbbk.........|...knnnnnnnnnk........|...kkkkkkkkkkk........|.....kgwwwwgk.........|.....kwwwwwwk.........|.....kwwwwwwk.........|......kwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwwk..........|....kkwwwwwwk.........|..kkwwwwwwwwwkk.......|.kwkwwwwwwwwwwwk......|kwwkwwwwwwwwwwkwk.....|kwwkwwwkkkkwwwkwwk....|kwwkwwkwwwwkwwkwwk....|kwwkwwwwwwwwwwkwwk....|kwwwkwwwwwwwwkwwwk....|.kggwwwwwwwwwwwggk....|..kggwwwwwwwwwggk.....|...kkkggggggggkk......|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "upstep": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "kick": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......"};
+    var gPaths = function (rows) { // run-length paths, one per colour
+      var by = {}; rows.forEach(function (r, y) { var x = 0; while (x < r.length) { var c = r.charAt(x); if (c === ".") { x++; continue; } var x0 = x; while (x < r.length && r.charAt(x) === c) x++; (by[c] = by[c] || []).push("M" + x0 + " " + y + "h" + (x - x0) + "v1h-" + (x - x0) + "z"); } });
+      return Object.keys(by).map(function (c) { return '<path fill="' + (GPAL[c] || c) + '" d="' + by[c].join("") + '"/>'; }).join("");
+    };
+    var GPOSE = {}; Object.keys(GRAW).forEach(function (k) { GPOSE[k] = gPaths(GRAW[k].split("|")); });
+    var gIcon = function () { return '<svg viewBox="0 0 22 29" width="17" height="22" shape-rendering="crispEdges" aria-hidden="true">' + GPOSE.stand + "</svg>"; };
+    // The parachute: a striped canopy in the cap's colours, its lines running to the goose's shoulders (behind the goose)
+    var GCHUTE = (function () {
+      var hw = function (y) { return y < 0 || y > 10 ? -1 : Math.round(15 * Math.sqrt(1 - Math.pow((10 - y) / 11, 2))); }, inside = function (x, y) { return Math.abs(x - 14.5) < hw(y); };
+      var rows = [], C = ["r", "w", "b", "w", "r"];
+      for (var y = 0; y < 11; y++) { var row = ""; for (var x = 0; x < 30; x++) row += !inside(x, y) ? "." : y === 10 || !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) ? "k" : C[Math.floor(x / 6)]; rows.push(row); }
+      var ln = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; };
+      return '<g stroke="#4A4F63" stroke-width=".45" shape-rendering="geometricPrecision">' + ln(1.5, 11, 7, 35) + ln(9, 11, 9.5, 35) + ln(20, 11, 18.5, 35) + ln(28.5, 11, 20, 35) + "</g>" + gPaths(rows);
+    })();
+    // A pixel speech bubble: HONK!, ? or thinking dots
+    var GFONT = { H: "k.k|k.k|kkk|k.k|k.k", O: ".k.|k.k|k.k|k.k|.k.", N: "k..k|kk.k|k.kk|k..k|k..k", K: "k..k|k.k.|kk..|k.k.|k..k", "!": "k|k|k|.|k", "?": "kk.|..k|.k.|...|.k.", " ": ".|.|.|.|." };
+    function gBubble(text) {
+      var dots = text === "…", gl = dots ? [] : text.split("").map(function (c) { return (GFONT[c] || GFONT[" "]).split("|"); });
+      var tw = dots ? 7 : gl.reduce(function (a, g) { return a + g[0].length + 1; }, -1), W = tw + 6, H = 11, rows = [], pad = function (r) { return r + new Array(W - r.length + 1).join("."); };
+      for (var y = 0; y < H; y++) { var r = ""; for (var x = 0; x < W; x++) { var ex = x === 0 || x === W - 1, ey = y === 0 || y === H - 1; r += ex && ey ? "." : ex || ey ? (y === H - 1 && x === 4 ? "w" : "k") : "w"; } rows.push(r); }
+      rows.push(pad("...kwk")); rows.push(pad("....k")); // the tail, over the goose's head
+      var ink = "", px = function (x, y, cls) { return "<rect" + (cls || "") + ' x="' + x + '" y="' + y + '" width="1" height="1" fill="#18181C"/>'; };
+      if (dots) ink = [0, 1, 2].map(function (i) { return px(3 + i * 3, 5, ' class="gd" style="--i:' + i + '"'); }).join("");
+      else { var cx = 3; gl.forEach(function (g) { g.forEach(function (row, yy) { for (var xx = 0; xx < row.length; xx++) if (row.charAt(xx) === "k") ink += px(cx + xx, 3 + yy); }); cx += g[0].length + 1; }); }
+      return '<svg viewBox="0 0 ' + W + " " + (H + 2) + '" shape-rendering="crispEdges" style="width:calc(' + W + " * var(--gp));height:calc(" + (H + 2) + ' * var(--gp))">' + gPaths(rows) + ink + "</svg>";
+    }
+    var GZ = document.createElement("div"); GZ.className = "ov10-goose"; GZ.setAttribute("aria-hidden", "true"); GZ.title = "Drag me, or tap to say hello";
+    GZ.innerHTML = '<span class="gsh"></span><div class="gr"><svg class="gc" viewBox="0 0 30 35" shape-rendering="crispEdges">' + GCHUTE + '</svg><div class="ga"><svg class="gs" viewBox="0 0 22 29" shape-rendering="crispEdges"></svg></div></div><div class="gq"></div>';
+    var GR = $(".gr", GZ), GA = $(".ga", GZ), GSV = $(".gs", GZ), GQ = $(".gq", GZ);
+    var G = { st: "home", face: 1, pose: "", mood: "", x: 0, y: 0, rot: 0, t: {}, typed: 0 };
+    var gp = function () { return GZ.offsetWidth / 22 || 2.5; };
+    var gLive = function () { return GON && GZ.isConnected && onAsk(); };
+    function gPose(p) { if (G.pose !== p && GPOSE[p]) { G.pose = p; GSV.innerHTML = GPOSE[p]; } }
+    function gFace(f) { G.face = f; GSV.classList.toggle("r", f < 0); gBubblePlace(); }
+    function gClear(k) { clearTimeout(G.t[k]); clearInterval(G.t[k]); }
+    function gLater(k, ms, fn) { gClear(k); G.t[k] = setTimeout(fn, ms); }
+    function gSeq(frames, ms, done) { var i = 0; gClear("seq"); (function step() { if (i >= frames.length) { if (done) done(); return; } gPose(frames[i++]); G.t.seq = setTimeout(step, ms); })(); }
+    function gPlay(cls, ms) { GA.classList.remove(cls); void GA.offsetWidth; GA.classList.add(cls); gLater("p" + cls, ms, function () { GA.classList.remove(cls); }); }
+    function gBubblePlace() { GQ.style.left = "calc(" + ((G.face > 0 ? 8.5 : 13.5) - 4.5) + " * var(--gp))"; }
+    function gSay(text, ms) {
+      gClear("say"); GQ.innerHTML = gBubble(text); GQ.classList.toggle("dots", text === "…"); gBubblePlace();
+      GQ.classList.remove("on"); void GQ.offsetWidth; GQ.classList.add("on");
+      if (ms) G.t.say = setTimeout(gHush, ms);
+    }
+    function gHush() { gClear("say"); GQ.classList.remove("on"); }
+    // Idle: something small every few seconds, and a blink of its own
+    function gIdle() {
+      gLater("idle", 2400 + Math.random() * 2600, function () {
+        if (gLive() && G.st === "home" && !G.mood && Date.now() - G.typed > 1500 && !REDUCED) {
+          var r = Math.random();
+          if (r < .22) { gFace(-G.face); gLater("look", 1400 + Math.random() * 1600, function () { if (G.st === "home" && !G.mood) gFace(1); }); }
+          else if (r < .38) gSeq(["tail", "stand", "tail", "stand"], 130);
+          else if (r < .52) { gSeq(["back"], 1300, function () { gPose("stand"); }); }
+          else if (r < .7) gWaddle();
+          else if (r < .84) gSeq(["wings", "stand", "wings", "stand"], 120);
+          else gSeq(["blink", "stand"], 140);
+        }
+        gIdle();
+      });
+    }
+    function gBlink() { gLater("blink", 2600 + Math.random() * 2800, function () { if (gLive() && G.st === "home" && G.pose === "stand") gSeq(["blink", "stand"], 130); gBlink(); }); }
+    function gWaddle() { // a few steps along the box's edge and back
+      var dir = Math.random() < .5 ? 1 : -1, n = 0; gFace(dir);
+      GA.style.setProperty("--wx", (dir > 0 ? -14 : 14) + "px"); GA.classList.add("wad");
+      gClear("walk"); G.t.walk = setInterval(function () {
+        n++; gPose(n % 2 ? "step1" : "step2");
+        if (n === 6) { gFace(-dir); GA.style.setProperty("--wx", "0px"); }
+        if (n >= 12) { gClear("walk"); gPose("stand"); gFace(1); }
+      }, 110);
+    }
+    function gStill() { ["seq", "walk", "look", "tap"].forEach(gClear); GA.style.setProperty("--wx", "0px"); }
+    // The conversation: watch the typing, think while it works, react to the answer
+    function gWatch() { if (!gLive() || G.st !== "home" || G.mood) return; G.typed = Date.now(); gStill(); gFace(1); gPose("stand"); gPlay("bob", 180); }
+    function gThink(on) {
+      if (!GZ || !gLive() || G.st !== "home") { G.mood = on ? "think" : ""; return; }
+      gStill();
+      if (on) { G.mood = "think"; gFace(1); gPose("up"); gSay("…"); if (!REDUCED) { var n = 0; G.t.tap = setInterval(function () { gPose(++n % 2 ? "upstep" : "up"); }, 320); } }
+      else { G.mood = ""; gHush(); gPose("stand"); }
+    }
+    function gAfter(t) {
+      if (!gLive() || G.st !== "home") return;
+      var lost = t.sum === HELP || (!t.specs.length && !t.action);
+      gStill(); G.typed = Date.now(); gFace(1); gPose("stand");
+      if (lost) { gSay("?", 1600); gPlay("tilt", 1500); }
+      else if (!REDUCED) { gPlay("hop", 560); gSeq(["wings", "stand", "wings", "stand"], 110); }
+    }
+    function gHonk() { gStill(); G.typed = Date.now(); gFace(1); gPose("stand"); gSay("HONK!", 1200); if (!REDUCED) { gPlay("hop", 560); gSeq(["wings", "stand", "wings", "stand"], 110); } }
+    // Dragging, and the way home
+    var gdrag = null, graf = 0;
+    function gHomeAt() { var r = CMP.getBoundingClientRect(), P = gp(); return { x: r.right - 26 - 22 * P, y: r.top + 3 - 29 * P }; }
+    function gRender() { GZ.style.transform = "translate(" + G.x.toFixed(1) + "px," + G.y.toFixed(1) + "px)"; GR.style.transform = "rotate(" + G.rot.toFixed(2) + "deg)"; }
+    function gLift(e) {
+      var r = GZ.getBoundingClientRect(); gStill(); gHush(); gClear("tap"); G.mood = "";
+      G.x = r.left; G.y = r.top; G.rot = 0; G.st = "drag";
+      GR.style.transformOrigin = (gdrag.ox) + "px " + Math.max(0, gdrag.oy) + "px";
+      GZ.classList.add("fly"); GZ.classList.remove("chute"); document.body.appendChild(GZ); gRender();
+      gPose("dangle"); gSay("!", 700);
+      G.t.kick = setInterval(function () { gPose(G.pose === "dangle" ? "kick" : "dangle"); }, 150);
+      gLoop();
+    }
+    function gLoop() { if (graf) return; var last = performance.now(); graf = requestAnimationFrame(function tick(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; if (gStep(dt, now) !== false) graf = requestAnimationFrame(tick); else graf = 0; }); }
+    function gStep(dt, now) {
+      if (!onAsk() && G.st !== "home") { gLand(true); return false; }
+      if (G.st === "drag") { var target = Math.max(-28, Math.min(28, -gdrag.vx * .03)); G.rot += (target - G.rot) * Math.min(1, dt * 12); gdrag.vx *= Math.pow(.02, dt); gRender(); return true; }
+      if (G.st === "chute" || G.st === "flap" || G.st === "hopb") {
+        var m = G.m, h = gHomeAt(), p = Math.min(1, (now - m.t0) / m.T), e;
+        if (G.st === "chute") {
+          var ta = (now - m.t0) / 1000;
+          if (ta < .24) { G.y = m.y0 + 420 * ta * ta; G.rot *= .9; gRender(); return true; } // a short drop before the canopy opens
+          if (!m.t1) { m.t1 = now; m.x1 = G.x; m.y1 = G.y; }
+          p = Math.min(1, (now - m.t1) / m.T); e = 1 - Math.pow(1 - p, 1.5);
+          var sway = Math.sin((now - m.t1) / 1000 * 2.6) * (1 - p * .85);
+          G.x = m.x1 + (h.x - m.x1) * e + sway * 14 * (1 - p); G.y = m.y1 + (h.y - m.y1) * e; G.rot = sway * 9;
+        } else {
+          e = 1 - Math.pow(1 - p, 3);
+          G.x = m.x0 + (h.x - m.x0) * e; G.y = m.y0 + (h.y - m.y0) * e - Math.sin(Math.PI * p) * (G.st === "hopb" ? 26 : 40); G.rot = (1 - p) * (h.x < m.x0 ? -8 : 8);
+        }
+        gRender();
+        if (p >= 1) { gLand(false); return false; }
+        return true;
+      }
+      return false;
+    }
+    function gDrop() {
+      gClear("kick"); var h = gHomeAt(), dy = G.y - h.y, dx = G.x - h.x;
+      if (REDUCED) { gLand(true); return; }
+      G.m = { x0: G.x, y0: G.y, t0: performance.now() };
+      GR.style.transformOrigin = "50% calc(-19 * var(--gp))";
+      if (dy < -40) { // above its spot: a parachute
+        G.st = "chute"; G.m.T = Math.max(1300, Math.min(3400, -dy / 170 * 1000)); gPose("dangle");
+        gLater("open", 200, function () { if (G.st === "chute") { GZ.classList.add("chute"); gPose("up"); } });
+      } else if (Math.abs(dy) > 40 || Math.abs(dx) > 70) { // below or far to the side: flap back
+        G.st = "flap"; G.m.T = Math.max(450, Math.min(1100, Math.hypot(dx, dy) / 420 * 1000)); GR.style.transformOrigin = "50% 50%";
+        G.t.kick = setInterval(function () { gPose(G.pose === "wings" ? "dangle" : "wings"); }, 90);
+      } else { G.st = "hopb"; G.m.T = 380; GR.style.transformOrigin = "50% 100%"; gPose("step1"); }
+      gLoop();
+    }
+    function gLand(now) {
+      gClear("kick"); gClear("open"); if (graf) { cancelAnimationFrame(graf); graf = 0; }
+      var chute = GZ.classList.contains("chute");
+      G.st = "home"; G.rot = 0; GZ.classList.remove("fly", "chute"); GZ.style.transform = ""; GR.style.transform = ""; GR.style.transformOrigin = "";
+      if (GON) CMP.appendChild(GZ); else GZ.remove();
+      gPose("stand"); gFace(1);
+      if (!now && !REDUCED) { gPlay("land", 420); if (chute) gSay("!", 600); }
+      if (G.mood === "think") gThink(true);
+    }
+    GZ.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || gdrag) return; e.preventDefault();
+      var r = GZ.getBoundingClientRect();
+      if (G.st !== "home" && G.st !== "drag") { gClear("open"); if (graf) { cancelAnimationFrame(graf); graf = 0; } gClear("kick"); GZ.classList.remove("chute"); } // caught in mid-air
+      gdrag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: G.st !== "home", lx: e.clientX, lt: performance.now(), vx: 0 };
+      if (gdrag.moved) gLift(e);
+      window.addEventListener("pointermove", gMove); window.addEventListener("pointerup", gUp); window.addEventListener("pointercancel", gUp);
+    });
+    function gMove(e) {
+      if (!gdrag || e.pointerId !== gdrag.id) return;
+      if (!gdrag.moved && Math.hypot(e.clientX - gdrag.sx, e.clientY - gdrag.sy) < 5) return;
+      if (!gdrag.moved) { gdrag.moved = true; gLift(e); }
+      var now = performance.now(), dt = Math.max(8, now - gdrag.lt), P = gp();
+      gdrag.vx = gdrag.vx * .5 + (e.clientX - gdrag.lx) / dt * 1000 * .5; gdrag.lx = e.clientX; gdrag.lt = now;
+      G.x = Math.max(-11 * P, Math.min(innerWidth - 11 * P, e.clientX - gdrag.ox)); G.y = Math.max(0, Math.min(innerHeight - 29 * P, e.clientY - gdrag.oy));
+    }
+    function gUp(e) {
+      if (!gdrag || e.pointerId !== gdrag.id) return;
+      window.removeEventListener("pointermove", gMove); window.removeEventListener("pointerup", gUp); window.removeEventListener("pointercancel", gUp);
+      var moved = gdrag.moved; gdrag = null;
+      if (moved) gDrop(); else if (e.type === "pointerup" && G.st === "home" && !G.mood) gHonk();
+    }
+    function gApply() {
+      PG.classList.toggle("goose", GON);
+      if (GON) { if (!GZ.isConnected) CMP.appendChild(GZ); gPose("stand"); gFace(1); gIdle(); gBlink(); }
+      else { if (G.st !== "home") gLand(true); GZ.remove(); Object.keys(G.t).forEach(gClear); gHush(); }
+    }
+    gApply();
+
     // ---------- Claude or offline ----------
     var PREF = (function () { try { return localStorage.getItem("cip-ov10use") || ""; } catch (e) { return ""; } })();
     var useC = function () { return OV10.mode === "claude" && PREF !== "offline"; };
@@ -13298,11 +13520,12 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       PG.setAttribute("data-mode", m === "checking" ? "checking" : useC() ? "claude" : "offline");
       var opt = function (k, ic, b, s, on, dis) { return '<button type="button" class="ov10-opt" data-ov10-use="' + k + '" aria-pressed="' + on + '"' + (dis ? " disabled" : "") + '><span class="ic">' + ic + '</span><span class="tx"><b>' + b + "</b><small>" + s + "</small></span>" + (on ? IOK : "") + "</button>"; };
       MM.innerHTML = '<h3>Answers from</h3>' + opt("claude", SPKG(18), "Claude", m === "claude" ? "Picks the charts and writes the answer. Every figure is checked." : m === "checking" ? "Connecting…" : "Not available here. Open the prototype in Claude to use it.", useC(), m !== "claude") +
-        opt("offline", ICH, "Offline", "Instant answers by phrase matching. Same cards, no AI.", !useC(), false);
+        opt("offline", ICH, "Offline", "Instant answers by phrase matching. Same cards, no AI.", !useC(), false) +
+        '<h3 class="ov10-h2">Character</h3><button type="button" class="ov10-opt" data-ov10-goose role="switch" aria-checked="' + GON + '"><span class="ic">' + gIcon() + '</span><span class="tx"><b>Goose on the question box</b><small>Reacts as you ask. Drag it anywhere and it parachutes back.</small></span><span class="ov10-sw" aria-hidden="true"></span></button>';
     }
     function live(t) { var l = $("#ov10live", V); l.textContent = ""; setTimeout(function () { l.textContent = "Answer: " + (t.sum || "") + (t.specs.length ? " " + t.specs.length + " chart" + (t.specs.length > 1 ? "s" : "") + " shown." : ""); }, 60); }
     function sendState() { var b = !!OV10.busy; SEND.innerHTML = b ? ISTOP : ISEND; SEND.setAttribute("aria-label", b ? "Stop" : "Ask"); SEND.classList.toggle("stop", b); SEND.classList.toggle("on", !b && !!Q.value.trim()); }
-    function busy(on) { PG.classList.toggle("busy", !!on); sendState(); orbs(); }
+    function busy(on) { PG.classList.toggle("busy", !!on); sendState(); orbs(); gThink(!!on); }
 
     // ---------- the view questions use (the Overview's own filters) ----------
     var RS = { "30D": "30 days", "90D": "90 days", "12M": "12 months" };
@@ -13556,7 +13779,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       });
     }
     // Every answer ends here: the turn stops running, is patched in place, remembered and announced.
-    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var cur = TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]'); if (cur && OV10.turns.indexOf(t) >= 0) paintTurn(cur, t); save(); live(t); head(); return cur || el; }
+    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var cur = TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]'); if (cur && OV10.turns.indexOf(t) >= 0) paintTurn(cur, t); save(); live(t); head(); gAfter(t); return cur || el; }
 
     // ---------- remember: the open conversation for this tab, every conversation on this device ----------
     try {
@@ -13614,7 +13837,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
 
     // ---------- events ----------
     document.addEventListener("click", function (e) {
-      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx],[data-ov10-pop],[data-ov10-use],[data-ov10-open],[data-ov10-wipe],[data-ov10-steps],[data-ov10-leave],[data-ov10-person]");
+      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx],[data-ov10-pop],[data-ov10-use],[data-ov10-open],[data-ov10-wipe],[data-ov10-steps],[data-ov10-leave],[data-ov10-person],[data-ov10-goose]");
       var inPop = e.target.closest && e.target.closest(".ov10-pop,[data-ov10-pop]");
       if (!CTXM.hidden && !(e.target.closest && e.target.closest(".ov10-ctxm,[data-ov10-ctx]"))) ctxMenu(false);
       if (!inPop && (!MM.hidden || !HM.hidden || !IM.hidden)) pop(null);
@@ -13625,6 +13848,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       else if (x.hasAttribute("data-ov10-ctx")) ctxMenu(CTXM.hidden);
       else if (x.hasAttribute("data-ov10-set")) { var kv = x.getAttribute("data-ov10-set").split(":"); OV8[kv[0]] = kv[1]; ov8save(); ctxPaint(); ctxPlace(); var nf = CTXM.querySelector('[data-ov10-set="' + kv[0] + ":" + kv[1] + '"]'); if (nf) nf.focus(); }
       else if (x.hasAttribute("data-ov10-pop")) { var k = x.getAttribute("data-ov10-pop"), el = k === "mode" ? MM : k === "hist" ? HM : IM; pop(el.hidden ? k : null); }
+      else if (x.hasAttribute("data-ov10-goose")) { GON = !GON; try { localStorage.setItem(GKEY, GON ? "1" : "0"); } catch (e4) {} gApply(); mode(); var f3 = $("[data-ov10-goose]", MM); if (f3) f3.focus(); }
       else if (x.hasAttribute("data-ov10-use")) { PREF = x.getAttribute("data-ov10-use") === "offline" ? "offline" : ""; try { localStorage.setItem("cip-ov10use", PREF); } catch (e2) {} mode(); var f2 = $('[data-ov10-use][aria-pressed="true"]', MM); if (f2) f2.focus(); }
       else if (x.hasAttribute("data-ov10-open")) { var oid = x.getAttribute("data-ov10-open"); pop(null); swap(PG.classList.contains("landing") ? landWords() : TH, function () { openConv(oid); }); }
       else if (x.hasAttribute("data-ov10-wipe")) { try { localStorage.removeItem(HK); } catch (e3) {} pop(null); if (OV10.busy) OV10.busy.abort(); swap(PG.classList.contains("landing") ? REC : TH, function () { fresh(); arrive(); }); }
@@ -13639,7 +13863,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     CTXM.addEventListener("change", function (e) { if (e.target.matches("[data-ov10-biz]")) { OV8.biz = e.target.value; ov8save(); ctxPaint(); var s = $("[data-ov10-biz]", CTXM); if (s) s.focus(); } });
     CMP.addEventListener("submit", function (e) { e.preventDefault(); if (OV10.busy) { OV10.busy.abort(); return; } ask(Q.value); });
     Q.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!OV10.busy) ask(Q.value); } });
-    Q.addEventListener("input", grow);
+    Q.addEventListener("input", grow); Q.addEventListener("input", gWatch);
     V.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       if (!CTXM.hidden) { e.preventDefault(); ctxMenu(false); $(".ov10-ctx", CMP).focus(); return; }
