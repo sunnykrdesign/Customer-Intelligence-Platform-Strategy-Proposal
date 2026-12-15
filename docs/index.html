@@ -13473,10 +13473,10 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
           var sway = Math.sin((now - m.t1) / 1000 * 2.6) * (1 - p * .85);
           G.x = m.x1 + (h.x - m.x1) * e + sway * 14 * (1 - p); G.y = m.y1 + (h.y - m.y1) * e; G.rot = sway * 9;
         } else {
-          if (G.st === "flap") { // a flight: one smooth curve home, the wings beating in a four-frame cycle that the body rides
+          if (G.st === "flap") { // a flight: one smooth curve home, the wings beating up and down, and the body riding each beat
             e = (1 - Math.cos(Math.PI * p)) / 2;
             var ph = (now - m.t0) / 1000 * 4.6, cyc = ph % 1, glide = p > .88;
-            gPose(glide ? "flyup" : cyc < .25 ? "flyup" : cyc < .5 ? "flymid" : cyc < .75 ? "flydn" : "flymid");
+            gPose(glide || cyc < .5 ? "flyup" : "flydn"); // the two frames as supplied: wing up, wing down
             var bob = glide ? 0 : -Math.cos(ph * 2 * Math.PI) * 2.2 * Math.sin(Math.PI * Math.min(1, p / .88));
             G.x = m.x0 + (h.x - m.x0) * e; G.y = m.y0 + (h.y - m.y0) * e - Math.sin(Math.PI * p) * m.lift + bob;
             G.rot = (h.x < m.x0 ? -1 : 1) * 6 * Math.sin(Math.PI * p) + m.r0 * Math.pow(Math.max(0, 1 - p * 5), 2);
