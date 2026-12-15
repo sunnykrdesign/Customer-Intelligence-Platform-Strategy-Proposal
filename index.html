@@ -11,7 +11,7 @@
 <script>/* V8 · Focus: V6 locked to one view (the settings below), Review panel with the version switch only */(function(){try{var s=location.search,m=/[?&]ver=(\d+)/.exec(s),vm=/[?&]v=(\d)/.exec(s);
 if(m&&(m[1]==='8'||m[1]==='9'||m[1]==='10')){localStorage.setItem('cip-v8',m[1]==='8'?'1':m[1]);localStorage.setItem('cip-version','8');}else if(m||vm){localStorage.removeItem('cip-v8');}
 var fv=localStorage.getItem('cip-v8');if((fv!=='1'&&fv!=='9'&&fv!=='10')||localStorage.getItem('cip-version')!=='8')return;
-document.documentElement.setAttribute('data-vfocus','');if(fv==='9'||fv==='10')document.documentElement.setAttribute('data-vf9','');if(fv==='10')document.documentElement.setAttribute('data-vf10',''); /* V10: V9 plus Ask Intelligence on the Overview */ /* V9: a copy of V8 where the final data goes; V8 stays as it is */
+document.documentElement.setAttribute('data-vfocus','');if(fv==='9'||fv==='10')document.documentElement.setAttribute('data-vf9','');if(fv==='10')document.documentElement.setAttribute('data-vf10',''); /* V10: V9 plus Ask the data on the Overview */ /* V9: a copy of V8 where the final data goes; V8 stays as it is */
 var u=new URLSearchParams(s),P={preview:'1',card:'top',tabs:'top',bar:'high',pin:'0',nav:'overview,people,lookup,identity',lay5:'fold',life:'strip',tr:'focus',glow:'0',sb:'ink',auth:'off',si:'circle',pl:'ccink'};
 for(var k in P)u.set(k,P[k]);u.delete('ver');u.delete('v');if(m&&!u.get('p'))u.set('p','dindayal');
 history.replaceState(null,'',location.pathname+'?'+u.toString()+(m?(location.hash||(m[1]==='10'?'#/overview':'#/lookup')):location.hash));}catch(e){}})();</script>
@@ -6437,7 +6437,7 @@ html[data-vf9] #app .ov8 .ov9-pm button{min-width:0;padding:0 2px !important;bor
 html[data-vf9] #app .ov8 .ov8-card.fill .ov8-mo{max-height:none !important}
 </style>
 <style id="ov10">
-/* V10 · Ask Intelligence: an AI section of its own (#/ask). One calm white surface: a header, the conversation and a docked question box, plus the way back from a chart on the Overview. Only under html[data-vf10]. */
+/* V10 · Ask the data: an AI section of its own (#/ask). One calm white surface: a header, the conversation and a docked question box, plus the way back from a chart on the Overview. Only under html[data-vf10]. */
 html[data-vf10] .ov10-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @property --ov10a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes ov10turn{to{--ov10a:360deg}}
@@ -6778,6 +6778,41 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
   html[data-vf10]:has(.ov10-view:not([hidden])) .review{bottom:200px}
   html[data-vf10] .ov10-back{bottom:96px}
 }
+/* The goose: a pixel character on the question box. Scoped by html[data-vf10] alone, because it leaves #app while it's dragged. */
+html[data-vf10] .ov10-goose{--gp:1.75px;position:absolute;right:26px;bottom:calc(100% - 3px);z-index:3;width:calc(22 * var(--gp));height:calc(29 * var(--gp));touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html[data-vf10] .ov10-goose.fly{position:fixed;left:0;top:0;right:auto;bottom:auto;z-index:900;cursor:grabbing;will-change:transform}
+html[data-vf10] .ov10-goose :is(.gr,.ga){position:absolute;inset:0}
+html[data-vf10] .ov10-goose .ga{transform-origin:50% 100%}
+html[data-vf10] .ov10-goose svg{position:absolute;display:block;overflow:visible;max-width:none}
+html[data-vf10] .ov10-goose .gs{left:0;top:0;width:100%;height:100%}
+html[data-vf10] .ov10-goose .gs.r{transform:scaleX(-1)}
+html[data-vf10] .ov10-goose .gc{left:calc(-4 * var(--gp));top:calc(-19 * var(--gp));width:calc(30 * var(--gp));height:calc(35 * var(--gp));transform-origin:50% 100%;transform:scale(.15,0);opacity:0;transition:transform .34s cubic-bezier(.3,1.5,.5,1),opacity .16s}
+html[data-vf10] .ov10-goose.chute .gc{transform:none;opacity:1}
+html[data-vf10] .ov10-goose .gsh{position:absolute;left:calc(3 * var(--gp));right:calc(4 * var(--gp));bottom:-1px;height:3px;border-radius:50%;background:rgba(21,22,28,.13);filter:blur(1px)}
+html[data-vf10] .ov10-goose.fly .gsh{display:none}
+html[data-vf10] .ov10-pg.conv .ov10-goose::before{content:"";position:absolute;inset:-12px -13px -2px -14px;z-index:-1;border-radius:46%;background:radial-gradient(closest-side,#fff 58%,rgba(255,255,255,0));pointer-events:none}
+html[data-vf10] .ov10-goose .gq{position:absolute;bottom:calc(100% + 1px);pointer-events:none;opacity:0;transform:translateY(5px) scale(.7);transform-origin:20% 100%;transition:opacity .14s,transform .2s cubic-bezier(.3,1.5,.5,1)}
+html[data-vf10] .ov10-goose .gq{--gp:2px}
+html[data-vf10] .ov10-goose .gq svg{position:static}
+html[data-vf10] .ov10-goose::after{content:"";position:absolute;inset:-8px}
+html[data-vf10] .ov10-goose .gq.on{opacity:1;transform:none}
+html[data-vf10] .ov10-goose .ga.wad{transform:translateX(var(--wx,0px));transition:transform .66s linear}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose .ov10-land .ov10-slot{margin-top:74px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose.conv .ov10-th{padding-bottom:64px}
+html[data-vf10]:not(#a):not(#b) #app .ov10-pop h3.ov10-h2{margin-top:12px;padding-top:12px;border-top:1px solid #EEEEF4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt .ov10-sw{flex:none;align-self:center;position:relative;width:36px;height:22px;border-radius:999px;background:#D5D7E2;transition:background .18s}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt .ov10-sw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(21,22,28,.25);transition:transform .18s cubic-bezier(.3,1.3,.5,1)}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt[aria-checked="true"] .ov10-sw{background:#5B4BC4}
+html[data-vf10]:not(#a):not(#b) #app .ov10-opt[aria-checked="true"] .ov10-sw::after{transform:translateX(14px)}
+@media (max-width:640px){
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose .ov10-land .ov10-slot{margin-top:68px}
+  html[data-vf10]:not(#a):not(#b) #app .ov10-pg.goose.conv .ov10-th{padding-bottom:60px}
+}
+@keyframes ov10gHop{0%{transform:scale(1.06,.9)}30%{transform:translateY(-12px) scale(.96,1.06)}60%{transform:scale(1.08,.9)}80%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes ov10gLand{0%{transform:scale(1.14,.8)}55%{transform:scale(.95,1.06)}100%{transform:none}}
+@keyframes ov10gBob{50%{transform:translateY(calc(-1 * var(--gp)))}}
+@keyframes ov10gTilt{0%,100%{transform:rotate(0)}15%,80%{transform:rotate(-9deg)}}
+@keyframes ov10gDot{0%{opacity:.18}34%{opacity:1}67%,100%{opacity:.18}}
 /* ov10 motion block: every animation on the AI page, only without reduced motion, and heavy enough to outrank the theme rule that freezes animations once the app is ready */
 @media (prefers-reduced-motion:no-preference){
   html[data-vf10]:not(#a):not(#b) .ov10-glyph i{animation:ov10turn 6s linear infinite !important}
@@ -6794,6 +6829,11 @@ html[data-vf10]:has(.ov10-back:not([hidden])) .review{bottom:84px}
   html[data-vf10]:not(#a):not(#b) #app .ov10-ctxm{animation:ov10pop .18s cubic-bezier(.2,.7,.2,1) both !important}
   html[data-vf10]:not(#a):not(#b) .ov10-back{animation:ov10up .35s cubic-bezier(.2,.7,.2,1) both !important}
   html[data-vf10]:not(#a):not(#b) .ov10-flash{animation:ov10flash 1.8s ease-out !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.hop{animation:ov10gHop .56s cubic-bezier(.3,.6,.4,1) !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.land{animation:ov10gLand .42s cubic-bezier(.3,1.4,.5,1) !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.bob{animation:ov10gBob .18s ease-out !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .ga.tilt{animation:ov10gTilt 1.5s ease-in-out !important}
+  html[data-vf10]:not(#a):not(#b) .ov10-goose .gq.dots .gd{animation:ov10gDot 1.1s linear infinite !important;animation-delay:calc(var(--i) * .22s) !important}
 }
 @media (prefers-reduced-motion:reduce){
   html[data-vf10] :is(.ov10-glyph i,.ov10-sky i,.ov10-orb,.ov10-sp .ov10-orb,.ov10-line,.ov10-line::after,.ov10-pop,.ov10-hi,.ov10-sub,.ov10-sugg button,.ov10-rec,.ov10-step i b,.ov10-step .ov10-stt,.ov10-ctxm,.ov10-back,.ov10-flash){animation:none !important}
@@ -6847,32 +6887,6 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
 html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) .side .me .acts button{transition:background-color .15s ease,color .15s ease !important}
 html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) .side .me .acts button:hover svg{transform:translateX(1px);transition:transform .15s ease}
 @media (prefers-reduced-motion:reduce){html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) .side .me .id,html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) .side .me .id::after,html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) .side .me .av{transition:none !important}html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11) .side .me .id:active{transform:none}}
-</style>
-<style id="actclr8">
-/* V8–V10 · "All handled": a labelled pill like its neighbours, tick centred (it was a bare, off-centre tick) */
-html[data-vfocus]:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11) #lookupResult .v5ctas .v5actw > .v5sbtn.act.clear{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;width:auto !important;min-width:0 !important;padding:0 12px 0 10px !important;font-size:12px !important;font-weight:500 !important;color:#1F7A4D !important;background:#fff !important;border:1px solid rgba(255,255,255,.35) !important;border-radius:999px !important;margin-right:0 !important;line-height:1 !important}
-html[data-vfocus]:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11) #lookupResult .v5ctas .v5actw > .v5sbtn.act.clear svg{width:14px !important;height:14px !important;flex:0 0 14px;color:#1F9D61 !important;margin:0 !important}
-html[data-vfocus]:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11) #lookupResult .v5ctas .v5actw > .v5sbtn.act.clear:hover{background:#F3FBF6 !important;color:#176640 !important}
-@media (max-width:820px){
-html[data-vfocus]:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11) #lookupResult .v5ctas .v5actw > .v5sbtn.act.clear{width:44px !important;height:44px !important;padding:0 !important;font-size:0 !important;gap:0 !important;border:1px solid #E2E3EA !important;background:#fff !important}
-html[data-vfocus]:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11) #lookupResult .v5ctas .v5actw > .v5sbtn.act.clear svg{width:18px !important;height:18px !important;flex-basis:18px}
-}
-</style>
-<style id="ans10">
-/* V10 · Ask Intelligence answers (option 1): the answer text steps down, chart titles lead, lighter tiles and bars */
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub p.ov10-sum{font-size:14.5px !important;line-height:1.6 !important;color:#4A4F63 !important;max-width:860px}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-sum mark{color:#15161C !important;font-weight:600 !important;background:none !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-ch h3{font-size:15px !important;font-weight:600 !important;color:#15161C !important;letter-spacing:-.005em}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-sub{font-size:12px !important;color:#6B7083 !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-sm{padding:12px 14px !important;border-radius:12px !important;gap:2px !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-sm .l{font-size:12px !important;font-weight:400 !important;color:#6B7083 !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-sm b{font-size:22px !important;font-weight:650 !important;letter-spacing:-.02em !important;line-height:1.2 !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-sm .f{font-size:11.5px !important;color:#6B7083 !important;line-height:1.35 !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-mini{font-size:11px !important;font-weight:600 !important;letter-spacing:.05em !important;text-transform:uppercase !important;color:#9A9DAD !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-hl{font-size:13px !important;font-weight:400 !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-hl small{font-size:13px !important;color:#6B7083 !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-hv{font-size:13px !important;font-weight:600 !important}
-html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) #app .ov10-bub .ov10-c .ov8-ht{height:6px !important}
 </style>
 </head>
 <body>
@@ -7520,7 +7534,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   <button type="button" class="rv-x" id="rvClose" aria-label="Close review panel"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
   <div class="rv-panel" id="rvPanel" role="dialog" aria-label="Review controls" tabindex="-1" hidden>
     <div class="rv-head"><b>Review</b><span>For design review, not part of the product</span></div>
-    <div class="rv-sec"><span class="rv-k">Design version</span><div class="rv-seg" id="vswitch" role="group" aria-label="Design version"><button type="button" data-v="3" aria-pressed="false" title="V1 · Classic">V1</button><button type="button" data-v="4" aria-pressed="false" title="V2 · Learner 360">V2</button><button type="button" data-v="6" aria-pressed="false" title="V3 · Master">V3</button><button type="button" data-v="7" aria-pressed="false" title="V4 · Crisp">V4</button><button type="button" data-v="9" aria-pressed="false" title="V5 · Learner 360 data">V5</button><button type="button" data-v="8" aria-pressed="false" title="V6 · Polished">V6</button><button type="button" data-v="5" aria-pressed="false" title="V7 · Atmosphere">V7</button><button type="button" data-v="8f" aria-pressed="false" title="V8 · Focus">V8</button><button type="button" data-v="9f" aria-pressed="false" title="V9 · Final data">V9</button><button type="button" data-v="10f" aria-pressed="false" title="V10 · Ask Intelligence (latest)">V10</button></div><p class="rv-note" id="vNote"></p></div>
+    <div class="rv-sec"><span class="rv-k">Design version</span><div class="rv-seg" id="vswitch" role="group" aria-label="Design version"><button type="button" data-v="3" aria-pressed="false" title="V1 · Classic">V1</button><button type="button" data-v="4" aria-pressed="false" title="V2 · Learner 360">V2</button><button type="button" data-v="6" aria-pressed="false" title="V3 · Master">V3</button><button type="button" data-v="7" aria-pressed="false" title="V4 · Crisp">V4</button><button type="button" data-v="9" aria-pressed="false" title="V5 · Learner 360 data">V5</button><button type="button" data-v="8" aria-pressed="false" title="V6 · Polished">V6</button><button type="button" data-v="5" aria-pressed="false" title="V7 · Atmosphere">V7</button><button type="button" data-v="8f" aria-pressed="false" title="V8 · Focus">V8</button><button type="button" data-v="9f" aria-pressed="false" title="V9 · Final data">V9</button><button type="button" data-v="10f" aria-pressed="false" title="V10 · Ask the data (latest)">V10</button></div><p class="rv-note" id="vNote"></p></div>
     <div class="rv-sec"><span class="rv-k">Sign in</span><div class="rv-seg" id="rvAuth" role="group" aria-label="Sign in and team"><button type="button" data-auth="off">Skip</button><button type="button" data-auth="on">Show</button></div><p class="rv-note" id="rvAuthNote"></p></div>
     <div class="rv-sec rv-v6x"><span class="rv-k">Hero motion</span>
       <div class="rv-rows"><label class="rv-row"><span>Hero glow follows the cursor</span><input type="checkbox" class="switch rv-switch" id="rvGlow6" aria-label="Hero glow follows the cursor"></label></div>
@@ -7636,7 +7650,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   var TEAMS = {
-    central:    { label: "Central data team", desc: "Overview, person lookup and identity audits", routes: ["overview", "people", "lookup", "identity", "data"].concat(document.documentElement.hasAttribute("data-vf10") ? ["ask"] : []), home: "overview", bu: null }, // V10 adds the Ask Intelligence page
+    central:    { label: "Central data team", desc: "Overview, person lookup and identity audits", routes: ["overview", "people", "lookup", "identity", "data"].concat(document.documentElement.hasAttribute("data-vf10") ? ["ask"] : []), home: "overview", bu: null }, // V10 adds the Ask the data page
     internshala:{ label: "Internshala counseling", desc: "Look up learners during calls", routes: ["lookup"], home: "lookup", bu: "Internshala" },
     wp:         { label: "Working Professionals counseling", desc: "Look up learners during calls", routes: ["lookup"], home: "lookup", bu: "Working Professionals" },
     unacademy:  { label: "Unacademy counseling", desc: "Look up learners during calls", routes: ["lookup"], home: "lookup", bu: "Unacademy" }
@@ -7657,7 +7671,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   }
   var FOCUS8 = document.documentElement.hasAttribute("data-vfocus");
   var FOCUS9 = FOCUS8 && document.documentElement.hasAttribute("data-vf9"); // V9 · Final data: V8's view, kept separate so V8 stays as it is
-  var FOCUS10 = FOCUS9 && document.documentElement.hasAttribute("data-vf10"); // V10 · Ask Intelligence: V9 plus a generative answer panel on the Overview
+  var FOCUS10 = FOCUS9 && document.documentElement.hasAttribute("data-vf10"); // V10 · Ask the data: V9 plus a generative answer panel on the Overview
   var FV = FOCUS10 ? "10f" : FOCUS9 ? "9f" : "8f";
   var SOLO8 = false;
   if (FOCUS8) { try { if (Q.get("review") === "0") sessionStorage.setItem("cip-v8solo", "1"); SOLO8 = sessionStorage.getItem("cip-v8solo") === "1"; } catch (e) { SOLO8 = Q.get("review") === "0"; } }
@@ -7801,7 +7815,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   });
 
   /* ---------- App ---------- */
-  var titles = { overview: "Overview", people: "People", lookup: "Look up a person", identity: "Identity and audits", data: "Data dictionary", ask: "Ask Intelligence" };
+  var titles = { overview: "Overview", people: "People", lookup: "Look up a person", identity: "Identity and audits", data: "Data dictionary", ask: "Ask the data" };
   function renderApp() {
     var team = TEAMS[S.team];
     $("#meName").textContent = S.name;
@@ -10132,7 +10146,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     "6": ["V3", "Master", "Everything so far with less on screen: three Look up layouts, Find, a rebuilt Overview with richer charts, and a motion layer."],
     "9": ["V5", "Learner 360 data", "V4 Crisp, unchanged, with the PM's Learner 360 sample people: five profiles with every value's source and date added, their activity in the model's sub-sections, and their insights."],
     "8": ["V6", "Polished", "V5 taken to a finished level: the same product, structure and look, with refined spacing, hierarchy and states, and purposeful motion."],
-    "10f": ["V10", "Ask Intelligence", "The latest. V9 with an Ask Intelligence panel on the Overview: ask a question in plain words and get the answer as the dashboard's own charts, with the filters to match."],
+    "10f": ["V10", "Ask the data", "The latest. V9 with an Ask the data panel on the Overview: ask a question in plain words and get the answer as the dashboard's own charts, with the filters to match."],
     "9f": ["V9", "Final data", "A copy of V8, where the final data and its changes go, so V8 stays as it is."],
     "8f": ["V8", "Focus", "V6 fixed to one view for review: the folding Look up layout with the strip journey, tabs on top, the Ink sidebar and the Cover · Ink person card, opening on Din Dayal. No layout options to switch."],
     "5": ["V7", "Atmosphere", "V6's content in a new look: a soft gradient atmosphere, a sidebar that expands or collapses to a rail, coloured figure tiles, gradient charts and richer motion."],
@@ -11065,7 +11079,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     if (routes.indexOf("overview") >= 0) [["flow", "Flow"], ["stack", "Stack"], ["focus", "Focus"]].forEach(function (s) { it.push({ g: "Trends", t: "Show trends as " + s[1], s: s[0] === V6.style ? "Current" : "Overview", ic: IC6.chart, run: function () { V6.style = s[0]; if (location.hash !== "#/overview") location.hash = "#/overview"; else renderStudio6(true, true); requestAnimationFrame(slideAll); } }); });
     it.push({ g: "Actions", t: "Copy link to this view", s: "Opens without the Review panel", ic: IC6.link, run: function () { copy(viewLink(), $("#rvShareUrl"), "Link to this view copied"); } });
     it.push({ g: "Actions", t: "Share this dashboard", s: "Preview link", ic: IC6.link, run: function () { var b = $('.side [data-action="share"]'); if (b) b.click(); } });
-    if (FOCUS10 && ov10Open) it.unshift({ g: "Ask Intelligence", t: "Ask Intelligence", s: "Answers as this dashboard's charts", ic: IC6.chart, run: function () { ov10Open(); } }); // V10
+    if (FOCUS10 && ov10Open) it.unshift({ g: "Ask the data", t: "Ask the data", s: "Answers as this dashboard's charts", ic: IC6.chart, run: function () { ov10Open(); } }); // V10
     if (!SHARED) ["3", "4", "6", "7", "9", "8", "5"].forEach(function (v) { it.push({ g: "Design version", t: "Switch to " + vName(v) + (v === "5" ? " (latest)" : ""), s: curV() === v ? "Current" : "", ic: IC6.ver, run: function () { var b = $('#vswitch [data-v="' + v + '"]'); if (b) b.click(); } }); });
     return it;
   }
@@ -11074,7 +11088,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     PAL.items = palAll().filter(function (x) { return !q || (x.t + " " + x.s + " " + x.g).toLowerCase().indexOf(q) >= 0; });
     var raw = $("#v6palQ").value.trim(), tm = TEAMS[S.team] || TEAMS.central;
     if (raw.length >= 3 && tm.routes.indexOf("lookup") >= 0 && NAVHIDE.indexOf("lookup") < 0) PAL.items.unshift({ g: "Look up a caller", t: "Look up \u201c" + raw + "\u201d", s: "Phone or email", ic: IC6.find, run: function () { if (location.hash !== "#/lookup") location.hash = "#/lookup"; $("#lookup").value = raw; runLookup(raw); } });
-    if (FOCUS10 && ov10Open && /[a-z]{2,}\s+[a-z]{2,}/i.test(raw) && !/^ask( the( data)?| intelligence)?$/i.test(raw)) PAL.items.unshift({ g: "Ask Intelligence", t: "Ask \u201c" + raw + "\u201d", s: "Answer as charts", ic: IC6.chart, run: function () { ov10Open(raw); } }); // V10: a question goes to Ask Intelligence
+    if (FOCUS10 && ov10Open && /[a-z]{2,}\s+[a-z]{2,}/i.test(raw) && !/^ask( the( data)?)?$/i.test(raw)) PAL.items.unshift({ g: "Ask the data", t: "Ask \u201c" + raw + "\u201d", s: "Answer as charts", ic: IC6.chart, run: function () { ov10Open(raw); } }); // V10: a question goes to Ask the data
     if (PAL.sel >= PAL.items.length) PAL.sel = 0;
     if (!PAL.items.length) { list.innerHTML = '<div class="v6pal-none">No matches for “' + esc(q) + "”</div>"; return; }
     var g = null;
@@ -12092,7 +12106,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   }
 
   // ---------- the Overview's numbers ----------
-  // One source for the sample tables and headline figures: the dashboard draws from here, and so does V10's Ask Intelligence,
+  // One source for the sample tables and headline figures: the dashboard draws from here, and so does V10's Ask the data,
   // so an answer can never quote a figure the dashboard doesn't show.
   var OVD = {
     FUN: { WP: [142000, 51000, 9800, 8900], SA: [68000, 29000, 6100, 3200], KH: [54000, 17000, 3900, 3700], International: [21000, 8400, 1600, 1400], LC: [18000, 9100, 2400, 2200], Internshala: [81000, null, 7300, 7000] }, // enquired, counselled, applied or paid, enrolled (90 days)
@@ -12446,7 +12460,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
   var _v6Enter8 = v6Enter;
   v6Enter = function (name, view) { _v6Enter8(name, view); if (name === "overview") ov8render(); };
   /* v10genui start */
-  // V10 · Ask Intelligence. A question in plain words is answered with the Overview's own components (KPI tiles, the 12-month line,
+  // V10 · Ask the data. A question in plain words is answered with the Overview's own components (KPI tiles, the 12-month line,
   // ranked bars, crossover routes, a table) and the filters to match. Claude, through the artifact's sample capability, picks the
   // components by calling page tools; every tool input is normalised and checked against its schema before anything renders, and
   // every figure comes from OVD/ovdCalc, never from the model. Where Claude isn't available (GitHub Pages, declined, an error) a
@@ -12739,7 +12753,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       var minor = !!p.restricted, out = { tiles: null, parts: [], data: {} }, ins = p.ins || {};
       var bizRows = p.lifecycle.map(function (l) { return [bzName(l.bu), l.stage + " · since " + monY(l.since)]; });
       topics.forEach(function (t) {
-        if (minor && t !== "overview" && t !== "businesses") { if (!out.data.restricted) { out.parts.push({ h: "Restricted", kv: [["Profile", MINOR + ". Ask Intelligence shows only their life stage and businesses."]] }); out.data.restricted = MINOR; } return; }
+        if (minor && t !== "overview" && t !== "businesses") { if (!out.data.restricted) { out.parts.push({ h: "Restricted", kv: [["Profile", MINOR + ". Ask the data shows only their life stage and businesses."]] }); out.data.restricted = MINOR; } return; }
         if (t === "overview") {
           out.tiles = minor ? [["State", "Restricted", "Under 18"], ["Businesses", String(p.lifecycle.length), p.lifecycle.map(function (l) { return (BU4[l.bu] || [l.bu, l.bu])[1]; }).join(", ")]]
             : [["State", ins.state || "—", "Overall relationship"], ["Lifetime revenue", ins.revenue || "₹0", ins.revenueD || "All businesses"], ["Last active", ins.last || "—", "First seen " + (ins.first || "—")]];
@@ -12873,7 +12887,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       ["Source systems", "LSQ (LeadSquared, a CRM), HubSpot (a CRM), Prism (the learning platform), OMS (orders and payments) and Sales Insights (call analysis for Study Abroad and Working Professionals).", "data", /source systems?|which systems|leadsquared|\blsq\b|hubspot|\bprism\b|\boms\b|sales insights/],
       ["Businesses", "Working Professionals (WP), Study Abroad (SA), KnowledgeHut (KH), International, Learning Centres (LC) and Internshala.", "overview", /\bbusinesses\b|business units?|verticals?|\bwp\b|\bsa\b|\bkh\b|knowledge ?hut|internshala|learning cent/],
       ["Life stage", "Where a person is in life and career: school, undergraduate, early career (0 to 3 years), mid career (3 to 8 years) or senior (8 years plus).", "overview", /life ?stages?/],
-      ["Ask Intelligence", "This page. Ask in plain words and the answer comes back as the platform's own charts, tables and profile facts, with a button to see each one where it lives. Every figure comes from the data, never from the model.", "ask", /ask the data|this page|what can you (do|answer)|how do(es)? (this|you) work|help/]
+      ["Ask the data", "This page. Ask in plain words and the answer comes back as the platform's own charts, tables and profile facts, with a button to see each one where it lives. Every figure comes from the data, never from the model.", "ask", /ask the data|this page|what can you (do|answer)|how do(es)? (this|you) work|help/]
     ];
     var CODES = { p0: ["P0", "Priority P0: must have for Phase 1. P0 items below 60% coverage block Phase 1."], p1: ["P1", "Priority P1: should have."], p2: ["P2", "Priority P2: nice to have."],
       t0: ["T0", "Sensitivity tier T0: doesn't identify anyone."], t1: ["T1", "Sensitivity tier T1: identifies them, so it's kept in the vault and hashed in analytics."], t2: ["T2", "Sensitivity tier T2: sensitive, so it's shown as bands only."] };
@@ -12990,7 +13004,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     };
     XB.definition = function (sp) {
       var d = define(sp.term); if (!d) return null;
-      var o = { title: d.term, sub: "What it means · " + (d.page === "ask" ? "Ask Intelligence" : PAGES[d.page] || "Data dictionary"), data: { term: d.term, definition: d.def }, cap: (function (ss) { return ss[0].length < 60 && ss[1] ? ss[0] + " " + ss[1] : ss[0]; })(d.def.split(/(?<=\.)\s/)) };
+      var o = { title: d.term, sub: "What it means · " + (d.page === "ask" ? "Ask the data" : PAGES[d.page] || "Data dictionary"), data: { term: d.term, definition: d.def }, cap: (function (ss) { return ss[0].length < 60 && ss[1] ? ss[0] + " " + ss[1] : ss[0]; })(d.def.split(/(?<=\.)\s/)) };
       o.body = '<p class="ov10-def">' + esc(d.def) + "</p>" + (d.item ? kv([["Comes from", srcLine(d.item)], ["Coverage", d.item.cov + "% · " + d.item.p + (d.item.tier ? " · " + d.item.tier : "")]]) : "");
       if (d.item) { o.data.comes_from = srcLine(d.item); o.data.coverage = d.item.cov + "%"; }
       o.step = "Looked up what “" + d.term + "” means";
@@ -13143,7 +13157,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     });
     function prompt(q) {
       var st = OV8, hist = OV10.turns.slice(0, -1).slice(-3).map(function (x) { return "- " + x.q + " → shown: " + (x.specs.map(function (sp) { var o = build(sp); return o ? o.title + " (" + o.sub + ")" : ""; }).filter(Boolean).join("; ") || "nothing") + (x.sum ? ". Answer: " + x.sum : ""); }).join("\n");
-      return ["You are Ask Intelligence, the AI page of upGrad's Customer Intelligence prototype (sample data). Answer the viewer's question by calling the page's tools: each one draws a card on this page (one of the Overview's charts, a learner's profile, people from the directory, Data dictionary items, a platform page's summary or a definition) and returns the exact facts and figures it shows.",
+      return ["You are Ask the data, the AI page of upGrad's Customer Intelligence prototype (sample data). Answer the viewer's question by calling the page's tools: each one draws a card on this page (one of the Overview's charts, a learner's profile, people from the directory, Data dictionary items, a platform page's summary or a definition) and returns the exact facts and figures it shows.",
         "", "The dashboard is set to: " + (st.tab === "learners" ? "Learners" : "Prospects") + " tab, " + RL[st.range] + " (" + st.range + "), " + bizL(st.biz) + (st.biz === "All" ? "" : " (" + st.biz + ")") + ". Use these unless the question names another range or business.",
         "", "What the data covers:",
         "- Prospects (in the lead journey): active prospects, reachable %, 90-day conversion, median days to enrol; life stage by business; demand by programme area and its 12-month change; channel mix and channel conversion; the funnel (enquired, counselled, applied or paid, enrolled) by business; currently active % by business.",
@@ -13279,8 +13293,8 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     function orbs() { if (ORBGL && !orbRaf) orbRaf = requestAnimationFrame(orbFrame); }
 
     // The sidebar link: a nav link like the others (so it gets the active pill and the phone tab bar), with a gradient spark
-    var NAVA = document.createElement("a"); NAVA.href = "#/ask"; NAVA.className = "ov10-nav"; NAVA.setAttribute("data-route", "ask"); NAVA.setAttribute("data-short", "Ask");
-    NAVA.innerHTML = '<span class="ni"><span class="ov10-glyph" aria-hidden="true"><i></i></span>Ask Intelligence<em class="ov10-ai" aria-hidden="true">AI</em><span class="ov10-vh">, AI agent</span></span>';
+    var NAVA = document.createElement("a"); NAVA.href = "#/ask"; NAVA.className = "ov10-nav"; NAVA.setAttribute("data-route", "ask"); NAVA.setAttribute("data-short", "Ask AI");
+    NAVA.innerHTML = '<span class="ni"><span class="ov10-glyph" aria-hidden="true"><i></i></span>Ask the data<em class="ov10-ai" aria-hidden="true">AI</em><span class="ov10-vh">, AI agent</span></span>';
     var NAV = $(".side nav.nav"); if (NAV) NAV.insertBefore(NAVA, $("a", NAV));
 
     // The page
@@ -13289,10 +13303,10 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     var tipB = function (attr, label, ic, ctl) { return '<button type="button" class="ov10-ib" ' + attr + ' aria-label="' + label + '" data-t="' + label + '"' + (ctl ? ' aria-haspopup="true" aria-expanded="false" aria-controls="' + ctl + '"' : "") + ">" + ic + "</button>"; };
     V.innerHTML = '<div class="ov8 ov10-pg landing' + (ORBGL ? "" : " nogl") + '" id="ov10pg"><div class="ov10-sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
       '<header class="ov10-hd">' + tipB("data-ov10-leave", "Back to Overview", IBACK) + '<span class="ov10-sp" aria-hidden="true">' + orbHTML("sm") + '</span><div class="ov10-tt" id="ov10tt"></div>' +
-      '<div class="ov10-grp">' + tipB("data-ov10-clear", "New conversation", IEDIT) + tipB('data-ov10-pop="hist"', "History", ICLOCK, "ov10hm") + tipB('data-ov10-pop="info"', "About Ask Intelligence", IINFO, "ov10im") + "</div>" +
+      '<div class="ov10-grp">' + tipB("data-ov10-clear", "New conversation", IEDIT) + tipB('data-ov10-pop="hist"', "History", ICLOCK, "ov10hm") + tipB('data-ov10-pop="info"', "About Ask the data", IINFO, "ov10im") + "</div>" +
       '<span class="ov10-line" aria-hidden="true"></span>' +
       '<div class="ov10-pop ov10-mm" id="ov10mm" hidden></div><div class="ov10-pop ov10-hm" id="ov10hm" hidden></div>' +
-      '<div class="ov10-pop ov10-im" id="ov10im" hidden><h3>About Ask Intelligence</h3><ul>' +
+      '<div class="ov10-pop ov10-im" id="ov10im" hidden><h3>About Ask the data</h3><ul>' +
       [[ICH, "Answers are the platform's own charts, profiles and records, drawn from its sample data."], [ITUNE, "Questions about prospects, learners and crossover use the view next to the box: Prospects or Learners, the range and the business. It's the Overview's own filter, so changing it changes the dashboard too."],
        [IOK, "With Claude, every figure in the sentence is checked against the cards. Without Claude, answers come from phrase matching."], [IGO, "A card's button opens it where it lives (the Overview, People, a profile or Identity and audits), with a way back to your answer."], [IINFO, "Contact details stay hidden and under-18 profiles stay restricted, as everywhere else."]].map(function (x) { return "<li>" + x[0] + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul></div></header>" +
       '<div class="ov10-body" id="ov10body"><div class="ov10-land">' + orbHTML("lg") + '<h2 class="ov10-hi" id="ov10hi"></h2>' +
@@ -13304,7 +13318,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     var PG = $("#ov10pg", V), TH = $("#ov10th", V), BODY = $("#ov10body", V), TT = $("#ov10tt", V), REC = $("#ov10rec", V), MM = $("#ov10mm", V), HM = $("#ov10hm", V), IM = $("#ov10im", V);
     // The question box: one floating card, in the middle of the landing and docked at the bottom of a conversation
     var CMP = document.createElement("form"); CMP.className = "ov10-cmp"; CMP.id = "ov10f"; CMP.noValidate = true;
-    CMP.innerHTML = '<div class="ov10-box"><div class="ov10-in"><span class="ov10-qi" aria-hidden="true">' + SPKG(18) + '</span><label class="ov10-vh" for="ov10q">Ask a question about upGrad\'s customer data</label><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off" placeholder="Ask anything about your customers…"></textarea></div>' +
+    CMP.innerHTML = '<div class="ov10-box"><div class="ov10-in"><span class="ov10-qi" aria-hidden="true">' + SPKG(18) + '</span><label class="ov10-vh" for="ov10q">Ask a question about upGrad\'s customer data</label><textarea id="ov10q" rows="1" maxlength="300" autocomplete="off" placeholder="Ask about your data…"></textarea></div>' +
       '<div class="ov10-row"><button type="button" class="ov10-ctx" data-ov10-ctx aria-expanded="false" aria-controls="ov10ctxm">' + ITUNE + "<span></span>" + ICHD + '</button><span class="ov10-kh">Enter to ask</span><button type="submit" class="ov10-send" aria-label="Ask">' + ISEND + "</button></div></div>" +
       '<div class="ov10-ctxm" id="ov10ctxm" hidden></div>';
     var SLOTL = $("#ov10slotL", V), SLOTC = $("#ov10slotC", V); SLOTL.appendChild(CMP);
@@ -13315,6 +13329,216 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     $("#app").appendChild(BP);
     var BACKQ = null;
 
+    // ---------- The goose: a pixel character standing on the question box ----------
+    // Drawn in code (one SVG path per colour, no image), in the style of the reference pin. It idles (blinks, looks round,
+    // wags its tail, turns its back, waddles, flaps), watches you type, thinks while an answer is made, hops when one lands,
+    // shrugs at a question it can't match, hops or twirls when tapped, and now and then strolls along the box and back. Drag it anywhere: let go above its spot and a parachute
+    // brings it back down; let go below and it flies back up on its wings. The title menu (Answers from) has a switch to turn it off.
+    var GKEY = "cip-ov10goose", GON = (function () { try { return localStorage.getItem(GKEY) !== "0"; } catch (e) { return true; } })();
+    var GPAL = { k: "#8A90A6", e: "#3F4458", w: "#FFFFFF", g: "#D5D9E2", o: "#F7AE1F", f: "#F29A1A", r: "#F2561D", b: "#2F8EF2", n: "#13508E" };
+    var GRAW = {"stand": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "blink": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwkkwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "up": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "tail": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk......kk..|...kwwwwwwwwkk...kwk..|..kwwwwwwwwwwwkkkwwk..|.kwwwwwwwwwwwwwkgwwk..|kwwwwwwwwwwwwwwwkgwk..|kwwwwwwwwwwwwwwwwkgk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "step1": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "step2": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok...koook......|....koook..kkkkk......", "wings": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "dangle": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok....kok.......|....koook..koook......", "back": "......kkkkk...........|.....kwwwwrk..........|....kwwwwwrrk.........|....knnnnnbbk.........|...knnnnnnnnnk........|...kkkkkkkkkkk........|.....kgwwwwgk.........|.....kwwwwwwk.........|.....kwwwwwwk.........|......kwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwwk..........|....kkwwwwwwk.........|..kkwwwwwwwwwkk.......|.kwkwwwwwwwwwwwk......|kwwkwwwwwwwwwwkwk.....|kwwkwwwkkkkwwwkwwk....|kwwkwwkwwwwkwwkwwk....|kwwkwwwwwwwwwwkwwk....|kwwwkwwwwwwwwkwwwk....|.kggwwwwwwwwwwwggk....|..kggwwwwwwwwwggk.....|...kkkggggggggkk......|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "upstep": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "kick": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "flyup": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk..kkk....|...kkkkwwwwk..kwwwk...|......kwwwk..kwwwwk...|......kwwwk.kwwwwwk...|......kwwwk.kwwwwk....|......kwwwkkwwwwwk....|.....kwwwwkkwwwwk.....|....kwwwwwwwwwwk.kkk..|...kwwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok....kok.......|....koook..koook......", "flydn": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwkwwwwwkkkgwwkk.|kwwwwwwkwwwwwwwkkgwgk.|kwwwwwwwkwwwwwwkwkggk.|kwwwwwwwkwwwwwkwwwwk..|kwwwwwwwwkwwwwkwwwwk..|.kgwwwwwwkgwwkwwwwgk..|..kggwwwwwkggkwwggk...|...kkkggggkkkkggkk....|.....kok..kggkk.......|.....kok...kkok.......|....koook..koook......", "flymid": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwkkkkkkkkkk.|...kwwwwwkkkwwwwwwwwwk|..kwwwwwwkwwwwwwwwwgk.|.kwwwwwwwwkwwwwwwggkk.|kwwwwwwwwwwkwwwwwwkgk.|kwwwwwwwwwwwwwwwwwggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.............kkkk.....|.............koook....|..............kkk....."};
+    var gPaths = function (rows) { // run-length paths, one per colour
+      var by = {}; rows.forEach(function (r, y) { var x = 0; while (x < r.length) { var c = r.charAt(x); if (c === ".") { x++; continue; } var x0 = x; while (x < r.length && r.charAt(x) === c) x++; (by[c] = by[c] || []).push("M" + x0 + " " + y + "h" + (x - x0) + "v1h-" + (x - x0) + "z"); } });
+      return Object.keys(by).map(function (c) { return '<path fill="' + (GPAL[c] || c) + '" d="' + by[c].join("") + '"/>'; }).join("");
+    };
+    var GPOSE = {}; Object.keys(GRAW).forEach(function (k) { GPOSE[k] = gPaths(GRAW[k].split("|")); });
+    var gIcon = function () { return '<svg viewBox="0 0 22 29" width="17" height="22" shape-rendering="crispEdges" aria-hidden="true">' + GPOSE.stand + "</svg>"; };
+    // The parachute: a striped canopy in the cap's colours, its lines running to the goose's shoulders (behind the goose)
+    var GCHUTE = (function () {
+      var hw = function (y) { return y < 0 || y > 10 ? -1 : Math.round(15 * Math.sqrt(1 - Math.pow((10 - y) / 11, 2))); }, inside = function (x, y) { return Math.abs(x - 14.5) < hw(y); };
+      var rows = [], C = ["r", "w", "b", "w", "r"];
+      for (var y = 0; y < 11; y++) { var row = ""; for (var x = 0; x < 30; x++) row += !inside(x, y) ? "." : y === 10 || !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) ? "k" : C[Math.floor(x / 6)]; rows.push(row); }
+      var ln = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; };
+      return '<g stroke="#4A4F63" stroke-width=".45" shape-rendering="geometricPrecision">' + ln(1.5, 11, 7, 35) + ln(9, 11, 9.5, 35) + ln(20, 11, 18.5, 35) + ln(28.5, 11, 20, 35) + "</g>" + gPaths(rows);
+    })();
+    // A pixel speech bubble: !, ? or thinking dots
+    var GFONT = { H: "k.k|k.k|kkk|k.k|k.k", O: ".k.|k.k|k.k|k.k|.k.", N: "k..k|kk.k|k.kk|k..k|k..k", K: "k..k|k.k.|kk..|k.k.|k..k", "!": "k|k|k|.|k", "?": "kk.|..k|.k.|...|.k.", " ": ".|.|.|.|." };
+    function gBubble(text) {
+      var dots = text === "…", gl = dots ? [] : text.split("").map(function (c) { return (GFONT[c] || GFONT[" "]).split("|"); });
+      var tw = dots ? 7 : gl.reduce(function (a, g) { return a + g[0].length + 1; }, -1), W = tw + 6, H = 11, rows = [], pad = function (r) { return r + new Array(W - r.length + 1).join("."); };
+      for (var y = 0; y < H; y++) { var r = ""; for (var x = 0; x < W; x++) { var ex = x === 0 || x === W - 1, ey = y === 0 || y === H - 1; r += ex && ey ? "." : ex || ey ? (y === H - 1 && x === 4 ? "w" : "k") : "w"; } rows.push(r); }
+      rows.push(pad("...kwk")); rows.push(pad("....k")); // the tail, over the goose's head
+      var ink = "", px = function (x, y, cls) { return "<rect" + (cls || "") + ' x="' + x + '" y="' + y + '" width="1" height="1" fill="#4A4F63"/>'; };
+      if (dots) ink = [0, 1, 2].map(function (i) { return px(3 + i * 3, 5, ' class="gd" style="--i:' + i + '"'); }).join("");
+      else { var cx = 3; gl.forEach(function (g) { g.forEach(function (row, yy) { for (var xx = 0; xx < row.length; xx++) if (row.charAt(xx) === "k") ink += px(cx + xx, 3 + yy); }); cx += g[0].length + 1; }); }
+      return '<svg viewBox="0 0 ' + W + " " + (H + 2) + '" shape-rendering="crispEdges" style="width:calc(' + W + " * var(--gp));height:calc(" + (H + 2) + ' * var(--gp))">' + gPaths(rows) + ink + "</svg>";
+    }
+    var GZ = document.createElement("div"); GZ.className = "ov10-goose"; GZ.setAttribute("aria-hidden", "true"); GZ.title = "Drag me, or tap me";
+    GZ.innerHTML = '<span class="gsh"></span><div class="gr"><svg class="gc" viewBox="0 0 30 35" shape-rendering="crispEdges">' + GCHUTE + '</svg><div class="ga"><svg class="gs" viewBox="0 0 22 29" shape-rendering="crispEdges"></svg></div></div><div class="gq"></div>';
+    var GR = $(".gr", GZ), GA = $(".ga", GZ), GSV = $(".gs", GZ), GQ = $(".gq", GZ), GSH = $(".gsh", GZ);
+    var G = { st: "home", face: 1, pose: "", mood: "", x: 0, y: 0, rot: 0, t: {}, typed: 0 };
+    var gp = function () { return GZ.offsetWidth / 22 || 2.5; };
+    var gLive = function () { return GON && GZ.isConnected && onAsk(); };
+    function gPose(p) { if (G.pose !== p && GPOSE[p]) { G.pose = p; GSV.innerHTML = GPOSE[p]; } }
+    function gFace(f) { G.face = f; GSV.classList.toggle("r", f < 0); gBubblePlace(); }
+    function gClear(k) { clearTimeout(G.t[k]); clearInterval(G.t[k]); if (k === "walk") cancelAnimationFrame(G.t[k]); }
+    function gLater(k, ms, fn) { gClear(k); G.t[k] = setTimeout(fn, ms); }
+    function gSeq(frames, ms, done) { var i = 0; gClear("seq"); (function step() { if (i >= frames.length) { if (done) done(); return; } gPose(frames[i++]); G.t.seq = setTimeout(step, ms); })(); }
+    function gPlay(cls, ms) { GA.classList.remove(cls); void GA.offsetWidth; GA.classList.add(cls); gLater("p" + cls, ms, function () { GA.classList.remove(cls); }); }
+    function gBubblePlace() { GQ.style.left = ((G.face > 0 ? 8.5 : 13.5) * gp() - 9) + "px"; }
+    function gSay(text, ms) {
+      gClear("say"); GQ.innerHTML = gBubble(text); GQ.classList.toggle("dots", text === "…"); gBubblePlace();
+      GQ.classList.remove("on"); void GQ.offsetWidth; GQ.classList.add("on");
+      if (ms) G.t.say = setTimeout(gHush, ms);
+    }
+    function gHush() { gClear("say"); GQ.classList.remove("on"); }
+    // Idle: something small every few seconds, and a blink of its own
+    function gIdle() {
+      gLater("idle", 2400 + Math.random() * 2600, function () {
+        if (gLive() && G.st === "home" && !G.mood && Date.now() - G.typed > 1500 && !REDUCED) {
+          var r = Math.random();
+          if (r < .22) { gFace(-G.face); gLater("look", 1400 + Math.random() * 1600, function () { if (G.st === "home" && !G.mood) gFace(1); }); }
+          else if (r < .38) gSeq(["tail", "stand", "tail", "stand"], 130);
+          else if (r < .52) { gSeq(["back"], 1300, function () { gPose("stand"); }); }
+          else if (r < .78) gWaddle();
+          else if (r < .9) gSeq(["wings", "stand", "wings", "stand"], 120);
+          else gSeq(["blink", "stand"], 140);
+        }
+        gIdle();
+      });
+    }
+    function gBlink() { gLater("blink", 2600 + Math.random() * 2800, function () { if (gLive() && G.st === "home" && G.pose === "stand") gSeq(["blink", "stand"], 130); gBlink(); }); }
+    function gWalkTo(x, done) { // a waddle along the box's top edge to x (px from its spot; left is negative): it eases off and to a stop,
+      // its feet step with the ground it covers, and the body dips and rocks from foot to foot
+      var from = G.wx || 0, d = Math.abs(x - from), T = Math.max(500, d / 38 * 1000), t0 = performance.now(), STEP = 9;
+      gFace(x < from ? 1 : -1); cancelAnimationFrame(G.t.walk); GA.style.transition = GSH.style.transition = "none";
+      (function tick(now) {
+        var p = Math.min(1, (now - t0) / T), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, cx = from + (x - from) * e;
+        var ph = Math.abs(cx - from) / STEP, c = ph % 2, s1 = Math.sin(ph * Math.PI), amp = Math.sin(Math.PI * Math.min(1, p * 4, (1 - p) * 4) / 2);
+        gPose(c < .5 ? "step1" : c < 1 ? "stand" : c < 1.5 ? "step2" : "stand");
+        GA.style.transform = "translate(" + cx.toFixed(2) + "px," + (-Math.abs(s1) * 1.4 * amp).toFixed(2) + "px) rotate(" + (Math.sin(ph * Math.PI / 2 * 2) * 3.2 * amp * (c < 1 ? 1 : -1)).toFixed(2) + "deg)";
+        G.wx = cx; GSH.style.transform = "translateX(" + cx.toFixed(2) + "px) scaleX(" + (1 - Math.abs(s1) * .12 * amp).toFixed(3) + ")"; // its shadow walks with it, and thins a touch as it lifts
+        if (p < 1) G.t.walk = requestAnimationFrame(tick); else { G.wx = x; GA.style.transform = GSH.style.transform = x ? "translateX(" + x + "px)" : ""; gPose("stand"); if (done) done(); }
+      })(t0);
+    }
+    function gWaddle() { // a stroll: out along the box, a little something there, and back to its spot
+      var room = Math.max(40, CMP.getBoundingClientRect().width - 26 - 22 * gp() - 30), x = -Math.round(Math.min(room, 60 + Math.random() * 240));
+      G.mood = "walk";
+      gWalkTo(x, function () {
+        var r = Math.random(), act = r < .34 ? ["tail", "stand", "tail", "stand", "tail", "stand"] : r < .67 ? ["wings", "stand", "wings", "stand"] : ["back", "back", "back", "back", "back", "back", "stand"];
+        gFace(Math.random() < .5 ? 1 : -1);
+        gLater("walkAct", 500, function () { gSeq(act, 150, function () { gLater("walkAct", 500 + Math.random() * 900, function () { gWalkTo(0, function () { gFace(1); G.mood = ""; }); }); }); });
+      });
+    }
+    function gStill(snap) { // stop what it's doing; back to its spot (at once when it's being picked up)
+      ["seq", "walkAct", "look", "tap"].forEach(gClear); cancelAnimationFrame(G.t.walk); if (G.mood === "walk") G.mood = "";
+      GA.style.transition = snap || !G.wx ? "none" : "transform " + Math.min(450, Math.abs(G.wx) * 3) + "ms cubic-bezier(.3,.7,.3,1)"; GSH.style.transition = GA.style.transition; GA.style.transform = GSH.style.transform = ""; G.wx = 0;
+    }
+    // The conversation: watch the typing, think while it works, react to the answer
+    function gWatch() { if (!gLive() || G.st !== "home" || (G.mood && G.mood !== "walk")) return; G.typed = Date.now(); gStill(); gFace(1); gPose("stand"); gPlay("bob", 180); }
+    function gThink(on) {
+      if (!GZ || !gLive() || G.st !== "home") { G.mood = on ? "think" : ""; return; }
+      gStill();
+      if (on) { G.mood = "think"; gFace(1); gPose("up"); gSay("…"); if (!REDUCED) { var n = 0; G.t.tap = setInterval(function () { gPose(++n % 2 ? "upstep" : "up"); }, 320); } }
+      else { G.mood = ""; gHush(); gPose("stand"); }
+    }
+    function gAfter(t) {
+      if (!gLive() || G.st !== "home") return;
+      var lost = t.sum === HELP || (!t.specs.length && !t.action);
+      gStill(); G.typed = Date.now(); gFace(1); gPose("stand");
+      if (lost) { gSay("?", 1600); gPlay("tilt", 1500); }
+      else if (!REDUCED) { gPlay("hop", 560); gSeq(["wings", "stand", "wings", "stand"], 110); }
+    }
+    function gHonk() { // a tap: a hop and a flap, a tail wag, or a twirl
+      gStill(); G.typed = Date.now(); gFace(1); gPose("stand"); if (REDUCED) return;
+      var r = Math.random(); gPlay("hop", 560);
+      if (r < .4) gSeq(["wings", "stand", "wings", "stand"], 110);
+      else if (r < .7) gSeq(["tail", "stand", "tail", "stand", "tail", "stand"], 100);
+      else { var f = 0; gSeq(["stand", "back", "stand", "back", "stand"], 130, function () { gFace(1); }); G.t.look = setInterval(function () { if (++f > 3) { gClear("look"); return; } gFace(-G.face); }, 260); }
+    }
+    // Dragging, and the way home
+    var gdrag = null, graf = 0;
+    function gHomeAt() { var r = CMP.getBoundingClientRect(), P = gp(); return { x: r.right - 26 - 22 * P, y: r.top + 3 - 29 * P }; }
+    function gRender() { GZ.style.transform = "translate(" + G.x.toFixed(1) + "px," + G.y.toFixed(1) + "px)"; GR.style.transform = "rotate(" + G.rot.toFixed(2) + "deg)"; }
+    function gLift(e) {
+      var r = GSV.getBoundingClientRect(); gStill(true); gHush(); gClear("tap"); G.mood = "";
+      G.x = r.left; G.y = r.top; G.rot = 0; G.st = "drag";
+      GR.style.transformOrigin = (gdrag.ox) + "px " + Math.max(0, gdrag.oy) + "px";
+      GZ.classList.add("fly"); GZ.classList.remove("chute"); document.body.appendChild(GZ); gRender();
+      gPose("dangle"); gSay("!", 700);
+      G.t.kick = setInterval(function () { gPose(G.pose === "dangle" ? "kick" : "dangle"); }, 150);
+      gLoop();
+    }
+    function gLoop() { if (graf) return; var last = performance.now(); graf = requestAnimationFrame(function tick(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; if (gStep(dt, now) !== false) graf = requestAnimationFrame(tick); else graf = 0; }); }
+    function gStep(dt, now) {
+      if (!onAsk() && G.st !== "home") { gLand(true); return false; }
+      if (G.st === "drag") { var target = Math.max(-28, Math.min(28, -gdrag.vx * .03)); G.rot += (target - G.rot) * Math.min(1, dt * 12); gdrag.vx *= Math.pow(.02, dt); gRender(); return true; }
+      if (G.st === "chute" || G.st === "flap" || G.st === "hopb") {
+        var m = G.m, h = gHomeAt(), p = Math.min(1, (now - m.t0) / m.T), e;
+        if (G.st === "chute") {
+          var ta = (now - m.t0) / 1000;
+          if (ta < .24) { G.y = m.y0 + 420 * ta * ta; G.rot = m.r0 * Math.pow(1 - ta / .24, 2); gRender(); return true; } // a short drop before the canopy opens
+          if (!m.t1) { m.t1 = now; m.x1 = G.x; m.y1 = G.y; GR.style.transformOrigin = "50% calc(-19 * var(--gp))"; }
+          p = Math.min(1, (now - m.t1) / m.T); e = 1 - Math.pow(1 - p, 1.5);
+          var sway = Math.sin((now - m.t1) / 1000 * 2.6) * (1 - p * .85);
+          G.x = m.x1 + (h.x - m.x1) * e + sway * 14 * (1 - p); G.y = m.y1 + (h.y - m.y1) * e; G.rot = sway * 9;
+        } else {
+          if (G.st === "flap") { // a flight: one smooth curve home, the wings beating up and down, and the body riding each beat
+            e = (1 - Math.cos(Math.PI * p)) / 2;
+            var ph = (now - m.t0) / 1000 * 4.6, cyc = ph % 1, glide = p > .88;
+            gPose(glide || cyc < .25 ? "flyup" : cyc < .5 ? "flymid" : cyc < .75 ? "flydn" : "flymid"); // the three frames as supplied: wing up, level, down
+            var bob = glide ? 0 : -Math.cos(ph * 2 * Math.PI) * 2.2 * Math.sin(Math.PI * Math.min(1, p / .88));
+            G.x = m.x0 + (h.x - m.x0) * e; G.y = m.y0 + (h.y - m.y0) * e - Math.sin(Math.PI * p) * m.lift + bob;
+            G.rot = (h.x < m.x0 ? -1 : 1) * 6 * Math.sin(Math.PI * p) + m.r0 * Math.pow(Math.max(0, 1 - p * 5), 2);
+          } else { e = 1 - Math.pow(1 - p, 3); G.x = m.x0 + (h.x - m.x0) * e; G.y = m.y0 + (h.y - m.y0) * e - Math.sin(Math.PI * p) * 22; G.rot = m.r0 * Math.pow(1 - p, 2); }
+        }
+        gRender();
+        if (p >= 1) { gLand(false); return false; }
+        return true;
+      }
+      return false;
+    }
+    function gDrop() {
+      gClear("kick"); var h = gHomeAt(), dy = G.y - h.y, dx = G.x - h.x;
+      if (REDUCED) { gLand(true); return; }
+      G.m = { x0: G.x, y0: G.y, t0: performance.now(), r0: G.rot }; // the turn it had in your hand eases out; the pivot stays where it was held until then
+      if (dy < -40) { // above its spot: a parachute
+        G.st = "chute"; G.m.T = Math.max(1300, Math.min(3400, -dy / 170 * 1000)); gPose("dangle");
+        gLater("open", 200, function () { if (G.st === "chute") { GZ.classList.add("chute"); gPose("up"); } });
+      } else if (Math.abs(dy) > 40 || Math.abs(dx) > 70) { // below or far to the side: flap back
+        G.st = "flap"; G.m.T = Math.max(1100, Math.min(2600, Math.hypot(dx, dy) / 200 * 1000)); G.m.lift = dy > 0 ? 30 : 12;
+        gFace(h.x < G.x ? 1 : -1); gPose("flyup");
+      } else { G.st = "hopb"; G.m.T = 380; gPose("step1"); }
+      gLoop();
+    }
+    function gLand(now) {
+      gClear("kick"); gClear("open"); if (graf) { cancelAnimationFrame(graf); graf = 0; }
+      var chute = GZ.classList.contains("chute");
+      G.st = "home"; G.rot = 0; GZ.classList.remove("fly", "chute"); GZ.style.transform = ""; GR.style.transform = ""; GR.style.transformOrigin = "";
+      if (GON) CMP.appendChild(GZ); else GZ.remove();
+      gPose("stand"); gFace(1);
+      if (!now && !REDUCED) { gPlay("land", 420); if (chute) gSay("!", 600); }
+      if (G.mood === "think") gThink(true);
+    }
+    GZ.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || gdrag) return; e.preventDefault();
+      var r = GSV.getBoundingClientRect();
+      if (G.st !== "home" && G.st !== "drag") { gClear("open"); if (graf) { cancelAnimationFrame(graf); graf = 0; } gClear("kick"); GZ.classList.remove("chute"); } // caught in mid-air
+      gdrag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: G.st !== "home", lx: e.clientX, lt: performance.now(), vx: 0 };
+      if (gdrag.moved) gLift(e);
+      window.addEventListener("pointermove", gMove); window.addEventListener("pointerup", gUp); window.addEventListener("pointercancel", gUp);
+    });
+    function gMove(e) {
+      if (!gdrag || e.pointerId !== gdrag.id) return;
+      if (!gdrag.moved && Math.hypot(e.clientX - gdrag.sx, e.clientY - gdrag.sy) < 5) return;
+      if (!gdrag.moved) { gdrag.moved = true; gLift(e); }
+      var now = performance.now(), dt = Math.max(8, now - gdrag.lt), P = gp();
+      gdrag.vx = gdrag.vx * .5 + (e.clientX - gdrag.lx) / dt * 1000 * .5; gdrag.lx = e.clientX; gdrag.lt = now;
+      G.x = Math.max(-11 * P, Math.min(innerWidth - 11 * P, e.clientX - gdrag.ox)); G.y = Math.max(0, Math.min(innerHeight - 29 * P, e.clientY - gdrag.oy));
+    }
+    function gUp(e) {
+      if (!gdrag || e.pointerId !== gdrag.id) return;
+      window.removeEventListener("pointermove", gMove); window.removeEventListener("pointerup", gUp); window.removeEventListener("pointercancel", gUp);
+      var moved = gdrag.moved; gdrag = null;
+      if (moved) gDrop(); else if (e.type === "pointerup" && G.st === "home" && (!G.mood || G.mood === "walk")) gHonk();
+    }
+    function gApply() {
+      PG.classList.toggle("goose", GON);
+      if (GON) { if (!GZ.isConnected) CMP.appendChild(GZ); gPose("stand"); gFace(1); gIdle(); gBlink(); }
+      else { if (G.st !== "home") gLand(true); GZ.remove(); Object.keys(G.t).forEach(gClear); gHush(); }
+    }
+    gApply();
+
     // ---------- Claude or offline ----------
     var PREF = (function () { try { return localStorage.getItem("cip-ov10use") || ""; } catch (e) { return ""; } })();
     var useC = function () { return OV10.mode === "claude" && PREF !== "offline"; };
@@ -13324,11 +13548,12 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       PG.setAttribute("data-mode", m === "checking" ? "checking" : useC() ? "claude" : "offline");
       var opt = function (k, ic, b, s, on, dis) { return '<button type="button" class="ov10-opt" data-ov10-use="' + k + '" aria-pressed="' + on + '"' + (dis ? " disabled" : "") + '><span class="ic">' + ic + '</span><span class="tx"><b>' + b + "</b><small>" + s + "</small></span>" + (on ? IOK : "") + "</button>"; };
       MM.innerHTML = '<h3>Answers from</h3>' + opt("claude", SPKG(18), "Claude", m === "claude" ? "Picks the charts and writes the answer. Every figure is checked." : m === "checking" ? "Connecting…" : "Not available here. Open the prototype in Claude to use it.", useC(), m !== "claude") +
-        opt("offline", ICH, "Offline", "Instant answers by phrase matching. Same cards, no AI.", !useC(), false);
+        opt("offline", ICH, "Offline", "Instant answers by phrase matching. Same cards, no AI.", !useC(), false) +
+        '<h3 class="ov10-h2">Character</h3><button type="button" class="ov10-opt" data-ov10-goose role="switch" aria-checked="' + GON + '"><span class="ic">' + gIcon() + '</span><span class="tx"><b>Goose on the question box</b><small>Reacts as you ask. Drag it anywhere and it parachutes back.</small></span><span class="ov10-sw" aria-hidden="true"></span></button>';
     }
     function live(t) { var l = $("#ov10live", V); l.textContent = ""; setTimeout(function () { l.textContent = "Answer: " + (t.sum || "") + (t.specs.length ? " " + t.specs.length + " chart" + (t.specs.length > 1 ? "s" : "") + " shown." : ""); }, 60); }
     function sendState() { var b = !!OV10.busy; SEND.innerHTML = b ? ISTOP : ISEND; SEND.setAttribute("aria-label", b ? "Stop" : "Ask"); SEND.classList.toggle("stop", b); SEND.classList.toggle("on", !b && !!Q.value.trim()); }
-    function busy(on) { PG.classList.toggle("busy", !!on); sendState(); orbs(); }
+    function busy(on) { PG.classList.toggle("busy", !!on); sendState(); orbs(); gThink(!!on); }
 
     // ---------- the view questions use (the Overview's own filters) ----------
     var RS = { "30D": "30 days", "90D": "90 days", "12M": "12 months" };
@@ -13370,9 +13595,9 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     }
     window.addEventListener("resize", mmPlace);
 
-    // ---------- the header: Ask Intelligence, or the conversation's first question ----------
+    // ---------- the header: Ask the data, or the conversation's first question ----------
     function head() {
-      var tb = '<button type="button" class="ov10-tb" data-ov10-pop="mode" aria-haspopup="true" aria-expanded="false" aria-controls="ov10mm">Ask Intelligence<span class="ov10-beta">Beta</span>' + ICHD + "</button>";
+      var tb = '<button type="button" class="ov10-tb" data-ov10-pop="mode" aria-haspopup="true" aria-expanded="false" aria-controls="ov10mm">Ask the data<span class="ov10-beta">Beta</span>' + ICHD + "</button>";
       var nh = OV10.turns.length ? '<h1 class="ov10-h1 q">' + esc(OV10.turns[0].q) + "</h1>" + tb : '<h1 class="ov10-h1">' + tb + "</h1>", was = TT.getAttribute("data-k"), k = OV10.turns.length ? OV10.turns[0].q : "";
       if (was !== k) { TT.innerHTML = nh; TT.setAttribute("data-k", k); if (was !== null && !REDUCED && TT.animate) TT.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,1,.36,1)" }); }
       var lv = $("[data-ov10-leave]", V), to = PAGES[FROM] || "Overview"; lv.setAttribute("aria-label", "Back to " + to); lv.setAttribute("data-t", "Back to " + to);
@@ -13463,7 +13688,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       var w = when(t.at);
       return '<article class="ov10-t' + (t.run ? " run" : "") + '" data-i="' + i + '" aria-label="' + esc(t.q) + '">' +
         '<div class="ov10-me">' + (w ? "<small>" + w + "</small>" : "") + '<p class="ov10-qb">' + esc(t.q) + "</p></div>" +
-        '<div class="ov10-a' + (hasBody(t) ? "" : " empty") + '"><div class="ov10-who">' + orbHTML("av") + 'Ask Intelligence' + (w ? " <small>" + w + "</small>" : "") + '</div><div class="ov10-bub">' +
+        '<div class="ov10-a' + (hasBody(t) ? "" : " empty") + '"><div class="ov10-who">' + orbHTML("av") + 'Ask the data' + (w ? " <small>" + w + "</small>" : "") + '</div><div class="ov10-bub">' +
         '<button type="button" class="ov10-show" data-ov10-steps aria-expanded="false"><span>Show steps</span>' + ICHR + '</button><ol class="ov10-steps" hidden>' + stepsLI(t) + "</ol>" +
         '<p class="ov10-sum">' + hl(t.sum) + '</p><div class="ov10-cs n' + cols(t) + '">' + t.specs.map(function (sp, k) { return cardHTML(sp, i + ":" + k); }).join("") + '</div><div class="ov10-tail">' + tailHTML(t, i) + "</div></div></div>" +
         (t.run ? '<div class="ov10-step" role="status">' + orbHTML("xs") + '<span class="ov10-stt"></span></div>' : "") + "</article>";
@@ -13582,7 +13807,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       });
     }
     // Every answer ends here: the turn stops running, is patched in place, remembered and announced.
-    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var cur = TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]'); if (cur && OV10.turns.indexOf(t) >= 0) paintTurn(cur, t); save(); live(t); head(); return cur || el; }
+    function end(el, t) { t.run = false; OV10.busy = null; busy(false); var cur = TH.querySelector('.ov10-t[data-i="' + el.getAttribute("data-i") + '"]'); if (cur && OV10.turns.indexOf(t) >= 0) paintTurn(cur, t); save(); live(t); head(); gAfter(t); return cur || el; }
 
     // ---------- remember: the open conversation for this tab, every conversation on this device ----------
     try {
@@ -13640,7 +13865,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
 
     // ---------- events ----------
     document.addEventListener("click", function (e) {
-      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx],[data-ov10-pop],[data-ov10-use],[data-ov10-open],[data-ov10-wipe],[data-ov10-steps],[data-ov10-leave],[data-ov10-person]");
+      var x = e.target.closest && e.target.closest("[data-ov10-clear],[data-ov10-q],[data-ov10-go],[data-ov10-apply],[data-ov10-retry],[data-ov10-ctx],[data-ov10-set],[data-ov10-back],[data-ov10-bx],[data-ov10-pop],[data-ov10-use],[data-ov10-open],[data-ov10-wipe],[data-ov10-steps],[data-ov10-leave],[data-ov10-person],[data-ov10-goose]");
       var inPop = e.target.closest && e.target.closest(".ov10-pop,[data-ov10-pop]");
       if (!CTXM.hidden && !(e.target.closest && e.target.closest(".ov10-ctxm,[data-ov10-ctx]"))) ctxMenu(false);
       if (!inPop && (!MM.hidden || !HM.hidden || !IM.hidden)) pop(null);
@@ -13651,6 +13876,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
       else if (x.hasAttribute("data-ov10-ctx")) ctxMenu(CTXM.hidden);
       else if (x.hasAttribute("data-ov10-set")) { var kv = x.getAttribute("data-ov10-set").split(":"); OV8[kv[0]] = kv[1]; ov8save(); ctxPaint(); ctxPlace(); var nf = CTXM.querySelector('[data-ov10-set="' + kv[0] + ":" + kv[1] + '"]'); if (nf) nf.focus(); }
       else if (x.hasAttribute("data-ov10-pop")) { var k = x.getAttribute("data-ov10-pop"), el = k === "mode" ? MM : k === "hist" ? HM : IM; pop(el.hidden ? k : null); }
+      else if (x.hasAttribute("data-ov10-goose")) { GON = !GON; try { localStorage.setItem(GKEY, GON ? "1" : "0"); } catch (e4) {} gApply(); mode(); var f3 = $("[data-ov10-goose]", MM); if (f3) f3.focus(); }
       else if (x.hasAttribute("data-ov10-use")) { PREF = x.getAttribute("data-ov10-use") === "offline" ? "offline" : ""; try { localStorage.setItem("cip-ov10use", PREF); } catch (e2) {} mode(); var f2 = $('[data-ov10-use][aria-pressed="true"]', MM); if (f2) f2.focus(); }
       else if (x.hasAttribute("data-ov10-open")) { var oid = x.getAttribute("data-ov10-open"); pop(null); swap(PG.classList.contains("landing") ? landWords() : TH, function () { openConv(oid); }); }
       else if (x.hasAttribute("data-ov10-wipe")) { try { localStorage.removeItem(HK); } catch (e3) {} pop(null); if (OV10.busy) OV10.busy.abort(); swap(PG.classList.contains("landing") ? REC : TH, function () { fresh(); arrive(); }); }
@@ -13665,7 +13891,7 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
     CTXM.addEventListener("change", function (e) { if (e.target.matches("[data-ov10-biz]")) { OV8.biz = e.target.value; ov8save(); ctxPaint(); var s = $("[data-ov10-biz]", CTXM); if (s) s.focus(); } });
     CMP.addEventListener("submit", function (e) { e.preventDefault(); if (OV10.busy) { OV10.busy.abort(); return; } ask(Q.value); });
     Q.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!OV10.busy) ask(Q.value); } });
-    Q.addEventListener("input", grow);
+    Q.addEventListener("input", grow); Q.addEventListener("input", gWatch);
     V.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       if (!CTXM.hidden) { e.preventDefault(); ctxMenu(false); $(".ov10-ctx", CMP).focus(); return; }
@@ -13687,8 +13913,9 @@ html[data-vf10]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h) 
 
     mode(); ctxPaint(); layout(); sendState(); if (OV10.turns.length) paint();
     ready.then(mode);
-    if (S.step === "app") renderApp(); // the route list now includes Ask Intelligence; draw the sidebar and the current page again
+    if (S.step === "app") renderApp(); // the route list now includes Ask the data; draw the sidebar and the current page again
     window.CIP10 = { parse: parse, toSpec: toSpec, build: build, check: check, norm: norm, tools: TOOLS, unknownNums: unknownNums, prompt: prompt, ask: ask, state: OV10 }; // for the prototype's own tests
+    window.CIP10.goose = { walk: gWaddle, tap: gHonk };
   })();
   // V10 · Learner profile data from the Learner 360 data model (rows 8, 37, 46 and 55–81, and its PersonActivity rows). The person page shows BU field mapping in
   // Identity & contact, Parent involvement where a counselling call gives it, and a Lead record section: one card per LSQ lead, its
