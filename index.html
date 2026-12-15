@@ -13365,7 +13365,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     }
     var GZ = document.createElement("div"); GZ.className = "ov10-goose"; GZ.setAttribute("aria-hidden", "true"); GZ.title = "Drag me, or tap me";
     GZ.innerHTML = '<span class="gsh"></span><div class="gr"><svg class="gc" viewBox="0 0 30 35" shape-rendering="crispEdges">' + GCHUTE + '</svg><div class="ga"><svg class="gs" viewBox="0 0 22 29" shape-rendering="crispEdges"></svg></div></div><div class="gq"></div>';
-    var GR = $(".gr", GZ), GA = $(".ga", GZ), GSV = $(".gs", GZ), GQ = $(".gq", GZ);
+    var GR = $(".gr", GZ), GA = $(".ga", GZ), GSV = $(".gs", GZ), GQ = $(".gq", GZ), GSH = $(".gsh", GZ);
     var G = { st: "home", face: 1, pose: "", mood: "", x: 0, y: 0, rot: 0, t: {}, typed: 0 };
     var gp = function () { return GZ.offsetWidth / 22 || 2.5; };
     var gLive = function () { return GON && GZ.isConnected && onAsk(); };
@@ -13401,14 +13401,14 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     function gWalkTo(x, done) { // a waddle along the box's top edge to x (px from its spot; left is negative): it eases off and to a stop,
       // its feet step with the ground it covers, and the body dips and rocks from foot to foot
       var from = G.wx || 0, d = Math.abs(x - from), T = Math.max(500, d / 38 * 1000), t0 = performance.now(), STEP = 9;
-      gFace(x < from ? 1 : -1); cancelAnimationFrame(G.t.walk); GA.style.transition = "none";
+      gFace(x < from ? 1 : -1); cancelAnimationFrame(G.t.walk); GA.style.transition = GSH.style.transition = "none";
       (function tick(now) {
         var p = Math.min(1, (now - t0) / T), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, cx = from + (x - from) * e;
         var ph = Math.abs(cx - from) / STEP, c = ph % 2, s1 = Math.sin(ph * Math.PI), amp = Math.sin(Math.PI * Math.min(1, p * 4, (1 - p) * 4) / 2);
         gPose(c < .5 ? "step1" : c < 1 ? "stand" : c < 1.5 ? "step2" : "stand");
         GA.style.transform = "translate(" + cx.toFixed(2) + "px," + (-Math.abs(s1) * 1.4 * amp).toFixed(2) + "px) rotate(" + (Math.sin(ph * Math.PI / 2 * 2) * 3.2 * amp * (c < 1 ? 1 : -1)).toFixed(2) + "deg)";
-        G.wx = cx;
-        if (p < 1) G.t.walk = requestAnimationFrame(tick); else { G.wx = x; GA.style.transform = x ? "translateX(" + x + "px)" : ""; gPose("stand"); if (done) done(); }
+        G.wx = cx; GSH.style.transform = "translateX(" + cx.toFixed(2) + "px) scaleX(" + (1 - Math.abs(s1) * .12 * amp).toFixed(3) + ")"; // its shadow walks with it, and thins a touch as it lifts
+        if (p < 1) G.t.walk = requestAnimationFrame(tick); else { G.wx = x; GA.style.transform = GSH.style.transform = x ? "translateX(" + x + "px)" : ""; gPose("stand"); if (done) done(); }
       })(t0);
     }
     function gWaddle() { // a stroll: out along the box, a little something there, and back to its spot
@@ -13422,7 +13422,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     }
     function gStill(snap) { // stop what it's doing; back to its spot (at once when it's being picked up)
       ["seq", "walkAct", "look", "tap"].forEach(gClear); cancelAnimationFrame(G.t.walk); if (G.mood === "walk") G.mood = "";
-      GA.style.transition = snap || !G.wx ? "none" : "transform " + Math.min(450, Math.abs(G.wx) * 3) + "ms cubic-bezier(.3,.7,.3,1)"; GA.style.transform = ""; G.wx = 0;
+      GA.style.transition = snap || !G.wx ? "none" : "transform " + Math.min(450, Math.abs(G.wx) * 3) + "ms cubic-bezier(.3,.7,.3,1)"; GSH.style.transition = GA.style.transition; GA.style.transform = GSH.style.transform = ""; G.wx = 0;
     }
     // The conversation: watch the typing, think while it works, react to the answer
     function gWatch() { if (!gLive() || G.st !== "home" || (G.mood && G.mood !== "walk")) return; G.typed = Date.now(); gStill(); gFace(1); gPose("stand"); gPlay("bob", 180); }
