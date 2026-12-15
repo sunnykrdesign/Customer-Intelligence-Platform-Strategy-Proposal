@@ -13371,7 +13371,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     var gLive = function () { return GON && GZ.isConnected && onAsk(); };
     function gPose(p) { if (G.pose !== p && GPOSE[p]) { G.pose = p; GSV.innerHTML = GPOSE[p]; } }
     function gFace(f) { G.face = f; GSV.classList.toggle("r", f < 0); gBubblePlace(); }
-    function gClear(k) { clearTimeout(G.t[k]); clearInterval(G.t[k]); }
+    function gClear(k) { clearTimeout(G.t[k]); clearInterval(G.t[k]); if (k === "walk") cancelAnimationFrame(G.t[k]); }
     function gLater(k, ms, fn) { gClear(k); G.t[k] = setTimeout(fn, ms); }
     function gSeq(frames, ms, done) { var i = 0; gClear("seq"); (function step() { if (i >= frames.length) { if (done) done(); return; } gPose(frames[i++]); G.t.seq = setTimeout(step, ms); })(); }
     function gPlay(cls, ms) { GA.classList.remove(cls); void GA.offsetWidth; GA.classList.add(cls); gLater("p" + cls, ms, function () { GA.classList.remove(cls); }); }
@@ -13398,11 +13398,18 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       });
     }
     function gBlink() { gLater("blink", 2600 + Math.random() * 2800, function () { if (gLive() && G.st === "home" && G.pose === "stand") gSeq(["blink", "stand"], 130); gBlink(); }); }
-    function gWalkTo(x, done) { // steps along the box's top edge to x (px from its spot; left is negative)
-      var from = G.wx || 0, d = Math.abs(x - from), ms = Math.max(300, d / 42 * 1000), n = 0;
-      gFace(x < from ? 1 : -1); GA.classList.add("wad"); GA.style.transitionDuration = ms + "ms"; GA.style.setProperty("--wx", x + "px"); G.wx = x;
-      gClear("walk"); G.t.walk = setInterval(function () { gPose(++n % 2 ? "step1" : "step2"); }, 120);
-      gLater("walkEnd", ms, function () { gClear("walk"); gPose("stand"); if (done) done(); });
+    function gWalkTo(x, done) { // a waddle along the box's top edge to x (px from its spot; left is negative): it eases off and to a stop,
+      // its feet step with the ground it covers, and the body dips and rocks from foot to foot
+      var from = G.wx || 0, d = Math.abs(x - from), T = Math.max(500, d / 38 * 1000), t0 = performance.now(), STEP = 9;
+      gFace(x < from ? 1 : -1); cancelAnimationFrame(G.t.walk); GA.style.transition = "none";
+      (function tick(now) {
+        var p = Math.min(1, (now - t0) / T), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, cx = from + (x - from) * e;
+        var ph = Math.abs(cx - from) / STEP, c = ph % 2, s1 = Math.sin(ph * Math.PI), amp = Math.sin(Math.PI * Math.min(1, p * 4, (1 - p) * 4) / 2);
+        gPose(c < .5 ? "step1" : c < 1 ? "stand" : c < 1.5 ? "step2" : "stand");
+        GA.style.transform = "translate(" + cx.toFixed(2) + "px," + (-Math.abs(s1) * 1.4 * amp).toFixed(2) + "px) rotate(" + (Math.sin(ph * Math.PI / 2 * 2) * 3.2 * amp * (c < 1 ? 1 : -1)).toFixed(2) + "deg)";
+        G.wx = cx;
+        if (p < 1) G.t.walk = requestAnimationFrame(tick); else { G.wx = x; GA.style.transform = x ? "translateX(" + x + "px)" : ""; gPose("stand"); if (done) done(); }
+      })(t0);
     }
     function gWaddle() { // a stroll: out along the box, a little something there, and back to its spot
       var room = Math.max(40, CMP.getBoundingClientRect().width - 26 - 22 * gp() - 30), x = -Math.round(Math.min(room, 60 + Math.random() * 240));
@@ -13414,9 +13421,8 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       });
     }
     function gStill(snap) { // stop what it's doing; back to its spot (at once when it's being picked up)
-      ["seq", "walk", "walkEnd", "walkAct", "look", "tap"].forEach(gClear); if (G.mood === "walk") G.mood = "";
-      if (snap) GA.classList.remove("wad"); else GA.style.transitionDuration = Math.min(500, Math.abs(G.wx || 0) * 4) + "ms";
-      GA.style.setProperty("--wx", "0px"); G.wx = 0;
+      ["seq", "walkAct", "look", "tap"].forEach(gClear); cancelAnimationFrame(G.t.walk); if (G.mood === "walk") G.mood = "";
+      GA.style.transition = snap || !G.wx ? "none" : "transform " + Math.min(450, Math.abs(G.wx) * 3) + "ms cubic-bezier(.3,.7,.3,1)"; GA.style.transform = ""; G.wx = 0;
     }
     // The conversation: watch the typing, think while it works, react to the answer
     function gWatch() { if (!gLive() || G.st !== "home" || (G.mood && G.mood !== "walk")) return; G.typed = Date.now(); gStill(); gFace(1); gPose("stand"); gPlay("bob", 180); }
