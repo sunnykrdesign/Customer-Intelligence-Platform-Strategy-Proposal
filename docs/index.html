@@ -13332,11 +13332,11 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     // ---------- The goose: a pixel character standing on the question box ----------
     // Drawn in code (one SVG path per colour, no image), in the style of the reference pin. It idles (blinks, looks round,
     // wags its tail, turns its back, waddles, flaps), watches you type, thinks while an answer is made, hops when one lands,
-    // shrugs at a question it can't match, and honks when tapped. Drag it anywhere: let go above its spot and a parachute
-    // brings it back down; let go below and it flaps back up. The title menu (Answers from) has a switch to turn it off.
+    // shrugs at a question it can't match, hops or twirls when tapped, and now and then strolls along the box and back. Drag it anywhere: let go above its spot and a parachute
+    // brings it back down; let go below and it flies back up on its wings. The title menu (Answers from) has a switch to turn it off.
     var GKEY = "cip-ov10goose", GON = (function () { try { return localStorage.getItem(GKEY) !== "0"; } catch (e) { return true; } })();
     var GPAL = { k: "#8A90A6", e: "#3F4458", w: "#FFFFFF", g: "#D5D9E2", o: "#F7AE1F", f: "#F29A1A", r: "#F2561D", b: "#2F8EF2", n: "#13508E" };
-    var GRAW = {"stand": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "blink": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwkkwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "up": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "tail": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk......kk..|...kwwwwwwwwkk...kwk..|..kwwwwwwwwwwwkkkwwk..|.kwwwwwwwwwwwwwkgwwk..|kwwwwwwwwwwwwwwwkgwk..|kwwwwwwwwwwwwwwwwkgk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "step1": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "step2": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok...koook......|....koook..kkkkk......", "wings": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "dangle": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok....kok.......|....koook..koook......", "back": "......kkkkk...........|.....kwwwwrk..........|....kwwwwwrrk.........|....knnnnnbbk.........|...knnnnnnnnnk........|...kkkkkkkkkkk........|.....kgwwwwgk.........|.....kwwwwwwk.........|.....kwwwwwwk.........|......kwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwwk..........|....kkwwwwwwk.........|..kkwwwwwwwwwkk.......|.kwkwwwwwwwwwwwk......|kwwkwwwwwwwwwwkwk.....|kwwkwwwkkkkwwwkwwk....|kwwkwwkwwwwkwwkwwk....|kwwkwwwwwwwwwwkwwk....|kwwwkwwwwwwwwkwwwk....|.kggwwwwwwwwwwwggk....|..kggwwwwwwwwwggk.....|...kkkggggggggkk......|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "upstep": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "kick": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......"};
+    var GRAW = {"stand": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "blink": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwkkwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "up": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "tail": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk......kk..|...kwwwwwwwwkk...kwk..|..kwwwwwwwwwwwkkkwwk..|.kwwwwwwwwwwwwwkgwwk..|kwwwwwwwwwwwwwwwkgwk..|kwwwwwwwwwwwwwwwwkgk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "step1": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "step2": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok...koook......|....koook..kkkkk......", "wings": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "dangle": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok....kok.......|....koook..koook......", "back": "......kkkkk...........|.....kwwwwrk..........|....kwwwwwrrk.........|....knnnnnbbk.........|...knnnnnnnnnk........|...kkkkkkkkkkk........|.....kgwwwwgk.........|.....kwwwwwwk.........|.....kwwwwwwk.........|......kwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwwk..........|....kkwwwwwwk.........|..kkwwwwwwwwwkk.......|.kwkwwwwwwwwwwwk......|kwwkwwwwwwwwwwkwk.....|kwwkwwwkkkkwwwkwwk....|kwwkwwkwwwwkwwkwwk....|kwwkwwwwwwwwwwkwwk....|kwwwkwwwwwwwwkwwwk....|.kggwwwwwwwwwwwggk....|..kggwwwwwwwwwggk.....|...kkkggggggggkk......|.....kok....kok.......|....koook..koook......|....kkkkk..kkkkk......", "upstep": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "kick": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwewwknnnk.......|....kwwwwwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|kk..kwwwwwwk.......kk.|kwk.kwwwwwwwkk....kwk.|kwwkkwwwwwwwwwkk.kwwk.|.kwwkwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwwwwwk...|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|....koook...kok.......|....kkkkk..koook......", "flyup": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk..kkk....|...kkkkwwwwk..kwwwk...|......kwwwk..kwwwwk...|......kwwwk.kwwwwwk...|......kwwwk.kwwwwk....|......kwwwkkwwwwwk....|.....kwwwwkkwwwwk.....|....kwwwwwwwwwwk.kkk..|...kwwwwwwwwwwwwkwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwwwwwwwwwkgwwkk.|kwwwwwwwwwwwwwwwkgwgk.|kwwwwwwwwwwwwwwwwkggk.|kwwwwwwwwwwwwwwwwwwk..|kwwwwwwwwwwwwwwwwwwk..|.kgwwwwwwwwwwwwwwwgk..|..kggwwwwwwwwwwwggk...|...kkkggggggggggkk....|.....kok....kok.......|.....kok....kok.......|....koook..koook......", "flydn": "......kkkkk...........|.....kwwwwwk..........|....kwrrrwwrk.........|....kbbbbbbbk.........|....kkkkkkknnk........|....kwwwwwknnnk.......|....kwwewwwknnk.......|...kooowwwwwkk........|..koooowwwwwk.........|...kkkkwwwwk..........|......kwwwk...........|......kwwwk...........|......kwwwk...........|......kwwwk...........|.....kwwwwk...........|....kwwwwwwk.....kkk..|...kwwwwwwwwkk..kwwk..|..kwwwwwwwwwwwkkwwwk..|.kwwwwwkkkkkkkkkgwwkk.|kwwwwwwkwwwwwwwkkgwgk.|kwwwwwwwkwwwwwwkwkggk.|kwwwwwwwkwwwwwkwwwwk..|kwwwwwwwwkwwwwkwwwwk..|.kgwwwwwwkgwwkwwwwgk..|..kggwwwwwkggkwwggk...|...kkkggggkkkkggkk....|.....kok..kggkk.......|.....kok...kkok.......|....koook..koook......"};
     var gPaths = function (rows) { // run-length paths, one per colour
       var by = {}; rows.forEach(function (r, y) { var x = 0; while (x < r.length) { var c = r.charAt(x); if (c === ".") { x++; continue; } var x0 = x; while (x < r.length && r.charAt(x) === c) x++; (by[c] = by[c] || []).push("M" + x0 + " " + y + "h" + (x - x0) + "v1h-" + (x - x0) + "z"); } });
       return Object.keys(by).map(function (c) { return '<path fill="' + (GPAL[c] || c) + '" d="' + by[c].join("") + '"/>'; }).join("");
@@ -13351,7 +13351,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       var ln = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; };
       return '<g stroke="#4A4F63" stroke-width=".45" shape-rendering="geometricPrecision">' + ln(1.5, 11, 7, 35) + ln(9, 11, 9.5, 35) + ln(20, 11, 18.5, 35) + ln(28.5, 11, 20, 35) + "</g>" + gPaths(rows);
     })();
-    // A pixel speech bubble: HONK!, ? or thinking dots
+    // A pixel speech bubble: !, ? or thinking dots
     var GFONT = { H: "k.k|k.k|kkk|k.k|k.k", O: ".k.|k.k|k.k|k.k|.k.", N: "k..k|kk.k|k.kk|k..k|k..k", K: "k..k|k.k.|kk..|k.k.|k..k", "!": "k|k|k|.|k", "?": "kk.|..k|.k.|...|.k.", " ": ".|.|.|.|." };
     function gBubble(text) {
       var dots = text === "…", gl = dots ? [] : text.split("").map(function (c) { return (GFONT[c] || GFONT[" "]).split("|"); });
@@ -13363,7 +13363,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       else { var cx = 3; gl.forEach(function (g) { g.forEach(function (row, yy) { for (var xx = 0; xx < row.length; xx++) if (row.charAt(xx) === "k") ink += px(cx + xx, 3 + yy); }); cx += g[0].length + 1; }); }
       return '<svg viewBox="0 0 ' + W + " " + (H + 2) + '" shape-rendering="crispEdges" style="width:calc(' + W + " * var(--gp));height:calc(" + (H + 2) + ' * var(--gp))">' + gPaths(rows) + ink + "</svg>";
     }
-    var GZ = document.createElement("div"); GZ.className = "ov10-goose"; GZ.setAttribute("aria-hidden", "true"); GZ.title = "Drag me, or tap to say hello";
+    var GZ = document.createElement("div"); GZ.className = "ov10-goose"; GZ.setAttribute("aria-hidden", "true"); GZ.title = "Drag me, or tap me";
     GZ.innerHTML = '<span class="gsh"></span><div class="gr"><svg class="gc" viewBox="0 0 30 35" shape-rendering="crispEdges">' + GCHUTE + '</svg><div class="ga"><svg class="gs" viewBox="0 0 22 29" shape-rendering="crispEdges"></svg></div></div><div class="gq"></div>';
     var GR = $(".gr", GZ), GA = $(".ga", GZ), GSV = $(".gs", GZ), GQ = $(".gq", GZ);
     var G = { st: "home", face: 1, pose: "", mood: "", x: 0, y: 0, rot: 0, t: {}, typed: 0 };
@@ -13390,26 +13390,36 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
           if (r < .22) { gFace(-G.face); gLater("look", 1400 + Math.random() * 1600, function () { if (G.st === "home" && !G.mood) gFace(1); }); }
           else if (r < .38) gSeq(["tail", "stand", "tail", "stand"], 130);
           else if (r < .52) { gSeq(["back"], 1300, function () { gPose("stand"); }); }
-          else if (r < .7) gWaddle();
-          else if (r < .84) gSeq(["wings", "stand", "wings", "stand"], 120);
+          else if (r < .78) gWaddle();
+          else if (r < .9) gSeq(["wings", "stand", "wings", "stand"], 120);
           else gSeq(["blink", "stand"], 140);
         }
         gIdle();
       });
     }
     function gBlink() { gLater("blink", 2600 + Math.random() * 2800, function () { if (gLive() && G.st === "home" && G.pose === "stand") gSeq(["blink", "stand"], 130); gBlink(); }); }
-    function gWaddle() { // a few steps along the box's edge and back
-      var dir = Math.random() < .5 ? 1 : -1, n = 0; gFace(dir);
-      GA.style.setProperty("--wx", (dir > 0 ? -14 : 14) + "px"); GA.classList.add("wad");
-      gClear("walk"); G.t.walk = setInterval(function () {
-        n++; gPose(n % 2 ? "step1" : "step2");
-        if (n === 6) { gFace(-dir); GA.style.setProperty("--wx", "0px"); }
-        if (n >= 12) { gClear("walk"); gPose("stand"); gFace(1); }
-      }, 110);
+    function gWalkTo(x, done) { // steps along the box's top edge to x (px from its spot; left is negative)
+      var from = G.wx || 0, d = Math.abs(x - from), ms = Math.max(300, d / 42 * 1000), n = 0;
+      gFace(x < from ? 1 : -1); GA.classList.add("wad"); GA.style.transitionDuration = ms + "ms"; GA.style.setProperty("--wx", x + "px"); G.wx = x;
+      gClear("walk"); G.t.walk = setInterval(function () { gPose(++n % 2 ? "step1" : "step2"); }, 120);
+      gLater("walkEnd", ms, function () { gClear("walk"); gPose("stand"); if (done) done(); });
     }
-    function gStill() { ["seq", "walk", "look", "tap"].forEach(gClear); GA.style.setProperty("--wx", "0px"); }
+    function gWaddle() { // a stroll: out along the box, a little something there, and back to its spot
+      var room = Math.max(40, CMP.getBoundingClientRect().width - 26 - 22 * gp() - 30), x = -Math.round(Math.min(room, 60 + Math.random() * 240));
+      G.mood = "walk";
+      gWalkTo(x, function () {
+        var r = Math.random(), act = r < .34 ? ["tail", "stand", "tail", "stand", "tail", "stand"] : r < .67 ? ["wings", "stand", "wings", "stand"] : ["back", "back", "back", "back", "back", "back", "stand"];
+        gFace(Math.random() < .5 ? 1 : -1);
+        gLater("walkAct", 500, function () { gSeq(act, 150, function () { gLater("walkAct", 500 + Math.random() * 900, function () { gWalkTo(0, function () { gFace(1); G.mood = ""; }); }); }); });
+      });
+    }
+    function gStill(snap) { // stop what it's doing; back to its spot (at once when it's being picked up)
+      ["seq", "walk", "walkEnd", "walkAct", "look", "tap"].forEach(gClear); if (G.mood === "walk") G.mood = "";
+      if (snap) GA.classList.remove("wad"); else GA.style.transitionDuration = Math.min(500, Math.abs(G.wx || 0) * 4) + "ms";
+      GA.style.setProperty("--wx", "0px"); G.wx = 0;
+    }
     // The conversation: watch the typing, think while it works, react to the answer
-    function gWatch() { if (!gLive() || G.st !== "home" || G.mood) return; G.typed = Date.now(); gStill(); gFace(1); gPose("stand"); gPlay("bob", 180); }
+    function gWatch() { if (!gLive() || G.st !== "home" || (G.mood && G.mood !== "walk")) return; G.typed = Date.now(); gStill(); gFace(1); gPose("stand"); gPlay("bob", 180); }
     function gThink(on) {
       if (!GZ || !gLive() || G.st !== "home") { G.mood = on ? "think" : ""; return; }
       gStill();
@@ -13423,13 +13433,19 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       if (lost) { gSay("?", 1600); gPlay("tilt", 1500); }
       else if (!REDUCED) { gPlay("hop", 560); gSeq(["wings", "stand", "wings", "stand"], 110); }
     }
-    function gHonk() { gStill(); G.typed = Date.now(); gFace(1); gPose("stand"); gSay("HONK!", 1200); if (!REDUCED) { gPlay("hop", 560); gSeq(["wings", "stand", "wings", "stand"], 110); } }
+    function gHonk() { // a tap: a hop and a flap, a tail wag, or a twirl
+      gStill(); G.typed = Date.now(); gFace(1); gPose("stand"); if (REDUCED) return;
+      var r = Math.random(); gPlay("hop", 560);
+      if (r < .4) gSeq(["wings", "stand", "wings", "stand"], 110);
+      else if (r < .7) gSeq(["tail", "stand", "tail", "stand", "tail", "stand"], 100);
+      else { var f = 0; gSeq(["stand", "back", "stand", "back", "stand"], 130, function () { gFace(1); }); G.t.look = setInterval(function () { if (++f > 3) { gClear("look"); return; } gFace(-G.face); }, 260); }
+    }
     // Dragging, and the way home
     var gdrag = null, graf = 0;
     function gHomeAt() { var r = CMP.getBoundingClientRect(), P = gp(); return { x: r.right - 26 - 22 * P, y: r.top + 3 - 29 * P }; }
     function gRender() { GZ.style.transform = "translate(" + G.x.toFixed(1) + "px," + G.y.toFixed(1) + "px)"; GR.style.transform = "rotate(" + G.rot.toFixed(2) + "deg)"; }
     function gLift(e) {
-      var r = GZ.getBoundingClientRect(); gStill(); gHush(); gClear("tap"); G.mood = "";
+      var r = GSV.getBoundingClientRect(); gStill(true); gHush(); gClear("tap"); G.mood = "";
       G.x = r.left; G.y = r.top; G.rot = 0; G.st = "drag";
       GR.style.transformOrigin = (gdrag.ox) + "px " + Math.max(0, gdrag.oy) + "px";
       GZ.classList.add("fly"); GZ.classList.remove("chute"); document.body.appendChild(GZ); gRender();
@@ -13451,8 +13467,11 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
           var sway = Math.sin((now - m.t1) / 1000 * 2.6) * (1 - p * .85);
           G.x = m.x1 + (h.x - m.x1) * e + sway * 14 * (1 - p); G.y = m.y1 + (h.y - m.y1) * e; G.rot = sway * 9;
         } else {
-          e = 1 - Math.pow(1 - p, 3);
-          G.x = m.x0 + (h.x - m.x0) * e; G.y = m.y0 + (h.y - m.y0) * e - Math.sin(Math.PI * p) * (G.st === "hopb" ? 26 : 40); G.rot = (1 - p) * (h.x < m.x0 ? -8 : 8);
+          if (G.st === "flap") { // a flight: it climbs a little above its spot, bobbing with each wingbeat, then settles
+            e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            var beat = Math.sin((now - m.t0) / 1000 * 26) * 3 * (1 - p * .6);
+            G.x = m.x0 + (h.x - m.x0) * e; G.y = m.y0 + (h.y - m.y0) * e - Math.sin(Math.PI * p) * m.lift + beat; G.rot = (h.x < m.x0 ? -1 : 1) * 7 * Math.sin(Math.PI * p);
+          } else { e = 1 - Math.pow(1 - p, 3); G.x = m.x0 + (h.x - m.x0) * e; G.y = m.y0 + (h.y - m.y0) * e - Math.sin(Math.PI * p) * 22; G.rot = 0; }
         }
         gRender();
         if (p >= 1) { gLand(false); return false; }
@@ -13469,8 +13488,9 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
         G.st = "chute"; G.m.T = Math.max(1300, Math.min(3400, -dy / 170 * 1000)); gPose("dangle");
         gLater("open", 200, function () { if (G.st === "chute") { GZ.classList.add("chute"); gPose("up"); } });
       } else if (Math.abs(dy) > 40 || Math.abs(dx) > 70) { // below or far to the side: flap back
-        G.st = "flap"; G.m.T = Math.max(450, Math.min(1100, Math.hypot(dx, dy) / 420 * 1000)); GR.style.transformOrigin = "50% 50%";
-        G.t.kick = setInterval(function () { gPose(G.pose === "wings" ? "dangle" : "wings"); }, 90);
+        G.st = "flap"; G.m.T = Math.max(900, Math.min(2400, Math.hypot(dx, dy) / 230 * 1000)); G.m.lift = dy > 0 ? 34 : 14; GR.style.transformOrigin = "50% 50%";
+        gFace(h.x < G.x ? 1 : -1); gPose("flyup");
+        G.t.kick = setInterval(function () { gPose(G.pose === "flyup" ? "flydn" : "flyup"); }, 120);
       } else { G.st = "hopb"; G.m.T = 380; GR.style.transformOrigin = "50% 100%"; gPose("step1"); }
       gLoop();
     }
@@ -13485,7 +13505,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     }
     GZ.addEventListener("pointerdown", function (e) {
       if (e.button !== 0 || gdrag) return; e.preventDefault();
-      var r = GZ.getBoundingClientRect();
+      var r = GSV.getBoundingClientRect();
       if (G.st !== "home" && G.st !== "drag") { gClear("open"); if (graf) { cancelAnimationFrame(graf); graf = 0; } gClear("kick"); GZ.classList.remove("chute"); } // caught in mid-air
       gdrag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: G.st !== "home", lx: e.clientX, lt: performance.now(), vx: 0 };
       if (gdrag.moved) gLift(e);
@@ -13503,7 +13523,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
       if (!gdrag || e.pointerId !== gdrag.id) return;
       window.removeEventListener("pointermove", gMove); window.removeEventListener("pointerup", gUp); window.removeEventListener("pointercancel", gUp);
       var moved = gdrag.moved; gdrag = null;
-      if (moved) gDrop(); else if (e.type === "pointerup" && G.st === "home" && !G.mood) gHonk();
+      if (moved) gDrop(); else if (e.type === "pointerup" && G.st === "home" && (!G.mood || G.mood === "walk")) gHonk();
     }
     function gApply() {
       PG.classList.toggle("goose", GON);
@@ -13888,6 +13908,7 @@ html[data-vfocus][data-v7sb]:not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q
     ready.then(mode);
     if (S.step === "app") renderApp(); // the route list now includes Ask the data; draw the sidebar and the current page again
     window.CIP10 = { parse: parse, toSpec: toSpec, build: build, check: check, norm: norm, tools: TOOLS, unknownNums: unknownNums, prompt: prompt, ask: ask, state: OV10 }; // for the prototype's own tests
+    window.CIP10.goose = { walk: gWaddle, tap: gHonk };
   })();
   // V10 · Learner profile data from the Learner 360 data model (rows 8, 37, 46 and 55–81, and its PersonActivity rows). The person page shows BU field mapping in
   // Identity & contact, Parent involvement where a counselling call gives it, and a Lead record section: one card per LSQ lead, its
